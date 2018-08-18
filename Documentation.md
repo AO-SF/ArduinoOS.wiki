@@ -47,8 +47,8 @@ Said code would generally be stored in /home or /bin, and so could be read-only.
 
 The interpreter provides a syscall instruction and also handles multi-threading by running each process for some time slice before moving onto the next one.
 
-# Shell Commands
-The shell is currently quite basic but supports the ``cd`` and ``exit`` built-in, and can run programs such as those located in /bin
+# Shell
+The shell is currently quite basic but supports the ``cd`` and ``exit`` built-ins and can run scripts or interactively. It can invoke programs/scripts from the current directory or from any in the PATH environment variable. Paths can be absolute, e.g. ``/bin/echo``, or relative, e.g. ``./echo`` or ``../home/tree``. Commands can be ran in the background by appending an ``&`` character to the end, e.g. ``burn &`` (kill later by using ps and kill utilities). Comments are supported via ``#``.
 
 # Boot Process
 Below is a rough outline of the boot process:
