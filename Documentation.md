@@ -190,6 +190,11 @@ Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description
         5 | 2 |unmount|1282|devicepath|||| unmount
         5 | 3 |ioctl|1283|fd|commandid|data1|| ioctl
 
+## Calling conventions
+The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4`` (in all current calls at least, if more than four are needed in the future we will presumably use the stack or put pointers to structures  in ``r1``-``r4``). The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also potentially be modified by the code itself to set up the call, of course).
+
+For calling functions the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack before the return address is pushed. The return value, if any, should be placed in ``r0`` before returning.
+
 # Assembly
 ## Instructions
 Example | Description
