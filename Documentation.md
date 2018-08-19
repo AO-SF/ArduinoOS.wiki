@@ -165,6 +165,7 @@ Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description
         0 | 9 | getallcpucounts | 9 | buf | |    |     | TODO: document
         0 | 10 | kill | 10 | pid | |    |     | kill process with given id
         0 | 11 | getpidram | 11 | pid | |    |     | returns size of ram used by process with given pid
+        0 | 12 | signal | 12 | pid | signalid | | | send given signal to given process
         1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0
         1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0
         1 | 2 | open   | 258 | path | |    |    | fd stored in r0, returns 0 on failure
