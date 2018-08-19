@@ -191,6 +191,16 @@ Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description
         5 | 2 |unmount|1282|devicepath|||| unmount
         5 | 3 |ioctl|1283|fd|commandid|data1|| ioctl
 
+
+## Signals
+
+Id | Name | Description 
+---|------|-------------
+0 | interrupt | sent to shell on ctrl+c
+1 | user1 | unused by the system itself, can be used freely
+2 | user2 | see user1
+3 | suicide | request for process to quit, tidy up any open files etc, and then die
+
 ## Calling conventions
 The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4`` (in all current calls at least, if more than four are needed in the future we will presumably use the stack or put pointers to structures  in ``r1``-``r4``). The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also potentially be modified by the code itself to set up the call, of course).
 
