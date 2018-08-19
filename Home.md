@@ -1,3 +1,3 @@
-[Documentation](https://github.com/DanielWhite94/ArduinoOS/wiki/Documentation)
+[Documentation](https://github.com/AO-SF/ArduinoOS/wiki/Documentation)
 
-[TODOs](https://github.com/DanielWhite94/ArduinoOS/wiki/TODOs)
+[TODOs](https://github.com/AO-SF/ArduinoOS/wiki/TODOs)
