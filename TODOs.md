@@ -4,7 +4,6 @@
 * kernel and userspace environment
     * Currently we dont even attempt to unmount /dev/eeprom i.e. /home. This will need a shutdown script (similar to init/startup), as well as changing the shutdown call to invoke said script (or say a bin like init, or even init if we give a signal like shuttingdown so processes have time to respond before we kill them). We could make shutdown script the last thing to run, after all processes except init have exited (perhaps the kernel always manually kills init - it ignores the shutdown signal), and just kill init manually (as well as any programs which fail to adhere to signal). Actually, instead of a shutdown specific signal, just have a kill signal, or similar
     * improve - by separating out - the kernel.c fs init error handling (to be more descriptive of what category - at least - failed)
-    * add syscall to invoke kernel level send signal function, as well as a utility
     * we need to think about negative numbers generally (both in asm utilities/libs, but also in kernel, procman, emulator etc)
     * add more man pages:
         * section 1 should be complete really (commands/utilities, remaining: cat, cp, echo, ls, rm, sh, ps, time)
