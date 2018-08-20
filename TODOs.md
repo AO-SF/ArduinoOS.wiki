@@ -1,6 +1,6 @@
 [Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
-# v1.0
+# v1.0.0
 * kernel and userspace environment
     * Currently we dont even attempt to unmount /dev/eeprom i.e. /home. This will need a shutdown script (similar to startup), called from init when it receives the suicide signal
     * improve - by separating out - the kernel.c fs init error handling (to be more descriptive of what category - at least - failed)
