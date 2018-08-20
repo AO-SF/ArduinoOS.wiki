@@ -4,7 +4,6 @@
 * kernel and userspace environment
     * we need to think about negative numbers generally (both in asm utilities/libs, but also in kernel, procman, emulator etc).
     * utilities to add/improve
-        * add getpin and setpin - asm programs using pin lib
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
         * update ls - check for an arg and if given open that instead
