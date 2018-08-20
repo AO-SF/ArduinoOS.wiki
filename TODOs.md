@@ -11,7 +11,6 @@
         * section 3 might be worth leaving until compiler is done (standard library)
     * utilities to add/improve
         * add getpin and setpin (these could even just be shell scripts to read/write relevant dev file, or asm programs using pin lib)
-        * add man page 'viewer' - searches if no section given, and essentially cats file to stdout
         * add mv - could implement as shell script doing ``cp`` then ``rm`` on original (this will need !#interpreter to be supported), otherwise as asm program
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
