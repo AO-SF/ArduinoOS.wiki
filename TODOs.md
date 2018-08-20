@@ -8,8 +8,7 @@
         * section 2 is of medium importance (syscalls)
         * section 3 might be worth leaving until compiler is done (standard library)
     * utilities to add/improve
-        * add getpin and setpin (these could even just be shell scripts to read/write relevant dev file, or asm programs using pin lib)
-        * add mv - could implement as shell script doing ``cp`` then ``rm`` on original (this will need !#interpreter to be supported), otherwise as asm program
+        * add getpin and setpin - asm programs using pin lib
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
         * update ls - check for an arg and if given open that instead
@@ -54,9 +53,10 @@ The kernel will also need updating to support this as follows:
 * All reads to the progmem region need checking to see whether they refer to the original program, a dynamic library, or out of range. If refers to a dynamic library need to subtract library offset from given address and read from there in the .so file (which will be open constantly much like the proc data and ram FDs).
 * Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
 
-# Future Ideas (beyond v1.0)
+# Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* add mv - asm program doing same as cp then rm
 * man page viewer should search if no section given
 * Redirection of stdin/out in shell wouldn't be too hard to implement. The shell can change the stdioFd before execing child - though we might want in and out separately rather than a single combined fd. The shell would open whatever files needed to do the redirect, update envvars, exec the child, then close the files again afterwards.
 * consider adding other signals
