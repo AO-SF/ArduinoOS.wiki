@@ -25,7 +25,7 @@
             * the RO lib dir will probably need stripping out if arduino build as well (not needed anyway)
             * tmp file will presumably be very small - 1kb perhaps (though this is still half of the unos 2k, but the mega has 8kb which should be ok)
             * many assembler improvements could reduce size of executables, as well as idea of shared objects in the future section (but this is a lot of effort, so only if needed)
-    * add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps all we need to do is increase type width of totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
+    * add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
     * add support for wifi chips - wait until works on the Arduino before planning this
 * compiler - a compiler taking a c-like language (turning it into asm or machine code) would be very useful. many utilities could and should be rewritten, especially complex ones like the shell.
 * there are also many TODOs in the code, not many are critical but most should be done anyway
