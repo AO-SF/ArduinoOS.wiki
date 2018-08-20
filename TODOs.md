@@ -51,6 +51,8 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* add suicide handler to blink and burn to exit immediately
+* sokoban add move counter
 * finish man pages (sections 2 and 3)
 * add mv - asm program doing same as cp then rm
 * man page viewer should search if no section given
