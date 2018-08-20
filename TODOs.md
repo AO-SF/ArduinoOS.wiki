@@ -59,6 +59,7 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0)
 
 ## Kernel
+* man page viewer should search if no section given
 * Redirection of stdin/out in shell wouldn't be too hard to implement. The shell can change the stdioFd before execing child - though we might want in and out separately rather than a single combined fd. The shell would open whatever files needed to do the redirect, update envvars, exec the child, then close the files again afterwards.
 * consider adding other signals
     * SIGALRM for timers
