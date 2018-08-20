@@ -88,9 +88,7 @@ The kernel will also need updating to support this as follows:
 * add /dev/random (based on genuine entropy) and then base /dev/urandom on it (and improve PRNG used). for the arduino we have some code somewhere which uses the timer jitter to produce 8bytes/s, in the wrapper we can just read /dev/random in the host (using similar blocking logic as /dev/ttyS0 does with stdin/out). the kernel will need a pool of say 8-32 bytes which it fills at the rate above, 8 bytes/s, until full. Processes can read from this, popping from the front, or blocking if empty (until kernel generates another byte shortly after)
 * update factor and fib - use 32 bit numbers (this will need int32print and int32fromstr)
 * use colours in utilities such as the shell, ls etc (via curses lib). need to think about terminal capabilities before introducing onto arduino        
-* sokoban game:
-    * add colours to make it easier to work out which tile is which (could also use unicode symbols actually)
-    * would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
+* sokoban game - would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
 * the PC version of the kernel could be more like an emulator (showing for example pin states, including the special LED at pin 13, providing a reset button, etc)
 
 ## Assembler
