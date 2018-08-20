@@ -6,11 +6,6 @@
     * utilities to add/improve
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
-        * update shell - perhaps wait for compiler first and rewite in that lanuage
-	        * shell needs to support a few more things like piping and redirecting
-	        * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
-	        * need to support ifs, variables, loops etc in shell
-		    * the shell can now use waitpid return status in r0 to implement $$ (shell replaces it in commands, could also add e.g. !! for last command).
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
     * make work on arduino, many sub parts to this
         * need to slim down many parts, e.g:
@@ -50,6 +45,11 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* update shell - perhaps wait for compiler first and rewite in that lanugage
+    * shell needs to support a few more things like piping and redirecting
+    * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
+    * need to support ifs, variables, loops etc in shell
+    * the shell can now use waitpid return status in r0 to implement $$ (shell replaces it in commands, could also add e.g. !! for last command).
 * add suicide handler to blink and burn to exit immediately
 * sokoban add move counter
 * finish man pages (sections 2 and 3)
