@@ -6,7 +6,6 @@
     * utilities to add/improve
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
-        * update ls - check for an arg and if given open that instead
         * update shell - perhaps wait for compiler first and rewite in that lanuage
 	        * shell needs to support a few more things like piping and redirecting
 	        * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
