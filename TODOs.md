@@ -3,8 +3,7 @@
 # v1.0.0
 * kernel and userspace environment
     * Currently we dont even attempt to unmount /dev/eeprom i.e. /home. This will need a shutdown script (similar to startup), called from init when it receives the suicide signal
-    * improve - by separating out - the kernel.c fs init error handling (to be more descriptive of what category - at least - failed)
-    * we need to think about negative numbers generally (both in asm utilities/libs, but also in kernel, procman, emulator etc)
+    * we need to think about negative numbers generally (both in asm utilities/libs, but also in kernel, procman, emulator etc).
     * add more man pages:
         * section 1 should be complete really (commands/utilities, remaining: cat, cp, echo, ls, rm, sh, ps, time)
         * section 2 is of medium importance (syscalls)
