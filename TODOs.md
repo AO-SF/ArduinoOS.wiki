@@ -3,10 +3,6 @@
 # v1.0.0
 * kernel and userspace environment
     * we need to think about negative numbers generally (both in asm utilities/libs, but also in kernel, procman, emulator etc).
-    * add more man pages:
-        * section 1 should be complete really (commands/utilities, remaining: cat, cp, echo, ls, rm, sh, ps, time)
-        * section 2 is of medium importance (syscalls)
-        * section 3 might be worth leaving until compiler is done (standard library)
     * utilities to add/improve
         * add getpin and setpin - asm programs using pin lib
         * add text editor - either just sed or similar, or better
@@ -56,6 +52,7 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* finish man pages (sections 2 and 3)
 * add mv - asm program doing same as cp then rm
 * man page viewer should search if no section given
 * Redirection of stdin/out in shell wouldn't be too hard to implement. The shell can change the stdioFd before execing child - though we might want in and out separately rather than a single combined fd. The shell would open whatever files needed to do the redirect, update envvars, exec the child, then close the files again afterwards.
