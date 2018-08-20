@@ -181,9 +181,9 @@ Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description
         2 | 0 | envgetstdiofd | 512 | | |    |    | puts stdiofd into r0
         2 | 1 | envsetstdiofd | 513 | stdiofd | |    |    | sets stdiofd from r1
         2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf
-        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf
+        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer)
         2 | 2 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf
-        2 | 3 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf
+        2 | 3 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer)
         3 | 0 |timemonotonic|768|  | |    |    | returns time in seconds since boot in r0
         4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler
         5 | 0 |shutdown|1280| | ||| shutdown (busy halts on arduino)
