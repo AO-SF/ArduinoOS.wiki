@@ -185,7 +185,7 @@ Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description
         2 | 2 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf
         2 | 3 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer)
         3 | 0 |timemonotonic|768|  | |    |    | returns time in seconds since boot in r0
-        4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler
+        4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler. addr should be less than 256
         5 | 0 |shutdown|1280| | ||| shutdown (busy halts on arduino)
         5 | 1 |mount|1281|type|devicepath|dirpath|| mount given device, of the given format/type, at dirpath. returns boolean success result in r0
         5 | 2 |unmount|1282|devicepath|||| unmount
