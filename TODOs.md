@@ -11,7 +11,7 @@
         * time stuff in wrapper module is a mess (and wrong)
         * may have to move some more stuff to progmem, like kernellog strings, and kernel fs init strings
         * usb serial needs connecting in kernel.c, and code writing in kernelLogV() to use it in arduino case
-        * eventually add a way to upload mock home dir as well as code, if desired
+        * eventually also want to upload EEPROM file for /etc (and /home is nice). For now init will just not run startup or shutdown script, and mounting of /home will not even be attempted
         * flashing (broken):
             ```
             avr-objcopy -O ihex kernel kernel.hex
