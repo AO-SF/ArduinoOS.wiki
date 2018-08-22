@@ -9,6 +9,7 @@
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
     * make work on arduino (for now focus on Mega with much larger memory), many sub parts to this
         * time stuff in wrapper module is a mess (and wrong)
+        * may have to move some more stuff to progmem, like kernellog strings, and kernel fs init strings
         * usb serial needs connecting in kernel.c, and code writing in kernelLogV() to use it in arduino case
         * eventually add a way to upload mock home dir as well as code, if desired
         * flashing (broken):
