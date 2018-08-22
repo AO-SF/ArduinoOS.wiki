@@ -18,8 +18,6 @@
             avrdude -c arduino -patmega2560 -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
             avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -c arduino -patmega2560 -v -v -v -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
             ```
-    * add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
-    * add support for wifi chips - wait until works on the Arduino before planning this
 
 ## Linking
 ### Static
@@ -48,6 +46,8 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
+* add support for wifi chips - wait until works on the Arduino before planning this
 * update shell - perhaps wait for compiler first and rewite in that lanugage
     * shell needs to support a few more things like piping and redirecting
     * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
