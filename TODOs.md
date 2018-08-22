@@ -7,12 +7,16 @@
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
-    * make work on arduino, many sub parts to this
-        * need to slim down many parts, e.g:
-            * mock home is ~5kb, needs to be say 4kb
-            * the RO lib dir will probably need stripping out if arduino build as well (not needed anyway)
-            * tmp file will presumably be very small - 1kb perhaps (though this is still half of the unos 2k, but the mega has 8kb which should be ok)
-            * many assembler improvements could reduce size of executables, as well as idea of shared objects in the future section (but this is a lot of effort, so only if needed)
+    * make work on arduino (for now focus on Mega with much larger memory), many sub parts to this
+        * time stuff in wrapper module is a mess (and wrong)
+        * usb serial needs connecting in kernel.c, and code writing in kernelLogV() to use it in arduino case
+        * eventually add a way to upload mock home dir as well as code, if desired
+        * flashing (broken):
+            ```
+            avr-objcopy -O ihex kernel kernel.hex
+            avrdude -c arduino -patmega2560 -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
+            avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -c arduino -patmega2560 -v -v -v -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
+            ```
     * add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
     * add support for wifi chips - wait until works on the Arduino before planning this
 * compiler - a compiler taking a c-like language (turning it into asm or machine code) would be very useful. many utilities could and should be rewritten, especially complex ones like the shell.
