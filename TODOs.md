@@ -16,7 +16,7 @@
             ```
             avr-objcopy -O ihex kernel kernel.hex
             avrdude -c arduino -patmega2560 -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
-            avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -c arduino -patmega2560 -v -v -v -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
+            /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex
             ```
 
 ## Linking
