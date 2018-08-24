@@ -9,13 +9,11 @@
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
     * make work on arduino (for now focus on Mega with much larger memory), many sub parts to this
         * time stuff in wrapper module is a mess (and wrong)
-        * may have to move some more stuff to progmem, like kernellog strings, and kernel fs init strings
-        * usb serial needs connecting in kernel.c, and code writing in kernelLogV() to use it in arduino case
-        * eventually also want to upload EEPROM file for /etc (and /home is nice). For now init will just not run startup or shutdown script, and mounting of /home will not even be attempted
-        * flashing (broken):
+        * fix pin stuff (add read, support better write) - needs thought regarding pin mappings, see [mega pinout](https://www.arduino.cc/en/Hacking/PinMapping2560)
+        * upload mock eeprom file for /etc and /home - figure out how to do this with avrude
+        * try using different connection than arduino ide serial monitor, telnet even. Then might be able to pass along ctrl+c, and support ansi escape sequences
+        * flashing hack:
             ```
-            avr-objcopy -O ihex kernel kernel.hex
-            avrdude -c arduino -patmega2560 -v -P/dev/ttyACM0 -b115200 -Uflash:w:kernel.hex
             /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex
             ```
 
