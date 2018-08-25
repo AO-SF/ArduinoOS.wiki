@@ -10,7 +10,6 @@
     * make work on arduino (for now focus on Mega with much larger memory), many sub parts to this
         * time stuff in wrapper module is a mess (and wrong)
         * fix pin stuff (add read, support better write) - needs thought regarding pin mappings, see [mega pinout](https://www.arduino.cc/en/Hacking/PinMapping2560)
-        * upload mock eeprom file for /etc and /home - figure out how to do this with avrude
         * sokoban wants to turn off newline output buffering (which the kernel devttys0 read functor currently does)
         * bugs:
             * ps cannot be found and 'ls /bin' and 'ls /usr' work but 'ls /usr/bin' crashes, could be related.
@@ -20,7 +19,7 @@
                 * or maybe there is an unchecked bad return somewhere in the kernel for say expanding ram
                 * flashing hack:
             ```
-            /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex
+            /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex -U eeprom:w:eeprom
             ```
 
 ## Linking
