@@ -38,9 +38,12 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 ## Uno support
 This will be very difficult, as a minimum we would want to start by:
+
 * removing all fs dirs/volumes except /bin, this way even /etc/startup is not run (/etc is not even mounted), and /home is not mounted, all saving ram
 * reduce size of tables in kernel via reducing things like ram size, pathmax, fdmax, devicemax, etc
+
 then long term need to think about stuff like:
+
 * kernel ms timer and uart stuff may need changing based on board
 * kernel pins.c/h needs switches based on board, as does pin.s asm lib which also needs new uno128.s or w/e in sys lib
 
