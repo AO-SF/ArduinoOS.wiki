@@ -1,11 +1,13 @@
 [Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # v1.0.0
-* kernel and userspace environment
-    * utilities to add/improve
-        * add text editor - either just sed or similar, or better
-        * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
-    * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
+* add setpinmode and then pinread/write do not have to change mode, and allows using pullup resistors for inputs
+    needs syscall and utility presumably, and pin lib + blink updating, presumably with input/output defined in mega.s somewhere
+* we have two places left with use procman procdata structs, might as well go with idea of immediately reading/writing on demand, fixes other bugs also todo with e.g: exec having to write back early due to shutdown program ram write failure bug
+* kernel pin dev files: the numbers need to match those in pins.h
+    * though there are too many atm to actually add them all - KernelFsDevicesMax would need increasing from 64 to 128
+    * but we also end up allocating 9-12 *70 for pin paths, which is hundreds of bytes
+    * need to wait until we use kstr and for it to support progmem strings
 
 ## Linking
 ### Static
@@ -34,6 +36,9 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* add text editor - either just sed or similar, or better
+* add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
+* sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
 * add screen: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53. for now make a terminal like driver in kernel and map to /dev/ttyS1/5 or w/e
 * http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html
     show using progmem for pin stuff
