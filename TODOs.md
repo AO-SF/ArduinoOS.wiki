@@ -8,7 +8,6 @@
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
     * make work on arduino (for now focus on Mega with much larger memory), many sub parts to this
         * time stuff in wrapper module is a mess (and wrong)
-        * fix pin stuff (add read, support better write) - needs thought regarding pin mappings, see [mega pinout](https://www.arduino.cc/en/Hacking/PinMapping2560)
         * flashing hack:
             ```
             /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex -U eeprom:w:eeprom
