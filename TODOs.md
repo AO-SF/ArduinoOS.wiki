@@ -36,6 +36,13 @@ The kernel will also need updating to support this as follows:
 * Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
 
 # Future Ideas (beyond v1.0.0)
+## Uno support
+This will be very difficult, as a minimum we would want to start by:
+* removing all fs dirs/volumes except /bin, this way even /etc/startup is not run (/etc is not even mounted), and /home is not mounted, all saving ram
+* reduce size of tables in kernel via reducing things like ram size, pathmax, fdmax, devicemax, etc
+then long term need to think about stuff like:
+* kernel ms timer and uart stuff may need changing based on board
+* kernel pins.c/h needs switches based on board, as does pin.s asm lib which also needs new uno128.s or w/e in sys lib
 
 ## Kernel
 * add text editor - either just sed or similar, or better
