@@ -6,10 +6,6 @@
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
-    * finish arduino mega side of things - need to make own avr-dude conf file for flashing, rather than the hack below:
-        ```
-        /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex -U eeprom:w:eeprom
-        ```
 
 ## Linking
 ### Static
@@ -38,6 +34,28 @@ The kernel will also need updating to support this as follows:
 # Future Ideas (beyond v1.0.0)
 
 ## Kernel
+* add screen: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53. for now make a terminal like driver in kernel and map to /dev/ttyS1/5 or w/e
+* http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html
+    show using progmem for pin stuff
+* general stack/ram ideas:
+    * idea of some kind of protection 'water line' barrier makes sense, can then check repeatedly for this being overwritten (in ms timer interrupt for example). can also check SP against some fixed limit
+    * looks like heap (malloc) grows upwwars in memory, while the stack moves downwards
+* could support run-length encoding in sokoban files actually. so when loading level, if we find a digit - 2-9 - we can repeat the char after
+* on mega we can also map other 3 serials to /dev/ttySx
+* procmandata struct is 33 bytes, too large
+   * annoying but necessary, and signals array will probably only grow. unless they can be stored in some kind of header table in the exectable itself perhaps, will save 4 bytes
+    * so registering syscall does not exist. instead send looks through first few bytes of exec to see if handler entry set to a valid ptr. easy for SendSignal() to read nth byte of progmem to look for addr
+    * bytecode change:
+        * currently first 2 bytes are 'GG', which do nothing, so would need a jump after this, to end of header, followed by header data itself - currently 4* 8 bit pointers (might as well just make 16 bit and have no restriction)
+        * assembler would be generating this. so there would perhaps be a signalhandler keyword, taking signal id then label to jump to
+* kernel could also format etc like it does home if it does not seem to exist - won't have startup or shutdown but this is fine
+* minifsfactor makes no sense applied to file sizes?
+    * with only 1 extra byte we could store as 16 bit like length
+    * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
+    * wait - factor is also used for offset in initial header
+        * doubling this is costly, but only for small volumes, header would be 128 bytes instead, only really a problem for e.g. /tmp or /etc
+        * just do it for now, make total size 16 bit passed in
+        * and get rid of factor completely, everywhere
 * add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
 * add support for wifi chips - wait until works on the Arduino before planning this
 * update shell - perhaps wait for compiler first and rewite in that lanugage
