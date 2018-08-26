@@ -6,12 +6,10 @@
         * add text editor - either just sed or similar, or better
         * add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
     * sokoban game - add some event when all goals covered - perhaps print a message but just let user continue/quit
-    * make work on arduino (for now focus on Mega with much larger memory), many sub parts to this
-        * time stuff in wrapper module is a mess (and wrong)
-        * flashing hack:
-            ```
-            /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex -U eeprom:w:eeprom
-            ```
+    * finish arduino mega side of things - need to make own avr-dude conf file for flashing, rather than the hack below:
+        ```
+        /home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/bin/avrdude -C/home/fwp/Downloads/arduino-1.8.5/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/ttyACM0 -b115200 -D -Uflash:w:kernel.hex -U eeprom:w:eeprom
+        ```
 
 ## Linking
 ### Static
