@@ -4,7 +4,7 @@
 # Project Overview
 * assembler (non-arduino) - takes assembly file and outputs bytecode, supports most genuine instructions and adds defines, labels, skipLT etc.
 * disassembler (non-arduino) - takes a bytecode file from its first argument and outputs disassembled info, one instruction per line, to stdout
-* emulator (non-arduino) - a basic emulator for bytecode programs, though far from a full virtual machine (no forking for example). Programs are started as if they were run by the shell - so e.g. stdioFd is set up correctly already.  
+* emulator (non-arduino) - a basic emulator for bytecode programs, though far from a full virtual machine (no forking for example). Programs are started as if they were run by the shell - so e.g. stdin & stdout are set up correctly already.  
 * kernel (dual) - kernel+operating system designed to run on an Arduino Uno/Mega. If the ARDUINO preprocessor macro is not defined then anything Arduino-specific is implemented in other ways (e.g. storing EEPROM data in a file, and using stdin/stdout instead of Serial.read() and Serial.write()).
 
 # Memory and Storage
@@ -178,12 +178,14 @@ Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description
         1 | 9 | isdir | 265 | pathBuf | |   |    | is the given path a directory? returns boolean result in r0
         1 |10 | fileexists | 266 | pathBuf | |   |    | does the given path exist? returns boolean result in r0
         1 |11 | delete | 267 | pathBuf | |   |    | fails if non-empty dir, among other results. returns boolean result in r0
-        2 | 0 | envgetstdiofd | 512 | | |    |    | puts stdiofd into r0
-        2 | 1 | envsetstdiofd | 513 | stdiofd | |    |    | sets stdiofd from r1
+        2 | 0 | envgetstdinfd | 512 | | |    |    | puts stdinfd into r0
+        2 | 1 | envsetstdinfd | 513 | stdinfd | |    |    | sets stdinfd from r1
         2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf
         2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer)
-        2 | 2 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf
-        2 | 3 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer)
+        2 | 4 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf
+        2 | 5 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer)
+        2 | 6 | envgetstdoutfd | 518 | | |    |    | puts stdoutfd into r0
+        2 | 7 | envsetstdoutfd | 519 | stdoutfd | |    |    | sets stdoutfd from r1
         3 | 0 |timemonotonic|768|  | |    |    | returns time in seconds since boot in r0
         4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler. addr should be less than 256
         5 | 0 |shutdown|1280| | ||| shutdown (busy halts on arduino)
