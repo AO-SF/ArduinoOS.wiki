@@ -79,10 +79,9 @@ then long term need to think about stuff like:
 * finish man pages (sections 2 and 3)
 * add mv - asm program doing same as cp then rm
 * man page viewer should search if no section given
-* Redirection of stdin/out in shell wouldn't be too hard to implement. The shell can change the stdioFd before execing child - though we might want in and out separately rather than a single combined fd. The shell would open whatever files needed to do the redirect, update envvars, exec the child, then close the files again afterwards.
+* Redirection of stdin/out in shell wouldn't be too hard to implement. The shell can change the relevant stdin/outFds before execing child. The shell would open whatever files needed to do the redirect, update envvars, exec the child, then close the files again afterwards.
 * consider adding other signals
     * SIGALRM for timers
-* all char devices except ttyS0 can be open many times, so need some kind of 'canOpenMany' flag when creating such devices (we can (and do?) already treat all read-only files in this way, but we can also write to e.g. /dev/null in parallel, so the aforementioned flag has to be separate)
 * rpg game - should at least have a demo single level and the ability to walk around
 * with a flag/argument, kernel in PC mode could mount given directory as a block device of sorts in /media.	this way we do not need to keep rebuilding home directory for example. call the kernelfsblockdevice format for these hostdirectory, and compile out if ARDUINO defined
 * idea to speed up processes:
