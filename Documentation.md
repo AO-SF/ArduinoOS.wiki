@@ -5,7 +5,8 @@
 * assembler (non-arduino) - takes assembly file and outputs bytecode, supports most genuine instructions and adds defines, labels, skipLT etc.
 * disassembler (non-arduino) - takes a bytecode file from its first argument and outputs disassembled info, one instruction per line, to stdout
 * emulator (non-arduino) - a basic emulator for bytecode programs, though far from a full virtual machine (no forking for example). Programs are started as if they were run by the shell - so e.g. stdin & stdout are set up correctly already.  
-* kernel (dual) - kernel+operating system designed to run on an Arduino Uno/Mega. If the ARDUINO preprocessor macro is not defined then anything Arduino-specific is implemented in other ways (e.g. storing EEPROM data in a file, and using stdin/stdout instead of Serial.read() and Serial.write()).
+* minifsbuilder (no-arduino) - takes a directory and creates a minifs volume representing all of the files within the directory (either as a c-header or a flat file)
+* kernel (dual) - kernel+operating system designed to run on an Arduino (Mega 2560 in particular). If the ARDUINO preprocessor macro is not defined then anything Arduino-specific is implemented in other ways (e.g. storing EEPROM data in a file, and using stdin/stdout instead of Serial.read() and Serial.write()).
 
 # Memory and Storage
 The Arduinos have the following built in storage:
@@ -17,10 +18,10 @@ Mega | 256kb | 8kb | 4kb
 
 with the corresponding allocations:
 
-Board | /bin (PROGMEM) | /tmp (SRAM)  | /home (EEPROM)
+Board | /bin et all (PROGMEM) | /tmp (SRAM)  | /etc+/home (EEPROM)
 ------|----------------|--------------|----------------
-Uno | 1-2kb | 512b-1kb | 1kb
-Mega | 4-64kb | 2-4kb | 4kb
+Uno | ? | ? | 512b+512b
+Mega | 64kb+ | 2kb | 1kb+3kb
 
 So the Mega allows more user and tmp space and we could also include more utility programs.
 
