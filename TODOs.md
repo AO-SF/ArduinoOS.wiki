@@ -3,8 +3,6 @@
 # v1.0.0
 * add setpinmode and then pinread/write do not have to change mode, and allows using pullup resistors for inputs
     needs syscall and utility presumably, and pin lib + blink updating, presumably with input/output defined in mega.s somewhere
-* use kstr in kernel for logging and for kernelfs device mount points and fdt entries
-    * needs to support progmem strings first
 * we have two places left with use procman procdata structs, might as well go with idea of immediately reading/writing on demand, fixes other bugs also todo with e.g: exec having to write back early due to shutdown program ram write failure bug
 * kernel pin dev files: the numbers need to match those in pins.h
     * though there are too many atm to actually add them all - KernelFsDevicesMax would need increasing from 64 to 128
