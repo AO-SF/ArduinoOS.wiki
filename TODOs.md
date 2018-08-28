@@ -3,7 +3,6 @@
 # v1.0.0
 * add setpinmode and then pinread/write do not have to change mode, and allows using pullup resistors for inputs
     needs syscall and utility presumably, and pin lib + blink updating, presumably with input/output defined in mega.s somewhere
-* we have two places left with use procman procdata structs, might as well go with idea of immediately reading/writing on demand, fixes other bugs also todo with e.g: exec having to write back early due to shutdown program ram write failure bug
 
 ## Linking
 ### Static
