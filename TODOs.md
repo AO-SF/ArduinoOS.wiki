@@ -1,9 +1,5 @@
 [Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
-# v1.0.0
-* add setpinmode and then pinread/write do not have to change mode, and allows using pullup resistors for inputs
-    needs syscall and utility presumably, and pin lib + blink updating, presumably with input/output defined in mega.s somewhere
-
 ## Linking
 ### Static
 When compiling statically all information is available to the assembler/compiler. So we take the main source file and append any included/linked source files, before doing another pass to fill in label addresses.
