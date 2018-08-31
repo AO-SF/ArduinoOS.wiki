@@ -98,7 +98,7 @@ Bits                  | Name               | Length (bytes) | Description
 ----------------------|--------------------|----------------|--------------
 ``00dddsss``          | MemoryStore8       | 1 | *dest=src 8 bit store
 ``01dddsss``          | MemoryLoad8        | 1 | dest=*src 8 bit load
-``10......``          | reserved           | 1 | 
+``10aaasss``          | MemoryXchg8        | 1 | swap byte in memory at addr in reg aaa, with value in reg bbb
 ``111iiiid.ddxxxxxx`` | ALU operation      | 2 | i is type
 1 operand             |                    | 2 |
 ``1110000d.ddaaa000`` |             AluNot | 2 | dest=~opA
