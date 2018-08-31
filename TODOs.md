@@ -28,41 +28,7 @@
     * potentially related: suppose shell went into 'waiting for child to suicide' mode by setting a global flag
         * that way further interrupt signals would check flag and abort
         * problem is race conditions - there is a gap between checking and setting the flag
-        * so would need something like an exchange instruction, would take a memory addr, then a des/src reg
-        * then handlers would do: exchange globalfagaddr r0
-            * then if r0 is 1, indicating used to be 1 anyway, then we can ret - already in progress
-            * when leaving this 'critical section', we can just set flag to 0 normally
-        * can make into a thread library with a lock primitive:
-            ```
-            label lockwait ; r0=lock, busy-waits on lock
-            push16 r0
-            label lockwaitloopstart
-            pop16 r0
-            push16 r0
-            call lockwaittry
-            cmp r0 r0 r0
-            skipneqz r0
-            jmp lockwaitloopstart
-            pop16 r0 ; restore stack
-            ret
-
-            label lockwaittry ; r0=lock, returns boolean result in r0
-            ; swap 1 into lock to either take or preserve taken status
-            mov r1 1
-            xchg r0 r1
-            ; if lock was free, xchg returns 0, if lock was taken, xchg returns 1,
-            ; so xor to invert the result ready to return
-            mov r0 1
-            xor r0 r1 r0
-            ret
-
-            label lockpost ; r0=lock
-            ; simply clear lock to 0 in standard way
-            mov r1 0
-            store8 r0 r1
-
-            ret
-            ```
+        * so handlers should use new thread lib and use lock around handler
 * general stack/ram ideas:
     * idea of some kind of protection 'water line' barrier makes sense, can then check repeatedly for this being overwritten (in ms timer interrupt for example). can also check SP against some fixed limit
     * looks like heap (malloc) grows upwwars in memory, while the stack moves downwards
