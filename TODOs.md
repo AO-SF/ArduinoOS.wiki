@@ -1,6 +1,13 @@
 [Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # FIXMEs
+* adding e.g. /usr/games/rpg to /usr/games (both minifs volumes) succeeds, but is buggy
+    * cd to /usr/games and ls shows just sokoban stuff, but we can cd to /usr/games/rpg, and it has all of the data, also we can not do 'rpg' from /usr/games/rpg,, but we can do ./rpg
+    * because we are adding a virtual device as the child of a block device
+        * so when we do ls /usr/games we just ask minifs for children
+        * but really need to also loop over devices
+        * which we usually do, so must just be some places we don't
+    * but wait, we shouldn't really be allowed to add said dirs, perhaps if minifs parent dir is read-only it might work, but still complex
 * potential bug? if e.g. a process sends a signal to itself, we may modify proc data in execinstruction, then again in sendsignal (saving it), before saving now partially out-dated version again after execinstruction
 
 # TODOs
