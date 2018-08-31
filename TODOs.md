@@ -6,7 +6,6 @@
 # TODOs
 * add userpsace text editor - either just sed or similar, or better interactive editor
 * add userpsace hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
-* http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html, show using progmem for pin stuff
 * general stack/ram ideas:
     * idea of some kind of protection 'water line' barrier makes sense, can then check repeatedly for this being overwritten (in ms timer interrupt for example). can also check SP against some fixed limit
     * looks like heap (malloc) grows upwwars in memory, while the stack moves downwards
@@ -26,6 +25,9 @@
         * and get rid of factor completely, everywhere
 * update shell - perhaps wait for compiler first and rewite in that lanugage
     * shell needs to support a few more things like piping and redirecting
+        * piping test
+            * /home/tgbm6.sol: ``sawaawwwwwdddssdddsssaaaaadddddwwwaaassdssaawdsdwddsssaaawsdddwwwaaaasd``
+            * shell command:``cat /home/tgbm6.sol | sokoban tgbm6.sok``
     * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
     * need to support ifs, variables, loops etc in shell
     * the shell can now use waitpid return status in r0 to implement $$ (shell replaces it in commands, could also add e.g. !! for last command).
