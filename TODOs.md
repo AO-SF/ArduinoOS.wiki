@@ -75,37 +75,14 @@ then long term need to think about stuff like:
 * add mv - asm program doing same as cp then rm
 * man page viewer should search if no section given
 * Redirection of stdin/out in shell wouldn't be too hard to implement. The shell can change the relevant stdin/outFds before execing child. The shell would open whatever files needed to do the redirect, update envvars, exec the child, then close the files again afterwards.
-* consider adding other signals
-    * SIGALRM for timers
-* rpg game - should at least have a demo single level and the ability to walk around
 * with a flag/argument, kernel in PC mode could mount given directory as a block device of sorts in /media.	this way we do not need to keep rebuilding home directory for example. call the kernelfsblockdevice format for these hostdirectory, and compile out if ARDUINO defined
-* idea to speed up processes:
-	* we load and save all of procdata every tick
-	* but we probably dont need much of it (e.g. path)
-	* can just not load anything at all initially
-	* just load and save as needed, using getter/setters which just read/write the file (which is kept open throughout anyway)
-        * this fixes a bug actually, if e.g. a process sends a signal to itself, we may modify proc data in execinstruction, then again in sendsignal (saving it), before saving now partially out-dated version again after execinstruction
-* ProcManProcess struct is getting quite large - 8 bytes currently
-    * once we load procdata on demand, we could probably put a few fields into there
-        ```
-        #include <stddef.h>
-        printf("offsetof progmemFd %lu\n", offsetof(ProcManProcess, progmemFd));
-        ```
-    * waitingData8 and 16 won't be needed as we can just inspect regs
-    * the instructionCounter could presumably be in procdata as well
-    * this saves 5 bytes, taking us down to 3 (padded to 4 probably)
-    * technically we only need the procFd - so 1 byte per process is possible (so processes becomes an array of fds)
-    * this would mean sticking state and progmemFd into the procdata also
-    * what about procdata itself?
-        * is the skipFlag needed - can we not just advance IP by 1, 2 or 3 bytes where we currently set skipFlag=true?
+* bug? if e.g. a process sends a signal to itself, we may modify proc data in execinstruction, then again in sendsignal (saving it), before saving now partially out-dated version again after execinstruction
 * a disassembler is presumably doable in asm?
-	only has to parse instructions but we could either make a lib or just do it add hoc
-	then print a basic summary
-	perhaps initially it just gets instruction len and prints it with addr etc like other one
+	only has to parse instructions but we could either make a lib or just do it add hoc, then print a basic summary. perhaps initially it just gets instruction len and prints it with addr etc like other one
 * we can have priorities now where instructionspertick is changed per process
 * add /dev/random (based on genuine entropy) and then base /dev/urandom on it (and improve PRNG used). for the arduino we have some code somewhere which uses the timer jitter to produce 8bytes/s, in the wrapper we can just read /dev/random in the host (using similar blocking logic as /dev/ttyS0 does with stdin/out). the kernel will need a pool of say 8-32 bytes which it fills at the rate above, 8 bytes/s, until full. Processes can read from this, popping from the front, or blocking if empty (until kernel generates another byte shortly after)
-* update factor and fib - use 32 bit numbers (this will need int32print and int32fromstr)
-* use colours in utilities such as the shell, ls etc (via curses lib). need to think about terminal capabilities before introducing onto arduino        
+* update factor and fib to use 32 bit numbers (this will need int32print and int32fromstr)
+* use colours in utilities such as the shell, ls etc (via curses lib)        
 * sokoban game - would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
 * the PC version of the kernel could be more like an emulator (showing for example pin states, including the special LED at pin 13, providing a reset button, etc)
 
