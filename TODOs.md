@@ -22,13 +22,6 @@
 * analogue pins need thought regarding non-boolean read/writes, although they aren't even mapped to dev files yet so no hurry
     * initially can presumably just use 8 bit (rather than full 10 bit) crude version, taking single byte given on write, or giving byte when reading
     * later may want to change to 10 bit with 2 byte values
-* if shell gets an interrupt
-    * instead of immediately killing child, perhaps send it a suicide signal and wait up to 3s before forcibly killing
-    * this way e.g. blinkfast can close fd, and sokoban can reset terminal (not that is has a suicide handler yet)
-    * potentially related: suppose shell went into 'waiting for child to suicide' mode by setting a global flag
-        * that way further interrupt signals would check flag and abort
-        * problem is race conditions - there is a gap between checking and setting the flag
-        * so handlers should use new thread lib and use lock around handler
 * general stack/ram ideas:
     * idea of some kind of protection 'water line' barrier makes sense, can then check repeatedly for this being overwritten (in ms timer interrupt for example). can also check SP against some fixed limit
     * looks like heap (malloc) grows upwwars in memory, while the stack moves downwards
