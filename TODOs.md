@@ -51,7 +51,6 @@
     * e.g. ``format minifscustom /dev/eeprom``
     * which would write 64/128 bytes or so of header needed to setup a minifs volume
     * might want to wait until we decide if we will remove minifsfactor
-* add suicide handler to blink to exit immediately
 * finish man pages (sections 2 and 3)
 * update factor and fib to use 32 bit numbers (this will need int32print and int32fromstr)
 * use colours in utilities such as the shell, ls etc (via curses lib)
