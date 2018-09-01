@@ -47,7 +47,11 @@
     * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
     * need to support ifs, variables, loops etc in shell
     * the shell can now use waitpid return status in r0 to implement $$ (shell replaces it in commands, could also add e.g. !! for last command).
-* add suicide handler to blink, blinkfast and burn to exit immediately
+* userspace format utility to complement mount would be good
+    * e.g. ``format minifscustom /dev/eeprom``
+    * which would write 64/128 bytes or so of header needed to setup a minifs volume
+    * might want to wait until we decide if we will remove minifsfactor
+* add suicide handler to blink to exit immediately
 * finish man pages (sections 2 and 3)
 * update factor and fib to use 32 bit numbers (this will need int32print and int32fromstr)
 * use colours in utilities such as the shell, ls etc (via curses lib)
