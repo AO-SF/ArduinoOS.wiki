@@ -119,18 +119,6 @@
 	* only other problem is this also clears output regs
 	* if we did exclude r7, we could do pushall before call, and popall before ret, and then do standard stuff with r7
 	* actually also it shouldn't mess with r6 the sp, this makes it more useful, because being 1 byte it works with our desire to reduce overhead of call+ret (which is something like 7 instructions currently, but many more in reality to protect registers in caller)
-* bytecode: what if the skip command used opBReg to encode number of instructions to skip?
-	* in fib.s we need to skip about 4 if we want to use skip to 'break out' instead of 'not break out'
-	* so 3 bits is enough for this and other common cases
-	* we also never need skipdist=0, so can also offset so that opBReg= 000=>1, 001=>2, ..., 111=>8 to give one more value
-	* can change emulator to keep skipCounter rather than skipFlag
-	* just need to be a little bit careful given that we may insert extra instructions such as nops where one might not expect
-		* mov rX rY is implemented with OR followed by a NOP, we have plans to fix this however
-		* later jmp rX might also use OR copy technique and try to insert a NOP so we will need to fix this also
-	* a good solution is to allow a label as a skip dist argument
-		* in this case the assembler would verify the number of instructions (at compile time) between skip and the label, before generating the right value
-		* so instead of ```skiplt r3 4``` and 4 potentially being wrong, we have ```skiplt r3 loopend``` and if loopend is close enough, the assembler is happy, otherwise errors at compile time
-        * if we make sure we currently set opBReg to 0 then in the future old programs will not need to be reassembled (opb=0 => skip 1 instruction, as skip currently does)
 * disassembler: if we find 'rX=rY|rY' then just show rX=rY (same for rY&rY), with original in brackets afterwards
 * disassembler: if we find 'set r7 constant' then insert a programatically generated label at the address specified by constant, and show instead 'jmp LABEL'. Can also do other things:
 	* add newline and avoid printing addr etc
