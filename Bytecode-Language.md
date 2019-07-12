@@ -1,12 +1,12 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # Overview
-16-bit words with 8 registers - r0 through r7. Generally operations use only registers, with separate load/store instructions to access memory. Program code and const variables are kept in a separate read-only region (using lower 32kb range of the address space), while RAM data is stored in a RW'able file (using the upper 32kb range)
+16-bit words with 8 registers - r0 through r7. Generally operations use only registers, with separate load/store instructions to access memory (so a RISC architecture). Program code and const variables are kept in a separate read-only region (using the lower 32kb range of the address space), while RAM data is stored in a RW'able file (using the upper 32kb range)
 
 Instructions are processed as follows:
 
 * An 8 bit value *i0* is read from program memory at the address in the instruction pointer register (r7), which is then incremented. If the value of *i0* indicates we need to load another byte or two - *i1* and/or *i2* - we do so at the next address(es) and again increment the instruction pointer afterwards. We then combine these three parts to make an 8, 16 or 24 bit instruction.
-* The instruction is then parsed, with all register/memory values 'loaded' (so e.g. r0=r0+r1 will be fine despite using r0 more than once).
+* The instruction is then fully parsed, with all register/memory values 'loaded' (so e.g. r0=r0+r1 will be fine despite using r0 more than once).
 * Then, if applicable, the result is computed and stored back into the destination register/ram address.
 
 Programs start execution with r7 - the IP register - set to 0, and not much else. The stack pointer (r6) should be set up as one of the first instructions if it is to be used (pointing to somewhere in the upper 32kb RW region). The assembler does this by prepending a single ``set16 r6 constant`` instruction, filling in the value of the constant after calculating how much space the program allocates in RAM (so that the stack is beyond said allocations).
@@ -87,7 +87,6 @@ Bit | Condition
 7 | opA>=opB (greater equal)
 
 # Calling conventions
-The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4`` (in all current calls at least, if more than four are needed in the future we will presumably use the stack or put pointers to structures  in ``r1``-``r4``). The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also potentially be modified by the code itself to set up the call, of course).
+The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4``. The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also probably be clobbered by the code itself to set up the call, of course).
 
-For calling functions the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack before the return address is pushed. The return value, if any, should be placed in ``r0`` before returning.
-
+For calling standard functions, the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack before the return address is pushed. The return value, if any, should be placed in ``r0`` before returning.
