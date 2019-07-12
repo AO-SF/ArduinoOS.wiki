@@ -43,6 +43,7 @@ Such files come in three kinds:
 * directory device files - these are used to create directories which do not exist on any medium, such as the root directory and ``/dev``. As these are not backed by any real storage they can only contain other virtual device files, not standard files.
 
 The table below lists all current device files in ``/dev``.
+
 | Path | Description |
 |------|-------------|
 | /dev/eeprom | Block device with the flat file format backed by the remaining 3kb of EEPROM left after ``/etc`` is allocated. |
