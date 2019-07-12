@@ -5,6 +5,8 @@
 * Userspace
     * [Signals](https://github.com/AO-SF/ArduinoOS/wiki/Signals)
     * [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls)
+* Languages
+    * [Assembly](https://github.com/AO-SF/ArduinoOS/wiki/Assembly-Language)
 * [Tools](https://github.com/AO-SF/ArduinoOS/wiki/Tools)
 
 # TODOs
