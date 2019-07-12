@@ -3,6 +3,7 @@
     * [Virtual File System](https://github.com/AO-SF/ArduinoOS/wiki/Virtual%20File%20System)
     * [Processes](https://github.com/AO-SF/ArduinoOS/wiki/Processes)
     * [Boot Process](https://github.com/AO-SF/ArduinoOS/wiki/Boot%20Process)
+    * [Shutdown Process](https://github.com/AO-SF/ArduinoOS/wiki/Shutdown%20Process)
 * Userspace
     * [Signals](https://github.com/AO-SF/ArduinoOS/wiki/Signals)
     * [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls)
