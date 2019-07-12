@@ -1,7 +1,6 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
-# Bytecode
-## Overview
+# Overview
 16-bit words with 8 registers - r0 through r7. Generally operations use only registers, with separate load/store instructions to access memory. Program code and const variables are kept in a separate read-only region (using lower 32kb range of the address space), while RAM data is stored in a RW'able file (using the upper 32kb range)
 
 Instructions are processed as follows:
@@ -16,7 +15,7 @@ Most syscalls are handled as standard instructions, returning immediately, but s
 
 Note also that no malloc or sbrk type calls are required to allocate RAM - it is simply expanded as written to (currently the process is killed without warning if we run out of RAM - not ideal).
 
-## Registers
+# Registers
 
 Register | Name | Description
 ---------|------|-------------
@@ -29,7 +28,7 @@ r5 | S | Scratch register used by assembler (general purpose if one avoids all p
 r6 | SP | Stack pointer (points just beyond last pushed item, general purpose if one avoids using push, pop, call and ret - see assembler ``nostack`` command)
 r7 | IP | Instruction pointer (generally points to the *next* instruction to be run)
 
-## Instructions
+# Instructions
 Instructions are encoded either as one, two or three bytes. For exact details see kernel/bytecode.c but a list of operations is given below (all instructions operate on registers unless stated otherwise):
 
 Bits                  | Name               | Length (bytes) | Description
@@ -87,8 +86,7 @@ Bit | Condition
 6 | opA>opB (greater than)
 7 | opA>=opB (greater equal)
 
-
-## Calling conventions
+# Calling conventions
 The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4`` (in all current calls at least, if more than four are needed in the future we will presumably use the stack or put pointers to structures  in ``r1``-``r4``). The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also potentially be modified by the code itself to set up the call, of course).
 
 For calling functions the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack before the return address is pushed. The return value, if any, should be placed in ``r0`` before returning.
