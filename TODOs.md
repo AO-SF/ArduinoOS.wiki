@@ -1,4 +1,4 @@
-[Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
+[Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # FIXMEs
 * adding e.g. /usr/games/rpg to /usr/games (both minifs volumes) succeeds, but is buggy
