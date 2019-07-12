@@ -7,6 +7,8 @@
 * Userspace
     * [Signals](https://github.com/AO-SF/ArduinoOS/wiki/Signals)
     * [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls)
+    * [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs)
+    * [Libraries](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Libraries)
 * Languages
     * [Bytecode](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language)
     * [Assembly](https://github.com/AO-SF/ArduinoOS/wiki/Assembly-Language)
