@@ -5,7 +5,7 @@ The Virtual File System provides a consistent way for both kernel space and user
 
 In the kernel this is mainly implemented by ``kernelfs.c``, which provides all of the usual file/directory functions such as open/close and read/write. It also provides mechanisms for kernel space to register virtual device files, which includes mounting new volumes.
 
-User space accesses the VFS via a syscall based API, including calls such as ``open`` and ``write`` (see XXXXX syscalls link for more information on system calls). However most programs will want to use the standard library wrappers as described in XXXXX link. There are also user space utilities to do things such as create/delete files and mount/unmount volumes, see XXXX link.
+User space accesses the VFS via a syscall based API, including calls such as ``open`` and ``write`` (see [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls) for more information). However most programs will want to use the standard library wrappers as described in XXXXX link. There are also user space utilities to do things such as create/delete files and mount/unmount volumes, see XXXX link.
 
 # Structure
 * / - root
@@ -13,7 +13,7 @@ User space accesses the VFS via a syscall based API, including calls such as ``o
 * /dev - contains special device files such as ``/dev/null``. These are implemented in software. See [virtual devices files](#Virtual-Device-Files) for more information.
 * /etc - space for configuration files, 1kb, stored in EEPROM formatted as a 'MiniFs'.
     * /etc/startup - ran by ``init`` on startup before it drops into a shell. Currently implemented as a shell script which mounts a the user's home directory from the EEPROM virtual device file.
-    * /etc/shutdown -ran by ``init`` when the system is shutting down (see xxxxx link). Currently implemented as a shell script which unmounts the user's home directory.
+    * /etc/shutdown - ran by ``init`` when the system is shutting down (see xxxxx link). Currently implemented as a shell script which unmounts the user's home directory.
 * /home - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card (once we have SD card support).
 * /lib - contains assembler library files for things such as the standard library. If space, stored in read-only PROGMEM formatted as a 'MiniFs'.
 * /media - currently unused but we plan to mount external drives such as SD cards here
