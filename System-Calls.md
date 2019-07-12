@@ -1,0 +1,52 @@
+[Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
+
+# System Call Overview
+System calls - or syscalls - are an API for user space processes to do operations which would normally require them to be running in kernel space, such as accessing hardware and managing processes.
+
+They are invoked using a special instruction, and use register ``r0`` to indicate which syscall to run. Arguments are generally then passed via subsequent registers.
+
+As we have a large 16 bit range to assign to functions, they are split into categories, with up to 256 allowed per category.
+
+# List of System Calls
+
+|Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description |
+|----------|---|--------|----|----|----|----|----|-------------|
+|        0 | 0 | exit   |  0 | status | | | | exit current process with given status |
+|        0 | 1 | getpid |  1 |    |    |    |    | get current process id and store it into r0 |
+|        0 | 2 | argc   |  2 |    |    |    |    | returns argc in r0 |
+|        0 | 3 | argvn  |  3 |  n | buf | len |  | puts argv[n] into given buf (up to len bytes), returns actual size of argv[n] (which is 0 if n>=argc) |
+|        0 | 4 | fork   |  4 |    |    |    |    | fork current process. on success the parent's r0 register contains the child PID, while the child's r0 register contains 0. on failure ProcManPidMax is returned |
+|        0 | 5 | exec   |   5 | path | arg1 |arg2|arg3| change current process image to that at the given path. on success does not return |
+|        0 | 6 | waitpid | 6 | pid | timeout |    |    | waits until the given pid has been killed (if pid does not exist to begin with, returns immediately. if the process still exists after timeout seconds, returns anyway (unless timeout=0, in which case timeout is infinite) |
+|        0 | 7 | getpidpath | 7 | pid | buf |   |    | fills buf with path pid is executing, returns 1/0 in r0 based on whether process exists |
+|        0 | 8 | getpidstate | 8 | pid | buf |   |    | fills buf with state of pid as a str, returns 1/0 in r0 based on whether process exists |
+|        0 | 9 | getallcpucounts | 9 | buf | |    |     | TODO: document |
+|        0 | 10 | kill | 10 | pid | |    |     | kill process with given id |
+|        0 | 11 | getpidram | 11 | pid | |    |     | returns size of ram used by process with given pid |
+|        0 | 12 | signal | 12 | pid | signalid | | | send given signal to given process |
+|        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 |
+|        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 |
+|        1 | 2 | open   | 258 | path | |    |    | fd stored in r0, returns 0 on failure |
+|        1 | 3 | close   | 259 | fd | |    |    | closes given fd |
+|        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
+|        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
+|        1 | 6 | resizefile | 262 | path | newSize | | | resize given file, with boolean result stored back into r0. if path does not exist, we attempt to create it also |
+|        1 | 7 | getfilelen | 263 | pathh |      |  | | puts size into r0 (0 if file does not exist, or is a directory) |
+|        1 | 8 | tryreadbyte | 264 | fd | |   |    | attempts to read a byte from the given fd, returning 256 on failure. if no input waiting, returning immediately (unlike standard read syscall) |
+|        1 | 9 | isdir | 265 | pathBuf | |   |    | is the given path a directory? returns boolean result in r0 |
+|        1 |10 | fileexists | 266 | pathBuf | |   |    | does the given path exist? returns boolean result in r0 |
+|        1 |11 | delete | 267 | pathBuf | |   |    | fails if non-empty dir, among other results. returns boolean result in r0 |
+|        2 | 0 | envgetstdinfd | 512 | | |    |    | puts stdinfd into r0 |
+|        2 | 1 | envsetstdinfd | 513 | stdinfd | |    |    | sets stdinfd from r1 |
+|        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
+|        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
+|        2 | 4 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf |
+|        2 | 5 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer) |
+|        2 | 6 | envgetstdoutfd | 518 | | |    |    | puts stdoutfd into r0 |
+|        2 | 7 | envsetstdoutfd | 519 | stdoutfd | |    |    | sets stdoutfd from r1 |
+|        3 | 0 |timemonotonic|768|  | |    |    | returns time in seconds since boot in r0 |
+|        4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler. addr should be less than 256 |
+|        5 | 0 |shutdown|1280| | ||| shutdown (busy halts on arduino) |
+|        5 | 1 |mount|1281|type|devicepath|dirpath|| mount given device, of the given format/type, at dirpath. returns boolean success result in r0 |
+|        5 | 2 |unmount|1282|devicepath|||| unmount |
+|        5 | 3 |ioctl|1283|fd|commandid|data1|| ioctl |
