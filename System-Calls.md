@@ -1,4 +1,4 @@
-[Back](https://github.com/AO-SF/ArduinoOS/wiki/Home)
+[Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # System Call Overview
 System calls - or syscalls - are an API for user space processes to do operations which would normally require them to be running in kernel space, such as accessing hardware and managing processes.
