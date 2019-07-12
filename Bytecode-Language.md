@@ -1,0 +1,95 @@
+[Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
+
+# Bytecode
+## Overview
+16-bit words with 8 registers - r0 through r7. Generally operations use only registers, with separate load/store instructions to access memory. Program code and const variables are kept in a separate read-only region (using lower 32kb range of the address space), while RAM data is stored in a RW'able file (using the upper 32kb range)
+
+Instructions are processed as follows:
+
+* An 8 bit value *i0* is read from program memory at the address in the instruction pointer register (r7), which is then incremented. If the value of *i0* indicates we need to load another byte or two - *i1* and/or *i2* - we do so at the next address(es) and again increment the instruction pointer afterwards. We then combine these three parts to make an 8, 16 or 24 bit instruction.
+* The instruction is then parsed, with all register/memory values 'loaded' (so e.g. r0=r0+r1 will be fine despite using r0 more than once).
+* Then, if applicable, the result is computed and stored back into the destination register/ram address.
+
+Programs start execution with r7 - the IP register - set to 0, and not much else. The stack pointer (r6) should be set up as one of the first instructions if it is to be used (pointing to somewhere in the upper 32kb RW region). The assembler does this by prepending a single ``set16 r6 constant`` instruction, filling in the value of the constant after calculating how much space the program allocates in RAM (so that the stack is beyond said allocations).
+
+Most syscalls are handled as standard instructions, returning immediately, but some such as waitpid can put the process into a waiting state until an event wakes them up (returning to an active state, and returning from the syscall invocation).
+
+Note also that no malloc or sbrk type calls are required to allocate RAM - it is simply expanded as written to (currently the process is killed without warning if we run out of RAM - not ideal).
+
+## Registers
+
+Register | Name | Description
+---------|------|-------------
+r0 | A | General purpose (syscall id)
+r1 | B | General purpose (syscall arg1)
+r2 | C | General purpose (syscall arg2)
+r3 | D | General purpose (syscall arg3)
+r4 | E | General purpose (syscall arg4)
+r5 | S | Scratch register used by assembler (general purpose if one avoids all pseudo assembler instructions which use it - see assembler ``noscratch`` command)
+r6 | SP | Stack pointer (points just beyond last pushed item, general purpose if one avoids using push, pop, call and ret - see assembler ``nostack`` command)
+r7 | IP | Instruction pointer (generally points to the *next* instruction to be run)
+
+## Instructions
+Instructions are encoded either as one, two or three bytes. For exact details see kernel/bytecode.c but a list of operations is given below (all instructions operate on registers unless stated otherwise):
+
+Bits                  | Name               | Length (bytes) | Description
+----------------------|--------------------|----------------|--------------
+``00dddsss``          | MemoryStore8       | 1 | *dest=src 8 bit store
+``01dddsss``          | MemoryLoad8        | 1 | dest=*src 8 bit load
+``10aaasss``          | MemoryXchg8        | 1 | swap byte in memory at addr in reg aaa, with value in reg bbb
+``111iiiid.ddxxxxxx`` | ALU operation      | 2 | i is type
+1 operand             |                    | 2 |
+``1110000d.ddaaa000`` |             AluNot | 2 | dest=~opA
+``1110000d.ddaaa001`` |            AluSkip | 2 | if (dest&(1<<opA)) we skip the next instruction (opA is interpreted as a literal constant)
+``1110000d.ddsss010`` |         AluStore16 | 2 | *dest=src 16 bit store
+``1110000d.ddsss011`` |          AluLoad16 | 2 | dest=*src 16 bit load
+``1110000d.ddaaa100`` |           reserved | 2 |
+``1110000d.ddaaa101`` |           reserved | 2 |
+``1110000d.ddaaa110`` |           reserved | 2 |
+``1110000d.ddaaa111`` |           reserved | 2 |
+2 operands            |                    | 2 |
+``1110000d.ddaaabbb`` |             AluAdd | 2 | dest=opA+opB
+``1110001d.ddaaabbb`` |             AluSub | 2 | dest=opA-opB
+``1110010d.ddaaabbb`` |             AluMul | 2 | dest=opA*opB
+``1110011d.ddaaabbb`` |             AluDiv | 2 | dest=opA/opB
+``1110100d.ddaaabbb`` |             AluXor | 2 | dest=opA^opB
+``1110101d.ddaaabbb`` |              AluOr | 2 | dest=opA|opB
+``1110110d.ddaaabbb`` |             AluAnd | 2 | dest=opA&opB
+``1110111d.ddaaabbb`` |             AluCmp | 2 | dest=cmp(opA, opB), see below
+``1111000d.ddaaabbb`` |       AluShiftLeft | 2 | dest=opA<<opB
+``1111001d.ddaaabbb`` |      AluShiftRight | 2 | dest=opA>>opB
+misc                  |                    | 2 |
+``1111010d.ddnnnnnn`` |            AluIncN | 2 | dest+=(n+1) repeated inc
+``1111011d.ddnnnnnn`` |            AluDecN | 2 | dest-=(n+1) repeated dec
+``1111100d.ddxxxxxx`` |           reserved | 2 |
+``1111101d.ddxxxxxx`` |           reserved | 2 |
+``1111110d.ddxxxxxx`` |           reserved | 2 |
+``1111111d.ddxxxxxx`` |           reserved | 2 |
+``1100iiii``          | Misc operation (short) | 1 | i is type
+``11000000``          | MiscNop            | 1 | null-operation
+``11000001``          | MiscSyscall        | 1 | syscall (syscall number in r0)
+``11000010 ... 11001111`` |                | 1 | reserved (14 total)
+``11010ddd.vvvvvvvv`` | MiscSet8           | 2 | dest=value set to 8 bit constant (upper half cleared)
+``11011ddd.vvvvvvvv.vvvvvvvv`` | MiscSet16 | 3 | dest=value set to 16 bit constant
+
+There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip alu instruction.
+
+dest=cmp(opA, opB) produces a bit-field with the following bits set if the condition is true (where 0 is the LSB, with all other bits set to 0):
+
+Bit | Condition
+--|------------------
+0 | opA==opB (equal)
+1 | opA==0 (equal zero)
+2 | opA!=opB (not equal)
+3 | opA!=0 (not equal zero)
+4 | opA<opB (less than)
+5 | opA<=opB (less equal)
+6 | opA>opB (greater than)
+7 | opA>=opB (greater equal)
+
+
+## Calling conventions
+The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4`` (in all current calls at least, if more than four are needed in the future we will presumably use the stack or put pointers to structures  in ``r1``-``r4``). The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also potentially be modified by the code itself to set up the call, of course).
+
+For calling functions the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack before the return address is pushed. The return value, if any, should be placed in ``r0`` before returning.
+
