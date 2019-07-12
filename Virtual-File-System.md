@@ -5,11 +5,11 @@ The Virtual File System provides a consistent way for both kernel space and user
 
 In the kernel this is mainly implemented by ``kernelfs.c``, which provides all of the usual file/directory functions such as open/close and read/write. It also provides mechanisms for kernel space to register virtual device files, which includes mounting new volumes.
 
-User space accesses the VFS via a syscall based API, including calls such as ``open`` and ``write`` (see [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls) for more information). However most programs will want to use the standard library wrappers as described in XXXXX link. There are also user space utilities to do things such as create/delete files and mount/unmount volumes, see XXXX link.
+User space accesses the VFS via a syscall based API, including calls such as ``open`` and ``write`` (see [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls) for more information). However most programs will want to use the standard library wrappers (as described in [Libraries](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Libraries)). There are also user space utilities to do things such as create/delete files and mount/unmount volumes (see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs)).
 
 # Structure
 * / - root
-* /bin - contains essential utilities such as ``true``, ``sh``, ``cat``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list of programs/utilities see XXXXX link.
+* /bin - contains essential utilities such as ``true``, ``sh``, ``cat``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
 * /dev - contains special device files such as ``/dev/null``. These are implemented in software. See [virtual devices files](#Virtual-Device-Files) for more information.
 * /etc - space for configuration files, 1kb, stored in EEPROM formatted as a 'MiniFs'.
     * /etc/startup - ran by ``init`` on startup before it drops into a shell. Currently implemented as a shell script which mounts a the user's home directory from the EEPROM virtual device file. Also see [Boot Process](https://github.com/AO-SF/ArduinoOS/wiki/Boot%20Process).
@@ -19,7 +19,7 @@ User space accesses the VFS via a syscall based API, including calls such as ``o
 * /media - currently unused but we plan to mount external drives such as SD cards here
 * /tmp - directory to create temporary files in. 1-2kb, stored in SRAM formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state but can be used from user space.
 * usr - contains read only files such as utilities which are not important enough to be in ``/bin``
-    * /usr/bin - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list of programs/utilities see XXXXX link.
+    * /usr/bin - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
     * /usr/games - currently contains a [Sokoban](https://en.wikipedia.org/wiki/Sokoban) style game. Stored in read-only PROGMEM formatted as a 'MiniFs'
     * /usr/man - man pages, stored in read-only PROGMEM formatted as a 'MiniFs'. Split into three categories:
         * /usr/man/1 - user commands
