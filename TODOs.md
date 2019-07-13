@@ -8,7 +8,7 @@
         * but really need to also loop over devices
         * which we usually do, so must just be some places we don't
     * but wait, we shouldn't really be allowed to add said dirs, perhaps if minifs parent dir is read-only it might work, but still complex
-* potential bug? if e.g. a process sends a signal to itself, we may modify proc data in execinstruction, then again in sendsignal (saving it), before saving now partially out-dated version again after execinstruction
+* potential bug? if e.g. a process sends a signal to itself, we may modify proc data in execinstruction, then again in sendsignal (saving it), before saving now partially out-dated version again after execinstruction. later: without looking at code naive fix would be to save data in execinstruction before sendsignal, then reload after before saving again
 
 # TODOs
 * add userpsace text editor - either just sed or similar, or better interactive editor
@@ -29,7 +29,7 @@
    * annoying but necessary, and signals array will probably only grow. unless they can be stored in some kind of header table in the exectable itself perhaps, will save 4 bytes
     * so registering syscall does not exist. instead send looks through first few bytes of exec to see if handler entry set to a valid ptr. easy for SendSignal() to read nth byte of progmem to look for addr
     * bytecode change:
-        * currently first 2 bytes are 'GG', which do nothing, so would need a jump after this, to end of header, followed by header data itself - currently 4* 8 bit pointers (might as well just make 16 bit and have no restriction)
+        * currently first 2 bytes are 'GG', which do nothing, so would need a jump after this, to end of header, followed by header data itself - currently 4* 8 bit pointers (might as well just make 16 bit and have no restriction), actually we don't want to add too many bytes to every single executable
         * assembler would be generating this. so there would perhaps be a signalhandler keyword, taking signal id then label to jump to
 * kernel could also format etc like it does home if it does not seem to exist - won't have startup or shutdown but this is fine
 * minifsfactor makes no sense applied to file sizes?
