@@ -8,30 +8,22 @@
         * but really need to also loop over devices
         * which we usually do, so must just be some places we don't
     * but wait, we shouldn't really be allowed to add said dirs, perhaps if minifs parent dir is read-only it might work, but still complex
-* potential bug? if e.g. a process sends a signal to itself, we may modify proc data in execinstruction, then again in sendsignal (saving it), before saving now partially out-dated version again after execinstruction. later: without looking at code naive fix would be to save data in execinstruction before sendsignal, then reload after before saving again
+* potential bug?
+    * if a process sends a signal to itself, we may modify proc data in execinstruction,
+    * then modify it again in sendsignal (saving it),
+    * before saving now partially out-dated version again after execinstruction.
+    * DJW: without looking at the code a naive fix would be to save the data in execinstruction twice - once before sendsignal, then reload after, before saving again at the end
 
 # TODOs
 * add userpsace text editor - either just sed or similar, or better interactive editor
 * add userpsace hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
-* rename binaries to e.g. aosasm, aosemu, aoskernel, aosdisasm and think about installing them, and the asm libs perhaps (using -I flag to assember).
-* add restart flag to shutdown syscall (or similar). apparently we can use the watchdog to cause a reset?
 * can move several arrays to progmem
     * procman - getpidstate strings
     * pin.c arrays - see http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html for partial example
     * others?
 * analogue pins need thought regarding non-boolean read/writes, although they aren't even mapped to dev files yet so no hurry
-    * initially can presumably just use 8 bit (rather than full 10 bit) crude version, taking single byte given on write, or giving byte when reading
+    * initially can presumably just use 8 bit (rather than full 10 bit) crude version, taking single byte given on write, or providing a byte when reading
     * later may want to change to 10 bit with 2 byte values
-* general stack/ram ideas:
-    * idea of some kind of protection 'water line' barrier makes sense, can then check repeatedly for this being overwritten (in ms timer interrupt for example). can also check SP against some fixed limit
-    * looks like heap (malloc) grows upwwars in memory, while the stack moves downwards
-* procmandata struct is 33 bytes, too large
-   * annoying but necessary, and signals array will probably only grow. unless they can be stored in some kind of header table in the exectable itself perhaps, will save 4 bytes
-    * so registering syscall does not exist. instead send looks through first few bytes of exec to see if handler entry set to a valid ptr. easy for SendSignal() to read nth byte of progmem to look for addr
-    * bytecode change:
-        * currently first 2 bytes are 'GG', which do nothing, so would need a jump after this, to end of header, followed by header data itself - currently 4* 8 bit pointers (might as well just make 16 bit and have no restriction), actually we don't want to add too many bytes to every single executable
-        * assembler would be generating this. so there would perhaps be a signalhandler keyword, taking signal id then label to jump to
-* kernel could also format etc like it does home if it does not seem to exist - won't have startup or shutdown but this is fine
 * minifsfactor makes no sense applied to file sizes?
     * with only 1 extra byte we could store as 16 bit like length
     * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
@@ -53,13 +45,16 @@
     * might want to wait until we decide if we will remove minifsfactor
 * finish man pages (sections 2 and 3)
 * update factor and fib to use 32 bit numbers (this will need int32print and int32fromstr)
-* use colours in utilities such as the shell, ls etc (via curses lib)
 * man page viewer should search if no section given
 * add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
 * on mega we can also map other 3 serials to /dev/ttySx
 
 # Features
-* add screen: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53. for now make a terminal like driver in kernel and map to /dev/ttyS1/5 or w/e
+* add restart flag to shutdown syscall (or similar). apparently we can use the watchdog to cause a reset?
+* add screen
+    * DJW notes: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53.
+    * for now make a terminal like driver in kernel and map to /dev/ttyS1/5 or w/e
+    * will have to make a different driver to support pixel drawing, which would presumably not actually be used pixel-wise as this will be too slow
 * sokoban
 	* add some event when all goals covered - perhaps print a message but just let user continue/quit
 	* could support run-length encoding in sokoban levels. so when loading level, if we find a digit - 2-9 - we can repeat the char after
@@ -67,17 +62,12 @@
 	* sokoban game - would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
 * add support for wifi chips on arduino (and presumably in wrapper also)
 * add mv - asm program doing same as cp then rm
-* with a flag/argument, kernel in PC mode could mount given directory as a block device of sorts in /media.	this way we do not need to keep rebuilding home directory for example. call the kernelfsblockdevice format for these hostdirectory, and compile out if ARDUINO defined
-* a disassembler is presumably doable in asm for running in userspace?
-	* only has to parse instructions but we could either make a lib or just do it add hoc, then print a basic summary.
-	* perhaps initially it just gets instruction len and prints it with addr etc like other one
 * we can have priorities now where instructionspertick is changed per process
 * add /dev/random (based on genuine entropy) and then base /dev/urandom on it (and improve PRNG used).
 	* for the arduino we have some code somewhere which uses the timer jitter to produce 8bytes/s,
 	* in the wrapper we can just read /dev/random in the host (using similar blocking logic as /dev/ttyS0 does with stdin/out).
 	* the kernel will need a pool of say 8-32 bytes which it fills at the rate above, 8 bytes/s, until full.
 	* Processes can read from this, popping from the front, or blocking if empty (until kernel generates another byte shortly after)
-* the PC version of the kernel could be more like an emulator (with a gui showing for example pin states, including the special LED at pin 13, providing a reset button, etc)
 * assembler: when generating call instruction, we can just push the actual return addr via a set16 call, rather than having to take r7 and doing inc9
 * assembler: could now allow constants in alu ops via scratch register, e.g. in fib.s we do: ``mov r2 '0'; add r3 r3 r2``, instead we could do: ``add r3 r3 '0'``, which would get translated to: ``mov S 48; add r3 r3 S``.
 * assembler: support trailing backslash to join lines (will be used in rpg tiles.s)
@@ -157,7 +147,7 @@
 ### Static
 When compiling statically all information is available to the assembler/compiler. So we take the main source file and append any included/linked source files, before doing another pass to fill in label addresses.
 
-Alternatively an idea is to produce an object file per file/module - the same as a one produced as described below to be dynamic (so position-independant etc) - but then linking statically later being handled differently.
+Alternatively an idea is to produce an object file per file/module - the same as a one produced as described below to be dynamic (so position-independent etc) - but then linking statically later being handled differently.
 
 ### Dynamic
 Dynamic linking first requires producing a shared/dynamic library. This would be compiled slightly differently to a standard executable as follows:
