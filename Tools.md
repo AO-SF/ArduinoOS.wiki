@@ -3,7 +3,7 @@
 Included in the main repository are a collection of tools to ease development.
 
 # Assembler
-Takes assembly file, along with any includes, and outputs assembled bytecode. Supports most genuine instructions and adds some of its own such as defines, labels, skipLT etc.
+Takes an assembly file and outputs assembled bytecode. Supports most genuine instructions and adds some of its own such as defines, labels, skipLT etc.
 
 ```
 Usage: ./bin/assembler [--verbose] [-Iincludepath] inputfile outputfile
