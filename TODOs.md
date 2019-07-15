@@ -15,6 +15,7 @@
 * add userpsace hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
 * rename binaries to e.g. aosasm, aosemu, aoskernel, aosdisasm and think about installing them, and the asm libs perhaps (using -I flag to assember).
     * change existing ``make install`` to ``make upload`` also
+* add restart flag to shutdown syscall (or similar). apparently we can use the watchdog to cause a reset?
 * can move several arrays to progmem
     * procman - getpidstate strings
     * pin.c arrays - see http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html for partial example
