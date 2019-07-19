@@ -67,7 +67,8 @@ misc                  |                    | 2 |
 ``1100iiii``          | Misc operation (short) | 1 | i is type
 ``11000000``          | MiscNop            | 1 | null-operation
 ``11000001``          | MiscSyscall        | 1 | syscall (syscall number in r0)
-``11000010 ... 11001111`` |                | 1 | reserved (14 total)
+``11000010``          | MiscClearInstructionCache | 1 | clear any cached instructions (will slow down execution significantly if used often but is required if the code is modified while running)
+``11000011 ... 11001111`` |                | 1 | reserved (13 total)
 ``11010ddd.vvvvvvvv`` | MiscSet8           | 2 | dest=value set to 8 bit constant (upper half cleared)
 ``11011ddd.vvvvvvvv.vvvvvvvv`` | MiscSet16 | 3 | dest=value set to 16 bit constant
 
