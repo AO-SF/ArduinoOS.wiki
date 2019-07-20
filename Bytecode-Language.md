@@ -36,43 +36,36 @@ Bits                  | Name               | Length (bytes) | Description
 ``00dddsss``          | MemoryStore8       | 1 | *dest=src 8 bit store
 ``01dddsss``          | MemoryLoad8        | 1 | dest=*src 8 bit load
 ``10aaasss``          | MemoryXchg8        | 1 | swap byte in memory at addr in reg aaa, with value in reg bbb
-``111iiiid.ddxxxxxx`` | ALU operation      | 2 | i is type
-1 operand             |                    | 2 |
-``1110000d.ddaaa000`` |             AluNot | 2 | dest=~opA
-``1110000d.ddaaa001`` |            AluSkip | 2 | if (dest&(1<<opA)) we skip the next instruction (opA is interpreted as a literal constant)
-``1110000d.ddsss010`` |         AluStore16 | 2 | *dest=src 16 bit store
-``1110000d.ddsss011`` |          AluLoad16 | 2 | dest=*src 16 bit load
-``1110000d.ddaaa100`` |           reserved | 2 |
-``1110000d.ddaaa101`` |           reserved | 2 |
-``1110000d.ddaaa110`` |           reserved | 2 |
-``1110000d.ddaaa111`` |           reserved | 2 |
-2 operands            |                    | 2 |
-``1110000d.ddaaabbb`` |             AluAdd | 2 | dest=opA+opB
-``1110001d.ddaaabbb`` |             AluSub | 2 | dest=opA-opB
-``1110010d.ddaaabbb`` |             AluMul | 2 | dest=opA*opB
-``1110011d.ddaaabbb`` |             AluDiv | 2 | dest=opA/opB
-``1110100d.ddaaabbb`` |             AluXor | 2 | dest=opA^opB
-``1110101d.ddaaabbb`` |              AluOr | 2 | dest=opA|opB
-``1110110d.ddaaabbb`` |             AluAnd | 2 | dest=opA&opB
-``1110111d.ddaaabbb`` |             AluCmp | 2 | dest=cmp(opA, opB), see below
-``1111000d.ddaaabbb`` |       AluShiftLeft | 2 | dest=opA<<opB
-``1111001d.ddaaabbb`` |      AluShiftRight | 2 | dest=opA>>opB
-misc                  |                    | 2 |
-``1111010d.ddnnnnnn`` |            AluIncN | 2 | dest+=(n+1) repeated inc
-``1111011d.ddnnnnnn`` |            AluDecN | 2 | dest-=(n+1) repeated dec
-``1111100d.ddaaa000`` |          AluPush16 | 2 | [d]=a,d+=2 - 16 bit push
-``1111100d.ddaaa001`` |           AluPop16 | 2 | d-=2,a=[d] - 16 bit pop
-``1111100d.ddaaaxxx`` |           reserved | 2 | where xxx ranges from 010 to 111
-``1111101d.ddxxxxxx`` |           reserved | 2 |
-``1111110d.ddxxxxxx`` |           reserved | 2 |
-``1111111d.ddxxxxxx`` |           reserved | 2 |
 ``1100iiii``          | Misc operation (short) | 1 | i is type
 ``11000000``          | MiscNop            | 1 | null-operation
 ``11000001``          | MiscSyscall        | 1 | syscall (syscall number in r0)
 ``11000010``          | MiscClearInstructionCache | 1 | clear any cached instructions (will slow down execution significantly if used often but is required if the code is modified while running)
-``11000011 ... 11001111`` |                | 1 | reserved (13 total)
+``11000011 ``         | reserved           | 1 | 13 free in this range
+``...``               | ...                | 1 |
+``11001111``          | reserved           | 1 |
 ``11010ddd.vvvvvvvv`` | MiscSet8           | 2 | dest=value set to 8 bit constant (upper half cleared)
 ``11011ddd.vvvvvvvv.vvvvvvvv`` | MiscSet16 | 3 | dest=value set to 16 bit constant
+``111iiiid.ddxxxxxx`` | ALU operation      | 2 | ``i`` is type
+``1110000d.ddnnnnnn`` |            AluIncN | 2 | ``dest+=(n+1)`` repeated inc
+``1110001d.ddnnnnnn`` |            AluDecN | 2 | ``dest-=(n+1)`` repeated dec
+``1110010d.ddaaabbb`` |             AluAdd | 2 | ``dest=opA+opB``
+``1110011d.ddaaabbb`` |             AluSub | 2 | ``dest=opA-opB``
+``1110100d.ddaaabbb`` |             AluMul | 2 | ``dest=opA*opB``
+``1110101d.ddaaabbb`` |             AluDiv | 2 | ``dest=opA/opB``
+``1110110d.ddaaabbb`` |             AluXor | 2 | ``dest=opA^opB``
+``1110111d.ddaaabbb`` |              AluOr | 2 | ``dest=opA|opB``
+``1111000d.ddaaabbb`` |             AluAnd | 2 | ``dest=opA&opB``
+``1111001d.ddaaa000`` |             AluNot | 2 | ``dest=~opA``
+``1111010d.ddaaabbb`` |             AluCmp | 2 | ``dest=cmp(opA, opB)``, see below
+``1111011d.ddaaabbb`` |       AluShiftLeft | 2 | ``dest=opA<<opB``
+``1111100d.ddaaabbb`` |      AluShiftRight | 2 | ``dest=opA>>opB``
+``1111101d.ddaaabbb`` |            AluSkip | 2 | ``if (dest&(1<<opA))`` we skip the next ``opB+1`` instructions (opA and opB are interpreted as literal constants)
+``1111110d.ddsss000`` |         AluStore16 | 2 | ``*dest=src`` 16 bit store
+``1111110d.ddsss001`` |          AluLoad16 | 2 | ``dest=*src`` 16 bit load
+``1111110d.ddsss010`` |           reserved | 2 | 6 free in this range
+``...``               |                ... | 2 |
+``1111110d.ddsss111`` |           reserved | 2 |
+``1111111d.ddxxxxxx`` |           reserved | 2 |
 
 There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip alu instruction.
 
