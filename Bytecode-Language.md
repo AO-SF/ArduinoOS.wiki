@@ -62,8 +62,10 @@ Bits                  | Name               | Length (bytes) | Description
 ``1111101d.ddsss000`` |             AluNot | 2 | ``dest=~opA``
 ``1111101d.ddsss001`` |         AluStore16 | 2 | ``*dest=src`` 16 bit store
 ``1111101d.ddsss010`` |          AluLoad16 | 2 | ``dest=*src`` 16 bit load
-``1111101d.ddsss011`` |           reserved | 2 | 5 free in this range
-``...``               |                ... | 2 |
+``1111101d.ddsss011`` |          AluPush16 | 2 | ``*dest=src, dest+=2`` 16 bit push
+``1111101d.ddsss100`` |           AluPop16 | 2 | ``src-=2, dest=*src`` 16 bit pop
+``1111101d.ddsss101`` |           reserved | 2 |
+``1111101d.ddsss110`` |           reserved | 2 |
 ``1111101d.ddsss111`` |           reserved | 2 |
 ``1111110d.ddxxxxxx`` |           reserved | 2 |
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
