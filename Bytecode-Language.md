@@ -60,7 +60,9 @@ Bits                  | Name               | Length (bytes) | Description
 misc                  |                    | 2 |
 ``1111010d.ddnnnnnn`` |            AluIncN | 2 | dest+=(n+1) repeated inc
 ``1111011d.ddnnnnnn`` |            AluDecN | 2 | dest-=(n+1) repeated dec
-``1111100d.ddxxxxxx`` |           reserved | 2 |
+``1111100d.ddaaa000`` |          AluPush16 | 2 | [d]=a,d+=2 - 16 bit push
+``1111100d.ddaaa001`` |           AluPop16 | 2 | d-=2,a=[d] - 16 bit pop
+``1111100d.ddaaaxxx`` |           reserved | 2 | where xxx ranges from 010 to 111
 ``1111101d.ddxxxxxx`` |           reserved | 2 |
 ``1111110d.ddxxxxxx`` |           reserved | 2 |
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
