@@ -55,17 +55,17 @@ Bits                  | Name               | Length (bytes) | Description
 ``1110110d.ddaaabbb`` |             AluXor | 2 | ``dest=opA^opB``
 ``1110111d.ddaaabbb`` |              AluOr | 2 | ``dest=opA|opB``
 ``1111000d.ddaaabbb`` |             AluAnd | 2 | ``dest=opA&opB``
-``1111001d.ddxxxxxx`` |           reserved | 2 |
-``1111010d.ddaaabbb`` |             AluCmp | 2 | ``dest=cmp(opA, opB)``, see below
-``1111011d.ddaaabbb`` |       AluShiftLeft | 2 | ``dest=opA<<opB``
-``1111100d.ddaaabbb`` |      AluShiftRight | 2 | ``dest=opA>>opB``
-``1111101d.ddaaabbb`` |            AluSkip | 2 | ``if (dest&(1<<opA))`` we skip the next ``opB+1`` instructions (opA and opB are interpreted as literal constants)
-``1111110d.ddsss000`` |             AluNot | 2 | ``dest=~opA``
-``1111110d.ddsss001`` |         AluStore16 | 2 | ``*dest=src`` 16 bit store
-``1111110d.ddsss010`` |          AluLoad16 | 2 | ``dest=*src`` 16 bit load
-``1111110d.ddsss011`` |           reserved | 2 | 5 free in this range
+``1111001d.ddaaabbb`` |             AluCmp | 2 | ``dest=cmp(opA, opB)``, see below
+``1111010d.ddaaabbb`` |       AluShiftLeft | 2 | ``dest=opA<<opB``
+``1111011d.ddaaabbb`` |      AluShiftRight | 2 | ``dest=opA>>opB``
+``1111100d.ddaaabbb`` |            AluSkip | 2 | ``if (dest&(1<<opA))`` we skip the next ``opB+1`` instructions (opA and opB are interpreted as literal constants)
+``1111101d.ddsss000`` |             AluNot | 2 | ``dest=~opA``
+``1111101d.ddsss001`` |         AluStore16 | 2 | ``*dest=src`` 16 bit store
+``1111101d.ddsss010`` |          AluLoad16 | 2 | ``dest=*src`` 16 bit load
+``1111101d.ddsss011`` |           reserved | 2 | 5 free in this range
 ``...``               |                ... | 2 |
-``1111110d.ddsss111`` |           reserved | 2 |
+``1111101d.ddsss111`` |           reserved | 2 |
+``1111110d.ddxxxxxx`` |           reserved | 2 |
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
 
 There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip alu instruction.
