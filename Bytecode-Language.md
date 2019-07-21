@@ -33,8 +33,8 @@ Instructions are encoded either as one, two or three bytes. For exact details se
 
 Bits                  | Name               | Length (bytes) | Description
 ----------------------|--------------------|----------------|--------------
-``00dddsss``          | MemoryStore8       | 1 | *dest=src 8 bit store
-``01dddsss``          | MemoryLoad8        | 1 | dest=*src 8 bit load
+``00dddsss``          | MemoryLoad8        | 1 | dest=*src 8 bit load
+``01dddsss``          | MemoryStore8       | 1 | *dest=src 8 bit store
 ``10aaasss``          | MemoryXchg8        | 1 | swap byte in memory at addr in reg aaa, with value in reg bbb
 ``1100iiii``          | Misc operation (short) | 1 | i is type
 ``11000000``          | MiscNop            | 1 | null-operation
