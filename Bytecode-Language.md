@@ -9,7 +9,7 @@ Instructions are processed as follows:
 * The instruction is then fully parsed, with all register/memory values 'loaded' (so e.g. r0=r0+r1 will be fine despite using r0 more than once).
 * Then, if applicable, the result is computed and stored back into the destination register/ram address.
 
-Programs start execution with r7 - the IP register - set to 0, and not much else. The stack pointer (r6) should be set up as one of the first instructions if it is to be used (pointing to somewhere in the upper 32kb RW region). The assembler does this by prepending a single ``set16 r6 constant`` instruction, filling in the value of the constant after calculating how much space the program allocates in RAM (so that the stack is beyond said allocations).
+Programs start execution with r7 - the IP register - set to 0, and not much else. The first two magic bytes should be set to decimal 42 - that is '//' as ASCII characters - to indicate this is a bytecode file (these are harmless as instructions, translating to ``r5=*r7``, which simply clobbers r5 with data from the start of the executing file). The stack pointer r6 should be set up as one of the first instructions after the two magic bytes, if it is to be used, to point to somewhere in the upper 32kb RW region. The assembler does this by inserting a single ``set16 r6 constant`` instruction, filling in the value of the constant after calculating how much space the program allocates in RAM (so that the stack is beyond said allocations).
 
 Most syscalls are handled as standard instructions, returning immediately, but some such as waitpid can put the process into a waiting state until an event wakes them up (returning to an active state, and returning from the syscall invocation).
 
