@@ -35,7 +35,7 @@ Bits                  | Name               | Length (bytes) | Description
 ----------------------|--------------------|----------------|--------------
 ``00dddsss``          | MemoryLoad8        | 1 | dest=*src 8 bit load
 ``01dddsss``          | MemoryStore8       | 1 | *dest=src 8 bit store
-``10aaabbb``          | MemoryXchg8        | 1 | swap byte in memory at addr in reg aaa, with value in reg bbb
+``10ddcccc``          | MemorySet4         | 1 | dest=constant (4 bit set, dest reg must be one of r0-r3)
 ``1100iiii``          | Misc operation (short) | 1 | i is type
 ``11000000``          | MiscNop            | 1 | null-operation
 ``11000001``          | MiscSyscall        | 1 | syscall (syscall number in r0)
@@ -65,7 +65,7 @@ Bits                  | Name               | Length (bytes) | Description
 ``1111101d.ddsss011`` |          AluPush16 | 2 | ``*dest=src, dest+=2`` 16 bit push
 ``1111101d.ddsss100`` |           AluPop16 | 2 | ``src-=2, dest=*src`` 16 bit pop
 ``1111101a.aasss101`` |            AluCall | 2 | jump to address in reg A, pushing return addr onto stack pointed to by reg S
-``1111101d.ddsss110`` |           reserved | 2 |
+``1111101a.aabbb110`` |           AluXchg8 | 2 | swap byte in memory at addr in reg aaa, with value in reg bbb
 ``1111101d.ddsss111`` |           reserved | 2 |
 ``1111110d.ddxxxxxx`` |           reserved | 2 |
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
