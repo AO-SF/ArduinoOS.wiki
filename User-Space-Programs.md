@@ -36,12 +36,12 @@
 | /bin/true | Exits immediately with success |
 | /etc/shutdown | Script which is ran when the system is shutting down |
 | /etc/startup | Script which is ran when the system is starting up |
-| /home/fib 414b | Print the Fibonacci numbers |
-| /home/bomb 7b | A fork bomb |
-| /home/tree 765b | Print whole file/directory tree |
-| /home/blinkfast 357b | Optimised version of blink |
-| /home/blink 368b | Flash the arduino LED |
-| /home/test.sh 83b | A simple test shell script |
+| /home/fib | Print the Fibonacci numbers |
+| /home/bomb | A fork bomb |
+| /home/tree | Print whole file/directory tree |
+| /home/blinkfast | Optimised version of blink |
+| /home/blink | Flash the arduino LED |
+| /home/test.sh | A simple test shell script |
 
 # Shell
 The shell is currently quite basic but supports the ``cd`` and ``exit`` built-ins and can run scripts or interactively. It can invoke programs/scripts from the current directory or from any in the PATH environment variable. Paths can be absolute, e.g. ``/bin/echo``, or relative, e.g. ``./echo`` or ``../home/tree``. Commands can be ran in the background by appending an ``&`` character to the end, e.g. ``burn &`` (kill later by using ``ps`` and ``kill`` utilities). Comments are supported via ``#``.
