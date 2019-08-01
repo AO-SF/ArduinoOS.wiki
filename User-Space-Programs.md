@@ -10,6 +10,7 @@
 | /usr/bin/man | Man page reader |
 | /usr/bin/factor | Factor numbers |
 | /usr/bin/hash | Hash a file |
+| /usr/bin/kloglevel | Get/set kernel logging level |
 | /usr/bin/uptime | Print time since system boot |
 | /usr/bin/time | Time running a program |
 | /usr/bin/burn | Uses 100% CPU |
