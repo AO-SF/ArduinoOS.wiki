@@ -1,6 +1,35 @@
+
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
-# FIXMEs
+# Optimise Process Speed
+Want to reduce boot time, speed up sokoban game so it is more playable on the Arduino itself, and generally speed up execution of user space processes.
+
+* We can have process priorities by changing ``instructionsPerTick`` on process-by-process basis. Can't really increase instructions executed in a tick without breaking the CPU usage statistics logic, so would instead be limiting processes to less than this. Presumably this priority value would be read/changed via syscalls.
+
+# Hardware Extensions
+* SPI bus in the kernel to handle things such as SD cards and WiFi chips.
+* SD card support using SPI bus. Will first map to a ``/dev`` device file with FlatFile format, then add a new Fat8/16 format and use mount to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
+* WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
+* On Mega we can also map other 3 serials to /dev/ttySx
+* Add restart flag to shutdown syscall (or similar). Can we use the watchdog to cause a reset?
+* Add support for screens
+    * DJW notes: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53.
+    * for now make a terminal like driver in kernel and map to say /dev/ttyS1
+    * will have to make a different driver to support pixel drawing, which would presumably not actually be used pixel-wise as this will be too slow
+* add /dev/random (based on genuine entropy) and then base /dev/urandom on it (and improve PRNG used).
+	* for the arduino we have some code somewhere which uses the timer jitter to produce 8bytes/s,
+	* in the wrapper we can just read /dev/random in the host (using similar blocking logic as /dev/ttyS0 does with stdin/out).
+	* the kernel will need a pool of say 8-32 bytes which it fills at the rate above, 8 bytes/s, until full.
+	* Processes can read from this, popping from the front, or blocking if empty (until kernel generates another byte shortly after)
+
+# Safety/Security
+Want to make sure kernel is stable and cannot be crashed from user space, as well as ensure that user space remains usable even under memory or CPU pressure.
+
+* check for buffer overflows and similar exploits via syscalls and other interfaces
+* fork/memory bombs, and any other 'within' user space flaws
+* others
+
+# Bugs
 * adding e.g. ``/usr/games/rpg`` to ``/usr/games`` (both minifs volumes) succeeds, but is buggy
     * ``cd /usr/games`` then ``ls`` shows just sokoban stuff, but we can do ``cd /usr/games/rpg``, and it has all of the data, also we can not do ``rpg`` from ``/usr/games/rpg``, but we can do ``./rpg``
     * the problem is that we are adding a virtual device as the child of a block device
@@ -14,23 +43,9 @@
     * before saving now partially out-dated version again after execinstruction.
     * DJW: without looking at the code a naive fix would be to save the data in execinstruction twice - once before sendsignal, then reload after, before saving again at the end
 
-# TODOs
-* add userpsace text editor - either just sed or similar, or better interactive editor
-* add userpsace hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
-* can move several arrays to progmem
-    * procman - getpidstate strings
-    * pin.c arrays - see http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html for partial example
-    * others?
-* analogue pins need thought regarding non-boolean read/writes, although they aren't even mapped to dev files yet so no hurry
-    * initially can presumably just use 8 bit (rather than full 10 bit) crude version, taking single byte given on write, or providing a byte when reading
-    * later may want to change to 10 bit with 2 byte values
-* minifsfactor makes no sense applied to file sizes?
-    * with only 1 extra byte we could store as 16 bit like length
-    * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
-    * wait - factor is also used for offset in initial header
-        * doubling this is costly, but only for small volumes, header would be 128 bytes instead, only really a problem for e.g. /tmp or /etc
-        * just do it for now, make total size 16 bit passed in
-        * and get rid of factor completely, everywhere
+# User Space Improvements
+* add text editor - either just sed or similar, or better interactive editor
+* add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
 * update shell - perhaps wait for compiler first and rewite in that lanugage
     * shell needs to support a few more things like piping and redirecting
         * piping test
@@ -45,77 +60,59 @@
     * might want to wait until we decide if we will remove minifsfactor
 * finish man pages (sections 2 and 3)
 * update factor and fib to use 32 bit numbers (this will need int32print and int32fromstr)
-* man page viewer should search if no section given
-* add kernelfs block device format to handle sd cards. one issue is that the sd card partition may be say 1gb, but our 16 bit file offsets only allow for 64kb, and so individual files cannot be larger than this (but the card could contain many of these 64kb files). Perhaps what we can do for now is to increase the type width of the totalsize field used for block devices up to 32 bit (but still keep individual files limited to 16 bits)
-* on mega we can also map other 3 serials to /dev/ttySx
-
-# Features
-* add restart flag to shutdown syscall (or similar). apparently we can use the watchdog to cause a reset?
-* add screen
-    * DJW notes: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53.
-    * for now make a terminal like driver in kernel and map to /dev/ttyS1/5 or w/e
-    * will have to make a different driver to support pixel drawing, which would presumably not actually be used pixel-wise as this will be too slow
-* sokoban
+* man page viewer should search if no section given, showing first match, if any
+* sokoban game
 	* add some event when all goals covered - perhaps print a message but just let user continue/quit
 	* could support run-length encoding in sokoban levels. so when loading level, if we find a digit - 2-9 - we can repeat the char after
 	* sokoban add move counter
 	* sokoban game - would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
-* add support for wifi chips on arduino (and presumably in wrapper also)
 * add mv - asm program doing same as cp then rm
-* we can have priorities now where instructionspertick is changed per process
-* add /dev/random (based on genuine entropy) and then base /dev/urandom on it (and improve PRNG used).
-	* for the arduino we have some code somewhere which uses the timer jitter to produce 8bytes/s,
-	* in the wrapper we can just read /dev/random in the host (using similar blocking logic as /dev/ttyS0 does with stdin/out).
-	* the kernel will need a pool of say 8-32 bytes which it fills at the rate above, 8 bytes/s, until full.
-	* Processes can read from this, popping from the front, or blocking if empty (until kernel generates another byte shortly after)
-* assembler: when generating call instruction, we can just push the actual return addr via a set16 call, rather than having to take r7 and doing inc9
-* assembler: could now allow constants in alu ops via scratch register, e.g. in fib.s we do: ``mov r2 '0'; add r3 r3 r2``, instead we could do: ``add r3 r3 '0'``, which would get translated to: ``mov S 48; add r3 r3 S``.
-* assembler: support trailing backslash to join lines (will be used in rpg tiles.s)
-* assembler: warn in assembler if any symbols unused - this will probably need a flag or a set of flags for which warnings are generated
 
-# Unsorted
-* assembler: new 'noipreg' instruction/directive:
-	* look for noipreg and set flag
-	* if flag set, look for e.g. alu or load op using r7 as dest
-	* then add a thing to mark lines as needed or not, and at first just debug this in the verbose output, but still generate the lines, and see if the output is sensible
-	* once this works we can strip out unreachable lines before we gen machine code, then try including whole libraries for example, perhaps even whole of stdlib as one thing, hoping most is stripped out
-* assembler can replace ``add rX rX y`` with ``incY rX``, if Y is 6 bits or less
-	* do this after putting symbol labels in?
-	* actually needs to recalc as it does etc, but can look for constants initially
-* assembler: we can easily allow ``mov rX [symbol]`` without a scratch register, by doing ``mov rX symbol; load8/16 rX rX``
-	* how to know which load to do?
-	* perhaps we actually make it separate, so mov8 and mov16
-	* do not allow the other direction just yet as it is tricky
-	* would have to do:
-		```
-		mov rS symbol
-		store8/16 rS rX
-		```
-* bytecode: idea of pushall/popall?
-	* would fit easily in 1 byte spare instructions
-	* might want to exclude r7 when popping, but if we did not we might still be able to use it for call and ret, we would ret to instruction after pushall, but this could be a jump to a location defined by a variable in memory, we could adjust this before doing a ret by a fixed amount to skip something, e.g.
-		```
-		ab delta 1
-		call label:
-			mov [delta] 0 ; set delta=0
-			pushall ; save regs
-			mov r0 [delta] ; ret jumps back here
-			add r7 r7 r0
-			mov r7 label ; skip this if delta=1 and go onto next instruction
-		ret:
-			mov [delta] 1 ; set delta=1 so we skip jump on return
-			popall ; pop regs, including r7 to return us
-		```
-	* only other problem is this also clears output regs
-	* if we did exclude r7, we could do pushall before call, and popall before ret, and then do standard stuff with r7
-	* actually also it shouldn't mess with r6 the sp, this makes it more useful, because being 1 byte it works with our desire to reduce overhead of call+ret (which is something like 7 instructions currently, but many more in reality to protect registers in caller)
+# Dynamic Linking
+Dynamic linking would allow pre-compiling libraries and more importantly sharing of the code, rather than duplicating it in each program. We would first have to produce a shared/dynamic library. This would be compiled slightly differently to a standard executable as follows:
+
+* No need to setup stack initially - the program linking against the library and calling it will already have set this up.
+* Forbid use of the equivalent to RAM allocations in assembly ('ab'/'aw'), so no variables can be put into RAM, except via the stack pointer.
+* Must not have a 'main' function (in assembly this is not an issue anyway).
+* The first two magic bytes should probably be slightly different to indicate not a standable executable.
+* A header should be prepended to the compiled output giving a list of all function offsets (their 0-based address, equivalently their offset in the .so file being generated). This header will probably not include strings of function names, but just be an implicit list (ordered perhaps by function name alphabetically).
+* Any jumps or load/stores to symbols within the library need to be relative to the current instruction pointer (so e.g. jumping to IP+=x rather than fixed addr). Other pointers such as those passed to the lib do not need to be relative.
+* The assembler would presumably be passed a flag to indicate code should be compiled into a shared library.
+
+Compiling programs using shared libraries would also need some special logic:
+
+* To load a dynamic library, programs would call a dlopen-like syscall. This returns the offset - pointing into our own progmem address space - that the library is 'loaded' at (this is only a virtual load, no copying is nor can be done), noting this as the offset for that library (storing this in RAM somewhere for use later).
+* When calling a function in a dynamic library, we lookup the offset stored when we loaded the lib. That is used to read the header at the start of the lib's progmem data for the function we want to call. Adding the offset and the header value together gives us the address to jump to (or equivalently the address to load if a db/dw type symbol).
+
+The kernel will also need updating to support this as follows:
+
+* Loading a dynamic library will be done via a dlopen-like system call, with the process passing a path to the .so file to load. The kernel would lookup the .so size and find which region to allocate to in the process' progmem region, failing if no space. We will then need to open SOPATH etc, storing the fd and noting the region we have allocated. We return the offset to the calling process so they can actually access the psuedo-loaded data.
+* All reads to the progmem region need checking to see whether they refer to the original program, a dynamic library, or out of range. If refers to a dynamic library need to subtract library offset from given address and read from there in the .so file (which will be open constantly much like the proc data and ram FDs).
+* Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
+
+# Other
+* Kernel could put 'compile/installation time' information such as FCPU, tmp ram size, BAUD, either via a syscall or a ``/proc`` type file. This could even be generated at compile-time and written to a PROGMEM data file, rather than being a virtual file handled by the kernel.
+* analogue pins need thought regarding non-boolean read/writes, although they aren't even mapped to dev files yet so no hurry
+    * initially can presumably just use 8 bit (rather than full 10 bit) crude version, taking single byte given on write, or providing a byte when reading
+    * later may want to change to 10 bit with 2 byte values
+* can move several arrays to progmem
+    * procman - getpidstate strings
+    * pin.c arrays - see http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html for partial example
+    * others?
+* minifsfactor makes no sense applied to file sizes?
+    * with only 1 extra byte we could store as 16 bit like length
+    * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
+    * wait - factor is also used for offset in initial header
+        * doubling this is costly, but only for small volumes, header would be 128 bytes instead, only really a problem for e.g. /tmp or /etc
+        * just do it for now, make total size 16 bit passed in
+        * and get rid of factor completely, everywhere
 * disassembler: if we find 'rX=rY|rY' then just show rX=rY (same for rY&rY), with original in brackets afterwards
 * disassembler: if we find 'set r7 constant' then insert a programatically generated label at the address specified by constant, and show instead 'jmp LABEL'. Can also do other things:
 	* add newline and avoid printing addr etc
 	* name labels based on addr
 	* show original instruction in brackets after
 	* so for example:
-
+		```
 			Addr Instruction Description
 			0000  DD0000=... r5=0
 			0003  DE0001=... r6=1
@@ -141,30 +138,15 @@
 			0025  D90000=... r1=0
 			0028      C1=.   syscall
 			[insert the newlines also]
-* emulator could implement many more syscalls if we desired
-
-## Linking
-### Static
-When compiling statically all information is available to the assembler/compiler. So we take the main source file and append any included/linked source files, before doing another pass to fill in label addresses.
-
-Alternatively an idea is to produce an object file per file/module - the same as a one produced as described below to be dynamic (so position-independent etc) - but then linking statically later being handled differently.
-
-### Dynamic
-Dynamic linking first requires producing a shared/dynamic library. This would be compiled slightly differently to a standard executable as follows:
-
-* No need to setup stack initially - the program linking against the library and calling it will already have set this up.
-* Forbid use of the equivalent to RAM allocations in assembly ('ab'/'aw'), so no variables can be put into RAM, except via the stack pointer.
-* Must not have a 'main' function.
-* A header should be prepended to the compiled output giving a list of all function offsets (their 0-based address, equivalently their offset in the .so file being generated). This header will probably not include strings of function names, but just be an implicit list (ordered perhaps by function name alphabetically)
-* Any jumps or load/stores to symbols within the library need to be relative to the current instruction pointer (so e.g. jumping to IP+=x rather than fixed addr). Other pointers such as those passed to the lib do not need to be relative.
-
-Compiling programs using shared libraries would also need some special logic:
-
-* To load a dynamic library, programs would call a dlopen-like syscall. This returns the offset - pointing into our own progmem address space - that the library is 'loaded' at (this is only a virtual load, no copying is nor can be done), noting this as the offset for that library (storing this in RAM somewhere for use later).
-* When calling a function in a dynamic library, we lookup the offset stored when we loaded the lib. That is used to read the header at the start of the lib's progmem data for the function we want to call. Adding the offset and the header value together gives us the address to jump to (or equivalently the address to load if a db/dw type symbol).
-
-The kernel will also need updating to support this as follows:
-
-* Loading a dynamic library will be done via a dlopen-like system call, with the process passing a path to the .so file to load. The kernel would lookup the .so size and find which region to allocate to in the process' progmem region, failing if no space. We will then need to open SOPATH etc, storing the fd and noting the region we have allocated. We return the offset to the calling process so they can actually accessed the psuedo-loaded data.
-* All reads to the progmem region need checking to see whether they refer to the original program, a dynamic library, or out of range. If refers to a dynamic library need to subtract library offset from given address and read from there in the .so file (which will be open constantly much like the proc data and ram FDs).
-* Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
+		```
+* assembler: could now allow constants in alu ops via scratch register, e.g. in fib.s we do: ``mov r2 '0'; add r3 r3 r2``, instead we could do: ``add r3 r3 '0'``, which would get translated to: ``mov S 48; add r3 r3 S``.
+* assembler: support trailing backslash to join lines (will be used in rpg tiles.s)
+* assembler: warn in assembler if any symbols unused - this will probably need a flag or a set of flags for which warnings are generated
+* assembler: new 'noipreg' instruction/directive:
+	* look for noipreg and set flag
+	* if flag set, look for e.g. alu or load op using r7 as dest
+	* then add a thing to mark lines as needed or not, and at first just debug this in the verbose output, but still generate the lines, and see if the output is sensible
+	* once this works we can strip out unreachable lines before we gen machine code, then try including whole libraries for example, perhaps even whole of stdlib as one thing, hoping most is stripped out
+* assembler can replace ``add rX rX y`` with ``incY rX``, if Y is 6 bits or less
+	* do this after putting symbol labels in?
+	* actually needs to recalc as it does etc, but can look for constants initially
