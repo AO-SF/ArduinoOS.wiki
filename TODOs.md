@@ -5,8 +5,17 @@
 Want to reduce boot time, speed up sokoban game so it is more playable on the Arduino itself, and generally speed up execution of user space processes.
 
 * We can have process priorities by changing ``instructionsPerTick`` on process-by-process basis. Can't really increase instructions executed in a tick without breaking the CPU usage statistics logic, so would instead be limiting processes to less than this. Presumably this priority value would be read/changed via syscalls.
+* Create a new cmpskip instruction to save instructions?
+	* dest reg would not exist (so the result is thrown away), but instead is used to indicate which condition to check, equal to, less than, etc
+	* note: skipdist=1 always in this version
+* putdec seems to loop over all 5 potential digits, even if the number is smaller than this. Can we adjust loop start conditions to skip some pointless loops?
+* instruction cache worked well, what about a data one?
+	* would apply to both RO and RW sections, and would be used whenever user did a load or store (and presumably some syscalls which operate on memory)
+	* perhaps we implement in low level procmanprocessramfilewrite function or w/e, and read equiv of course
+* assembler uses 3 byte set16 instruction a lot of the time, but sometimes 1 or 2 byte set4/set8 would work instead. Once everything is calculated it could loop removing these one at a time, recalculating after each one, until no further changes.
 
 # Hardware Extensions
+* Block devices need to allow passing a blockSize when initially creating. This way we would have a block and offset when addressing data, both being 16 bit, to allow up to 4gb devices.
 * SPI bus in the kernel to handle things such as SD cards and WiFi chips.
 * SD card support using SPI bus. Will first map to a ``/dev`` device file with FlatFile format, then add a new Fat8/16 format and use mount to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
 * WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
@@ -150,3 +159,21 @@ The kernel will also need updating to support this as follows:
 * assembler can replace ``add rX rX y`` with ``incY rX``, if Y is 6 bits or less
 	* do this after putting symbol labels in?
 	* actually needs to recalc as it does etc, but can look for constants initially
+* change emulator --slow argument to a --delay or similar, which is delay between instructions, defaults to 0. This way can choose better speeds. Perhaps slightly better would be a way to set explicit instructions/second, so setting total cycle time, rather than delay between instructions.
+* Want a way to turn off kernel logging in arduino mode, or redirect to another file perhaps as a more general solution (with e.g. ``/dev/null`` as an option).
+	* Could add a log level to a config file in ``/etc`` so it is known from startup, or perhaps make a syscall+utility so we can add to startup script.
+	* A flag is easy, but redirect would be better, and later we may want to use an sd card for logging, so we do want redirect ability.
+	* How will this be done from user space?
+		* suppose we run a utility 'klog' as say 'klog /dev/null'
+		* this tries to open the given file, and if it suceeds it can then use a syscall to update stored log fd
+		* this sort of works nicely, but tricky in reality as to use an fd and kernelfswriteoffset, we need to keep track of offset, or rather add an append function, which also needs to resize file as we add to it.
+* shutdown syscall could take timeout in ms or cs or ds or s, with a value to cancel existing, and a way to get existing. Then make default for the shutdown utility to be 30s or so, and print how to cancel. Also provide way to just 'shutdown now'.
+* Could improve resolution of ``time`` utility. Does this need to change time syscall also?
+* want to add automatic tests
+	* create new tests dir
+	* want to try to automate with e.g. git pre-commit hooks, or github PR stuff
+	* what tests can we run?
+		* emulator should be able to help here
+		* echo arg1 arg2 - works well and easy to verify
+		* fib and factor also work fine
+	* could consider assembling test files as well, so all is contained in tests dir, or just use these as additional ones.
