@@ -100,14 +100,6 @@ The kernel will also need updating to support this as follows:
 * Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
 
 # Other
-* Kernel could put 'compile/installation time' information such as FCPU, tmp ram size, BAUD, either via a syscall or a ``/proc`` type file. This could even be generated at compile-time and written to a PROGMEM data file, rather than being a virtual file handled by the kernel.
-* analogue pins need thought regarding non-boolean read/writes, although they aren't even mapped to dev files yet so no hurry
-    * initially can presumably just use 8 bit (rather than full 10 bit) crude version, taking single byte given on write, or providing a byte when reading
-    * later may want to change to 10 bit with 2 byte values
-* can move several arrays to progmem
-    * procman - getpidstate strings
-    * pin.c arrays - see http://garretlab.web.fc2.com/en/arduino/inside/arduino/Arduino.h/portInputRegister.html for partial example
-    * others?
 * minifsfactor makes no sense applied to file sizes?
     * with only 1 extra byte we could store as 16 bit like length
     * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
