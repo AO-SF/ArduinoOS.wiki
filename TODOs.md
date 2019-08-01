@@ -160,9 +160,7 @@ The kernel will also need updating to support this as follows:
 	* do this after putting symbol labels in?
 	* actually needs to recalc as it does etc, but can look for constants initially
 * change emulator --slow argument to a --delay or similar, which is delay between instructions, defaults to 0. This way can choose better speeds. Perhaps slightly better would be a way to set explicit instructions/second, so setting total cycle time, rather than delay between instructions.
-* Want a way to turn off kernel logging in arduino mode, or redirect to another file perhaps as a more general solution (with e.g. ``/dev/null`` as an option).
-	* Could add a log level to a config file in ``/etc`` so it is known from startup, or perhaps make a syscall+utility so we can add to startup script.
-	* A flag is easy, but redirect would be better, and later we may want to use an sd card for logging, so we do want redirect ability.
+* Want a way to redirect kernel logging to another file (with e.g. ``/dev/null`` as an option).
 	* How will this be done from user space?
 		* suppose we run a utility 'klog' as say 'klog /dev/null'
 		* this tries to open the given file, and if it suceeds it can then use a syscall to update stored log fd
