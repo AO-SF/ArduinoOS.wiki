@@ -22,7 +22,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 * On Mega we can also map other 3 serials to /dev/ttySx
 * Add restart flag to shutdown syscall (or similar). Can we use the watchdog to cause a reset?
 * Add support for screens
-    * DJW notes: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53.
     * for now make a terminal like driver in kernel and map to say /dev/ttyS1
     * will have to make a different driver to support pixel drawing, which would presumably not actually be used pixel-wise as this will be too slow
 * add /dev/random (based on genuine entropy) and then base /dev/urandom on it (and improve PRNG used).
