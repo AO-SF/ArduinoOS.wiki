@@ -16,8 +16,8 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 
 # Hardware Extensions
 * Block devices need to allow passing a blockSize when initially creating. This way we would have a block and offset when addressing data, both being 16 bit, to allow up to 4gb devices.
-* SPI bus in the kernel to handle things such as SD cards and WiFi chips.
-* SD card support using SPI bus. Will first map to a ``/dev`` device file with FlatFile format, then add a new Fat8/16 format and use mount to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
+* SPI pins: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53
+* SD card support using SPI bus. Will first map to a device file e.g ``/dev/sd`` with FlatFile format, then add a new Fat8/16 format and use mount to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
 * WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
 * On Mega we can also map other 3 serials to /dev/ttySx
 * Add restart flag to shutdown syscall (or similar). Can we use the watchdog to cause a reset?
@@ -167,3 +167,7 @@ The kernel will also need updating to support this as follows:
 		* echo arg1 arg2 - works well and easy to verify
 		* fib and factor also work fine
 	* could consider assembling test files as well, so all is contained in tests dir, or just use these as additional ones.
+* could blink note time before changing pin state, and use this+1000 to determine how long to sleep, rather than 1000 every time
+	* will make more reliable rate of blinking regardless of code speed
+	* will need high resolution clock syscall first
+* Could save 2-4 bytes in KernelFsDevice struct by having single functor which takes a type argument to determine if it is being called as canread, read or write. Will add up to 256-512 bytes saved overall, but is quite hacky.
