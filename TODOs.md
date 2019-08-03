@@ -164,7 +164,16 @@ The kernel will also need updating to support this as follows:
 		* this tries to open the given file, and if it suceeds it can then use a syscall to update stored log fd
 		* this sort of works nicely, but tricky in reality as to use an fd and kernelfswriteoffset, we need to keep track of offset, or rather add an append function, which also needs to resize file as we add to it.
 * shutdown syscall could take timeout in ms or cs or ds or s, with a value to cancel existing, and a way to get existing. Then make default for the shutdown utility to be 30s or so, and print how to cancel. Also provide way to just 'shutdown now'.
-* Could improve resolution of ``time`` utility. Does this need to change time syscall also?
+* better timing resolution
+	* we already  have timemonotonic syscall, returning time since boot in seconds, allowing 65536s=1092m=18h
+	*  internally however we have time in ms, so could add something to get remaining number of ms past the last second
+	* or perhaps better would be to return whole time in ms as 32 bits at once
+	* so add a new syscall for this
+		* could use two registers to return result, but a bit hacker
+		* or better might be that the user passes a ptr to a struct to hold two 16 bit parts
+			* this would match int32.s library format preferably
+	* with 32 bits at ms precision we have: 2^32ms > 1000 hours > 49 days
+	* can eventually then update userspace time and uptime utilities
 * want to add automatic tests
 	* create new tests dir
 	* want to try to automate with e.g. git pre-commit hooks, or github PR stuff
