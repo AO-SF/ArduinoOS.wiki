@@ -17,6 +17,13 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 # Hardware Extensions
 * Block devices need to allow passing a blockSize when initially creating. This way we would have a block and offset when addressing data, both being 16 bit, to allow up to 4gb devices.
 * SPI pins: MISO is 50, MOSI is 51, SCK is 52 and SS is usually 53
+* SPI issue - if a device is connected before booting, we need to ensure the SS pin is set to output and high as soon as possible (before booting completes).
+	* otherwise the child may think we are communicating with it immediately which seems to cause issues
+	* perhaps disabling SPI when not in use (and at boot time) will help? that is - no clock, with lines purposefully pulled up/down as required
+	* another idea is to reserve say 4 pins, 47, 48, 49 and 53 as slave select pins
+		* these would not be used as general pins anymore
+		* but instead would be set to output high at the start of booting
+		* and later could be changed from user space to actually select them
 * SD card support using SPI bus. Will first map to a device file e.g ``/dev/sd`` with FlatFile format, then add a new Fat8/16 format and use mount to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
 * WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
 * On Mega we can also map other 3 serials to /dev/ttySx
