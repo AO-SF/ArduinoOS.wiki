@@ -59,4 +59,4 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        7 | 1 |spidevicederegister|1793|id|||| Deregister an SPI device. |
 |        7 | 2 |spidevicegettype|1794|id|||| Get type of SPI device in slot given by id. Returns 0 if unused. |
 |        7 | 3 |spidevicesdcardreadermount|1795|id|mountPoint||| Attempt to mount an SD card attached to the given SPI device (which must be registered as an SD card reader). Returns 1/0 for success/failure in r0. |
-|        7 | 4 |spidevicesdcardreadermount|1796|id|||| Unmounts a previously mounted SD card. |
+|        7 | 4 |spidevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
