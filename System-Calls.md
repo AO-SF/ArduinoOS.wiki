@@ -57,3 +57,4 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        6 | 2 |memmove|1538|dest|src|size|| memmove |
 |        7 | 0 |spideviceregister|1792|id|type||| Register a new SPI device, returns 1/0 in r0 for success/failure. id in range [0,3], type one of: 1 - raw user space access, 2 - sd card reader. |
 |        7 | 1 |spidevicederegister|1793|id|||| Deregister an SPI device. |
+|        7 | 2 |spidevicegettype|1794|id|||| Get type of SPI device in slot given by id. Returns 0 if unused. |
