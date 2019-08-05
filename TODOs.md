@@ -32,11 +32,15 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 # Safety/Security
 Want to make sure kernel is stable and cannot be crashed from user space, as well as ensure that user space remains usable even under memory or CPU pressure.
 
+* kernel needs to close/reclaim fds if a process terminates with some left open - could be tricky to implement efficiently
 * check for buffer overflows and similar exploits via syscalls and other interfaces
 * fork/memory bombs, and any other 'within' user space flaws
 * others
 
 # Bugs
+* issue with SPI device power pins is that apparently arduino pins can only do 40ma
+	* but e.g. SD cards may need 30ma or way more of the order of several hundred miliamps
+	* works for now, but could presumably add a transitor to fix it properly
 * adding e.g. ``/usr/games/rpg`` to ``/usr/games`` (both minifs volumes) succeeds, but is buggy
     * ``cd /usr/games`` then ``ls`` shows just sokoban stuff, but we can do ``cd /usr/games/rpg``, and it has all of the data, also we can not do ``rpg`` from ``/usr/games/rpg``, but we can do ``./rpg``
     * the problem is that we are adding a virtual device as the child of a block device
@@ -51,8 +55,11 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
     * DJW: without looking at the code a naive fix would be to save the data in execinstruction twice - once before sendsignal, then reload after, before saving again at the end
 
 # User Space Improvements
+* add man pages for new programs: spireg, spidereg, spiinfo, spisdmnt, hexdump
+* update pinget/set and mode one if exists, to take either raw number as currently do, or e.g. a15, d53
+* spireg utility needs to allow text strings for 2nd arg, e.g. raw, sdcardreader
 * add text editor - either just sed or similar, or better interactive editor
-* add hex editor - for inspecting and editing config files, reading, writing and modifying executables etc
+* add hex editor - for editing config files, writing and modifying executables etc
 * update shell - perhaps wait for compiler first and rewite in that lanugage
     * shell needs to support a few more things like piping and redirecting
         * piping test
