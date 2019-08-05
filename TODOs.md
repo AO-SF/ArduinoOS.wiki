@@ -28,6 +28,9 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 
 # Hardware Extensions
 * Block devices need to allow passing a blockSize when initially creating. This way we would have a block and offset when addressing data, both being 16 bit, to allow up to 4gb devices.
+    * In reality this offers no advantage over a 32 bit address? No point exposing block+offset interface, just have a 32 bit address.
+    * solution is to make almost all file operations use 32 bit addresses and lengths?
+    * user space bytecode could do with a larger register or two, or sharing of two say, and potentially some 32 bit instructions, such as alu and store/load32
 * SD card support - just need a new Fat8/16 format  for mount and use to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
 * WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
 * On Mega we can also map other 3 serials to /dev/ttySx
