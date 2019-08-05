@@ -14,9 +14,9 @@ User space accesses the VFS via a syscall based API, including calls such as ``o
 * /etc - space for configuration files, 1kb, stored in EEPROM formatted as a 'MiniFs'.
     * /etc/startup - ran by ``init`` on startup before it drops into a shell. Currently implemented as a shell script which mounts a the user's home directory from the EEPROM virtual device file. Also see [Boot Process](https://github.com/AO-SF/ArduinoOS/wiki/Boot%20Process).
     * /etc/shutdown - ran by ``init`` when the system is shutting down. Currently implemented as a shell script which unmounts the user's home directory. Also see [Shutdown Process](https://github.com/AO-SF/ArduinoOS/wiki/Shutdown%20Process).
-* /home - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card (once we have SD card support).
+* /home - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card
 * /lib - contains assembler library files for things such as the standard library. If space, stored in read-only PROGMEM formatted as a 'MiniFs'.
-* /media - currently unused but we plan to mount external drives such as SD cards here
+* /media - used to mount external drives such as SD cards (after they have been mapped to a virtual device in ``/dev``)
 * /tmp - directory to create temporary files in. 2-4kb, stored in SRAM formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state but can be used from user space.
 * usr - contains read only files such as utilities which are not important enough to be in ``/bin``
     * /usr/bin - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
