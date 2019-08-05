@@ -3,7 +3,7 @@
 # Digital Pins
 All pins are general purpose unless stated otherwise.
 
-| Num | Name | Device File | Description |
+| Name | Num | Device File | Description |
 |-----|------|-------------|-------------|
 | PinD0 | 32 |             | RX0 - reserved for serial0 |
 | PinD1 | 33 |             | TX0 - reserved for serial0 |
