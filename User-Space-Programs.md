@@ -9,6 +9,11 @@
 | /usr/bin/reset | Reset terminal settings |
 | /usr/bin/man | Man page reader |
 | /usr/bin/factor | Factor numbers |
+| spiinfo | Print info on all SPI devices |
+| hexdump | Print contents of a file in hex/base 16. |
+| spidereg | Deregister existing SPI device |
+| spisdmnt | Using an SPI device registered as an SD card reader, mount a card. |
+| spireg | Register new SPI device |
 | /usr/bin/hash | Hash a file |
 | /usr/bin/kloglevel | Get/set kernel logging level |
 | /usr/bin/uptime | Print time since system boot |
