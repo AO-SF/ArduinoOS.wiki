@@ -4,22 +4,22 @@
 
 | Program | Description |
 |---------|-------------|
-| /usr/bin/ps | Shows a list of running processes and their CPU usage |
-| /usr/bin/getpin | Read from one of the Arduino pins |
-| /usr/bin/reset | Reset terminal settings |
-| /usr/bin/man | Man page reader |
-| /usr/bin/factor | Factor numbers |
-| spiinfo | Print info on all SPI devices |
-| hexdump | Print contents of a file in hex/base 16. |
-| spidereg | Deregister existing SPI device |
-| spisdmnt | Using an SPI device registered as an SD card reader, mount a card. |
-| spireg | Register new SPI device |
-| /usr/bin/hash | Hash a file |
-| /usr/bin/kloglevel | Get/set kernel logging level |
-| /usr/bin/uptime | Print time since system boot |
-| /usr/bin/time | Time running a program |
 | /usr/bin/burn | Uses 100% CPU |
+| /usr/bin/factor | Factor numbers |
+| /usr/bin/getpin | Read from one of the Arduino pins |
+| /usr/bin/hash | Hash a file |
+| /usr/bin/hexdump | Print contents of a file in hex/base 16. |
+| /usr/bin/kloglevel | Get/set kernel logging level |
+| /usr/bin/man | Man page reader |
+| /usr/bin/ps | Shows a list of running processes and their CPU usage |
+| /usr/bin/reset | Reset terminal settings |
 | /usr/bin/setpin | Write to one of the Arduino pins |
+| /usr/bin/spidereg | Deregister existing SPI device |
+| /usr/bin/spiinfo | Print info on all SPI devices |
+| /usr/bin/spireg | Register new SPI device |
+| /usr/bin/spisdmnt | Using an SPI device registered as an SD card reader, mount a card. |
+| /usr/bin/time | Time running a program |
+| /usr/bin/uptime | Print time since system boot |
 | /usr/games/sokoban | A 2D ascii art based game |
 | /bin/rm | Delete a file/directory |
 | /bin/kill | Kill a process |
