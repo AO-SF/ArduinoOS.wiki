@@ -31,7 +31,25 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
     * In reality this offers no advantage over a 32 bit address? No point exposing block+offset interface, just have a 32 bit address.
     * solution is to make almost all file operations use 32 bit addresses and lengths?
     * user space bytecode could do with a larger register or two, or sharing of two say, and potentially some 32 bit instructions, such as alu and store/load32
-* SD card support - just need a new Fat8/16 format  for mount and use to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
+* SD card support
+    * spiDeviceSdCardReaderWriteFunctor - implement, needs sdWrite or w/e first
+    * spiDeviceSdCardReaderMount - size calculation for adding virtual file, but will also use to check range of read/write operations.
+	* this can be done by inspecting CSD register, then doing some calculations
+	* apparently we send CMD9, which replies with R1, then do a block read via CMD17 'read single block'
+	* apparently 16 bytes are sent back, or 128 bits
+	* CSD_STRUCTURE field has either 0 for csd version 1.0, or 1 for 2.0, 2 and 3 are reserved. this field is in the highest bits so bits 126 and 127
+	* version 1.0:
+		* READ_BL_LEN is at [83:80], block length is calculated as 2^this, so want to just assert this is 9 for 512
+		* C_SIZE at [73:62]
+		* C_SIZE_MULT at [49:47]
+		* memory capacity = BLOCKNR * BLOCK_LEN = BLOCKNR * 512
+		* BLOCKNR = (C_SIZE+1) * 2^(C_SIZE_MULT+2)
+		* BLOCK_LEN = 2^READ_BL_LEN = 512
+	* version 2.0:
+		* READ_BL_LEN is at [83:80]
+		* C_SIZE is at [69:48]
+		* memory capacity = (C_SIZE+1) * 512KByte
+    * need new Fat16/32 formats for mount and use to create actual volume directory: ``mount fat16 /dev/sd /media/sd``.
 * WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
 * On Mega we can also map other 3 serials to /dev/ttySx
 * Add restart flag to shutdown syscall (or similar). Can we use the watchdog to cause a reset?
