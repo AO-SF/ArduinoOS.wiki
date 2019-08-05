@@ -13,6 +13,18 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 	* would apply to both RO and RW sections, and would be used whenever user did a load or store (and presumably some syscalls which operate on memory)
 	* perhaps we implement in low level procmanprocessramfilewrite function or w/e, and read equiv of course
 * assembler uses 3 byte set16 instruction a lot of the time, but sometimes 1 or 2 byte set4/set8 would work instead. Once everything is calculated it could loop removing these one at a time, recalculating after each one, until no further changes.
+* think about spi speeds, good to start slow for most devices, but can probably speed up for sd cards
+	* potentially switching depending on device using it at that moment
+* minifs speed improvements (prompted by minifs mounted from sd card over spi)
+	* could be improved by changing various parts (at least 3) of minifs module to read/write larger blocks at a time
+		* would use a bit more ram per function call, and cache partially fixes this, but still some overhead
+		* what would benefit? - stuff such as getfilename, things which loop over header list, etc
+	* seems like we read whole dir index header thing every file in ls loop
+		* is this because we mount and unmount all of the time?
+		* perhaps do mountfast subsequent times
+		* not the issue it seems - must be something else
+		* actually might be related to finding the file or such
+		* cat'ing a file showed alternate block 0 and block n requests
 
 # Hardware Extensions
 * Block devices need to allow passing a blockSize when initially creating. This way we would have a block and offset when addressing data, both being 16 bit, to allow up to 4gb devices.
