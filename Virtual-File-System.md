@@ -1,6 +1,6 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
-# Overview
+# Overview4
 The Virtual File System provides a consistent way for both kernel space and user space to access various storage locations and devices. It is based heavily on the Linux VFS, presenting both real storage devices and virtual software/hardware devices as files/directories all contained within ``/`` - also known as the root directory.
 
 In the kernel this is mainly implemented by ``kernelfs.c``, which provides all of the usual file/directory functions such as open/close and read/write. It also provides mechanisms for kernel space to register virtual device files, which includes mounting new volumes.
@@ -17,7 +17,7 @@ User space accesses the VFS via a syscall based API, including calls such as ``o
 * /home - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card (once we have SD card support).
 * /lib - contains assembler library files for things such as the standard library. If space, stored in read-only PROGMEM formatted as a 'MiniFs'.
 * /media - currently unused but we plan to mount external drives such as SD cards here
-* /tmp - directory to create temporary files in. ~4kb, stored in SRAM formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state but can be used from user space.
+* /tmp - directory to create temporary files in. 2-4kb, stored in SRAM formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state but can be used from user space.
 * usr - contains read only files such as utilities which are not important enough to be in ``/bin``
     * /usr/bin - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
     * /usr/games - currently contains a [Sokoban](https://en.wikipedia.org/wiki/Sokoban) style game. Stored in read-only PROGMEM formatted as a 'MiniFs'
