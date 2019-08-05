@@ -32,9 +32,9 @@ The table below summaries the memory we have avaible when running on a Mega 2560
 | Location     | Size                             | Description |
 |--------------|----------------------------------|-------------|
 | PROGMEM      | 256kb (minus 8kb for bootloader) | Flash memory, which after the kernel has been flashed to the Arduino cannot be changed without flashing again, and so acts as a source of read-only data. This is used for things such as the utilities in ``/bin`` and man pages.
-| SRAM         | 8kb                              | This is where kernel variables exist, including the stack. One of these kernel variables is an ~4kb chunk reserved to be mounted as ``/tmp``, to guarantee we have a writable directory to store process state. |
+| SRAM         | 8kb                              | This is where kernel variables exist, including the stack. One of these kernel variables is an 2-4kb chunk reserved to be mounted as ``/tmp``, to guarantee we have a writable directory to store process state. |
 | EEPROM       | 4kb                              | Memory which is preserved after a reset/power cycle.<br><br>The first 1kb is used for ``/etc`` so that the startup and shutdown scripts can be modified, providing a way to customise the boot and shutdown sequences without reinstalling the whole OS.<br><br>The remaining 3kb is currently used for the user's home directory, so that changes made persist between restarts. |
-| SD Cards | Varies                               | While not currently supported these will be essential to making the Mega actually usable, greatly expanding the persistent storage capabilities, and allowing easy file transfers with other devices. |
+| SD Cards | Varies                               | Supported via SPI bus and kernel SD card reader module, mapped to e.g. ``/dev/sd``, and then mounted to e.g. ``/media/sd``. |
 
 # Virtual Device Files
 Virtual device files are used to transparently manage the fact that the root directory is not actually a physical directory stored anywhere, but is a collection of storage media, hardware devices and software interfaces.
@@ -55,3 +55,5 @@ The table below lists all current device files in ``/dev``.
 | /dev/urandom | A pseudorandom number generator. |
 | /dev/zero | Reads return 0x00, writes succeed |
 | /dev/pinX | Character devices representing Arduino pins which can be read from or written to as one would expect. PC version contains emulation logic for this. |
+| /dev/spi | Represents the SPI bus - can only be opened once providing a locking mechanism. |
+| /dev/sd | If an SD card has been mounted it may be mapped to this file (and then mounted to e.g. ``/media/sd``). |
