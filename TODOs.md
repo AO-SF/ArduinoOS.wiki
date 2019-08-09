@@ -13,7 +13,7 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 	* would apply to both RO and RW sections, and would be used whenever user did a load or store (and presumably some syscalls which operate on memory)
 	* perhaps we implement in low level procmanprocessramfilewrite function or w/e, and read equiv of course
 * assembler uses 3 byte set16 instruction a lot of the time, but sometimes 1 or 2 byte set4/set8 would work instead. Once everything is calculated it could loop removing these one at a time, recalculating after each one, until no further changes.
-* think about spi speeds, good to start slow for most devices, but can probably speed up for sd cards
+* think about spi speeds, good to start slow for most devices (say div64), but can probably speed up for sd cards (say div8)
 	* potentially switching depending on device using it at that moment
 * minifs speed improvements (prompted by minifs mounted from sd card over spi)
 	* could be improved by changing various parts (at least 3) of minifs module to read/write larger blocks at a time
@@ -27,12 +27,7 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 		* cat'ing a file showed alternate block 0 and block n requests
 
 # Hardware Extensions
-* Block devices need to allow passing a blockSize when initially creating. This way we would have a block and offset when addressing data, both being 16 bit, to allow up to 4gb devices.
-    * In reality this offers no advantage over a 32 bit address? No point exposing block+offset interface, just have a 32 bit address.
-    * solution is to make almost all file operations use 32 bit addresses and lengths?
-    * user space bytecode could do with a larger register or two, or sharing of two say, and potentially some 32 bit instructions, such as alu and store/load32
 * SD card support
-    * spiDeviceSdCardReaderWriteFunctor - implement, needs sdWrite or w/e first
     * spiDeviceSdCardReaderMount - size calculation for adding virtual file, but will also use to check range of read/write operations.
 	* this can be done by inspecting CSD register, then doing some calculations
 	* apparently we send CMD9, which replies with R1, then do a block read via CMD17 'read single block'
