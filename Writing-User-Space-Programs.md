@@ -13,7 +13,7 @@ However while very compact, the Bytecode representation is very difficult to pro
 # Hello World!
 The following example shows how one would use the assembly language, along with the its standard library, to write a basic program which outputs 'Hello world!'.
 
-```
+```asm
 ; ./src/userspace/bin/helloworld.s - basic assembly example
 
 ; include standard library files we need for puts0 and exit calls
