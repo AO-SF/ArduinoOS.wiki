@@ -30,9 +30,16 @@ To register the device we will use the ``spireg`` user space utility as follows:
 
 Once we have registered the SD card reader the kernel will keep the associated power pin low and slave select pin high until we want to use it.
 
-# Mounting an SD Card
+# Mounting SD Card as Raw Block Device
 Ensure the MicroSD card is inserted into the reader and then run ``spisdmnt 0 /dev/sd``. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 0. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
 
 At this point the SD card is mounted in a 'raw' format where the card's data can be read/written directly, without involving any file system. You can verify the contents of the card by running ``hexdump /dev/sd`` (cancelling when done with ``ctrl+c``).
 
 Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. This would be achieved be calling the ``spidevicesdcardreaderunmount`` syscall ideally, but in user space no utility exists to do this. Instead doing ``spidereg 0`` will perform the unmounting step automatically.
+
+# Mounting SD Card as Formatted Volume
+Now that we have the virtual device file ``/dev/sd`` to represent the SD card, we can attempt to mount it properly as a file system. Currently the standard SD card format FAT is not supported, so instead we will have to make do with a MiniFs volume.
+
+To create such a MiniFs volume the ``minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC.
+
+Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
