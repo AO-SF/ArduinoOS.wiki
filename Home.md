@@ -4,6 +4,7 @@
     * [PC - Compiling and Basic Usage](https://github.com/AO-SF/ArduinoOS/wiki/PC%20Quick%20Start%20Guide)
     * [Arduino - Compiling and Basic Usage](https://github.com/AO-SF/ArduinoOS/wiki/Arduino%20Quick%20Start%20Guide)
 * [Writing User Space Programs](https://github.com/AO-SF/ArduinoOS/wiki/Writing-User-Space-Programs)
+* [Using SD Cards](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide)
 
 # Documentation
 * Kernel
