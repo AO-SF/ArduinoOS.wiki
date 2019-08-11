@@ -126,7 +126,7 @@ As an example, the following shows the output from the disassembler ran on the `
 ```
 
 # Installing to/running on the Arduino
-As you start to write more complex programs - requiring the full operating system environment - the emulator is no longer sufficient (it does not implement most syscalls or try to replicate the VFS, for example). At this stage the compiled program executables in question must be placed within the operating system's VFS and be ran by the kernel itself.
+As you start to write more complex programs - requiring the full operating system environment - the emulator is no longer sufficient (it does not implement most syscalls or try to replicate the [VFS](https://github.com/AO-SF/ArduinoOS/wiki/Virtual%20File%20System), for example). At this stage the compiled program executables in question must be placed within the operating system's VFS and be ran by the kernel itself.
 
 The easiest way to do this is to modify the ``builder`` script in the project root directory to assemble your program and copy it to somewhere like the ``/bin`` or ``/home`` mockups. The script will then package the assembled executable along with the other programs into various volumes to be compiled into the kernel, or uploaded to the boards EEPROM memory. After doing a ``make upload`` the program should be in the VFS ready to run.
 
