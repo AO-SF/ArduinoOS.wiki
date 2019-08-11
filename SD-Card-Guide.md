@@ -27,3 +27,12 @@ The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen bec
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device as such with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
 
 To register the device we will use the ``spireg`` user space utility as follows: ``spireg 0 2``. This registers slot 0 as a type 2 device (an SD card reader). Use ``spiinfo`` to confirm this has worked. The device can later be deregistered by running ``spidereg 0``.
+
+Once we have registered the SD card reader the kernel will keep the associated power pin low and slave select pin high until we want to use it.
+
+# Mounting an SD Card
+Ensure the MicroSD card is inserted into the reader and then run ``spisdmnt 0 /dev/sd``. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 0. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
+
+At this point the SD card is mounted in a 'raw' format where the card's data can be read/written directly, without involving any file system. You can verify the contents of the card by running ``hexdump /dev/sd`` (cancelling when done with ``ctrl+c``).
+
+Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. This would be achieved be calling the ``spidevicesdcardreaderunmount`` syscall ideally, but in user space no utility exists to do this. Instead doing ``spidereg 0`` will perform the unmounting step automatically.
