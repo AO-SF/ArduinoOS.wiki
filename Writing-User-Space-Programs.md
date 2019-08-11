@@ -3,7 +3,7 @@
 This is a guide on writing new programs to run in user space.
 
 # Requirements
-* Ensure you have obtained the source repository as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Downloading), and have compiled all tools as described in the [PC Quick Start Guide](https://github.com/AO-SF/ArduinoOS/wiki/PC20Quick%20Start%20Guide).
+* Ensure you have obtained the source repository as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Downloading), and have compiled all tools as described in the [PC Quick Start Guide](https://github.com/AO-SF/ArduinoOS/wiki/PC%20Quick%20Start%20Guide).
 
 # Bytecode and Assembly Languages
 In final 'machine code' form, all user space programs use a custom format know as the 'bytecode language'. This is a RISC style instruction set, preferring to use data in registers with separate load/store instructions to access RAM. See [Bytecode Language](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
