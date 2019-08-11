@@ -45,6 +45,6 @@ To create such a MiniFs volume the ``minifsbuilder`` tool can be used, see ``bui
 Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
 
 # Notes
-The two scripts ``startup.sh`` and ``shutdown.sh`` already contain code similar to that above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and it should be ready to use.
+The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` already contain code similar to that above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and it should be ready to use.
 
 As mentioned above, due to an internal cache, if writing to an SD card ensure afterwards that ``shutdown`` is called which will unmount the card, forcing any cache data to be written to disk.
