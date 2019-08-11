@@ -1,3 +1,7 @@
+# Guides
+* Quick Start Guides
+    * [PC](https://github.com/AO-SF/ArduinoOS/wiki/PC%20Quick%20Start%20Guide)
+
 # Documentation
 * Kernel
     * [Virtual File System](https://github.com/AO-SF/ArduinoOS/wiki/Virtual%20File%20System)
