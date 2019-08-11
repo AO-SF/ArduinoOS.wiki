@@ -3,7 +3,7 @@
 This is a basic guide on compiling and using the Arduino OS in emulation mode on a standard PC. See [Arduino Quick Start Guide](https://github.com/AO-SF/ArduinoOS/wiki/Arduino%20Quick%20Start%20Guide) for instructions on doing the same but with actual Arduino hardware.
 
 # Compiling
-* First ensure you have obtained the source repository as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Home).
+* First ensure you have obtained the source repository as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Downloading).
 * From the project's root directory, run ``make clean`` followed by ``make pc``. This will compile all tools (such as the assembler), create a mockup of the VFS and convert parts of it to various images, before finally compiling the kernel and preparing the EEPROM data.
 * Run ``./bin/kernel`` to start the kernel and the boot process. While running on a PC, ``/dev/ttyS0`` is connected to the host's ``stdin``/``stdout`` streams, allowing one to interact with the shell that you are dropped into after booting.
 * You should now be presented with a shell prompt along the lines of ``/bin$``. From here you can use the usual commands to navigate such as ``ls`` and ``cd``. Most executables are stored in ``/bin`` and ``/usr/bin``, but there are also some examples in ``/home``.
