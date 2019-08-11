@@ -14,17 +14,6 @@ Example session:
 ```
 /bin$ ls
 unmount pwd kill truncate sh ls yes false cat sleep true tty init cp signal echo file mount shutdown rm
-/bin$ cd /
-/$ ls
-dev lib media usr tmp bin etc home
-/$ ls /usr
-man bin games
-/$ ls /usr/bin
-uptime setpin factor spiinfo hexdump spidereg reset kloglevel burn hash lsof spisdmnt spireg man time ps getpin
-/$ shutdown
-fwp@fwp-HP-Pavilion-g6-Notebook-PC:~/Documents/Programming/ArduinoOS/project$ ./bin/kernel
-/bin$ ls
-unmount pwd kill truncate sh ls yes false cat sleep true tty init cp signal echo file mount shutdown rm
 /bin$ echo Hello world!
 Hello world!
 /bin$ ls /usr/bin
