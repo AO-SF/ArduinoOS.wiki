@@ -126,7 +126,11 @@ As an example, the following shows the output from the disassembler ran on the `
 ```
 
 # Installing to/running on the Arduino
-TODO
+As you start to write more complex programs - requiring the full operating system environment - the emulator is no longer sufficient (it does not implement most syscalls or try to replicate the VFS, for example). At this stage the compiled program executables in question must be placed within the operating system's VFS and be ran by the kernel itself.
+
+The easiest way to do this is to modify the ``builder`` script in the project root directory to assemble your program and copy it to somewhere like the ``/bin`` or ``/home`` mockups. The script will then package the assembled executable along with the other programs into various volumes to be compiled into the kernel, or uploaded to the boards EEPROM memory. After doing a ``make upload`` the program should be in the VFS ready to be ran.
+
+An alternative but more advanced method, to avoid having to re-upload the kernel, would be to assemble the source manually and then copy the assembled executable to an SD card, before mounting this via an SD card reader. See [SD Cards](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide) for more information.
 
 # Next Steps
 Once you are comfortable assembling and 'installing' programs to run on the Arduino, it would be worth looking in ``src/userspace/bin`` at some of the other assembly programs. Simple programs such as ``blink.s`` and ``fib.s`` would make good starting candidates, but more complex examples include ``ps.s`` and ``sh.s``. Finally all documentation can be found [here](https://github.com/AO-SF/ArduinoOS/wiki/Home), of specific interest would be the pages on syscalls and signals.
