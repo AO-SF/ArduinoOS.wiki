@@ -6,4 +6,4 @@
 
 **Issue**: ``make upload`` fails - code fails to upload
 
-**Solution**: Check the path is correct in the root Makefile - by default it expects the Arduino to be at ``/dev/ttyACM0``. If it still fails it could be permissions related, try running as root first to see if this fixes it. If it does, you may need to add yourself to the `dialout` group (there is much information online about this, see e.g. (https://www.arduino.cc/en/guide/linux)).
+**Solution**: Check the path is correct in the root Makefile - by default it expects the Arduino to be at ``/dev/ttyACM0``. If it still fails it could be permissions related, try running as root first to see if this fixes the issue. If it does, you may need to add yourself to the `dialout` group (there is much information online about this, see e.g. (https://www.arduino.cc/en/guide/linux)).
