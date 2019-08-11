@@ -11,7 +11,7 @@ In final 'machine code' form, all user space programs use a custom format know a
 However while very compact, the Bytecode representation is very difficult to program in, and so an assembly language and assembler have been developed. In addition, a disassembler has also been written to help inspect and verify the assembler's output. These can be invoked by running ``./bin/assembler`` and ``./bin/disassembler``.
 
 # Hello World!
-The following example shows how one would use the assembly language, along with the its standard library, to write a basic program which outputs 'Hello world!'.
+The following example shows how one would use the assembly language, along with the standard library, to write a basic program which outputs 'Hello world!'.
 
 ```asm
 ; ./src/userspace/bin/helloworld.s - basic assembly example
