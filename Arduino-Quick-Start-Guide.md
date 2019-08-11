@@ -3,7 +3,7 @@
 This is a basic guide on compiling and using the Arduino OS with Arduino hardware. It is recommended that you first try the PC emulator to ensure everything is working correctly - see [PC Quick Start Guide](https://github.com/AO-SF/ArduinoOS/wiki/PC20Quick%20Start%20Guide).
 
 # Requirements
-* First ensure you have obtained the source repository as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Downloading), and have completed the [PC Quick Start Guide](https://github.com/AO-SF/ArduinoOS/wiki/PC20Quick%20Start%20Guide).
+* Ensure you have obtained the source repository as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Downloading), and ideally have completed the [PC Quick Start Guide](https://github.com/AO-SF/ArduinoOS/wiki/PC20Quick%20Start%20Guide).
 * An Arduino Mega 2560 and USB cable to connect to PC.
 
 # Compiling
