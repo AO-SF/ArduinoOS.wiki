@@ -51,7 +51,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 # Safety/Security
 Want to make sure kernel is stable and cannot be crashed from user space, as well as ensure that user space remains usable even under memory or CPU pressure.
 
-* kernel needs to close/reclaim fds if a process terminates with some left open - could be tricky to implement efficiently
 * check for buffer overflows and similar exploits via syscalls and other interfaces
 * fork/memory bombs, and any other 'within' user space flaws
 * others
