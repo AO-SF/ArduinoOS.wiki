@@ -1,6 +1,6 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
-# Overview4
+# Overview
 The Virtual File System provides a consistent way for both kernel space and user space to access various storage locations and devices. It is based heavily on the Linux VFS, presenting both real storage devices and virtual software/hardware devices as files/directories all contained within ``/`` - also known as the root directory.
 
 In the kernel this is mainly implemented by ``kernelfs.c``, which provides all of the usual file/directory functions such as open/close and read/write. It also provides mechanisms for kernel space to register virtual device files, which includes mounting new volumes.
