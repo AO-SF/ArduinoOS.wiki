@@ -24,6 +24,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 10 | kill | 10 | pid | |    |     | kill process with given id |
 |        0 | 11 | getpidram | 11 | pid | |    |     | returns size of ram used by process with given pid |
 |        0 | 12 | signal | 12 | pid | signalid | | | send given signal to given process |
+|        0 | 13 | getpidfdn | 13 | pid | n | | | Returns in r0 the nth fd open by process with given pid. Returns invalid fd if no such process or bad n value. |
 |        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 |
 |        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 |
 |        1 | 2 | open   | 258 | path | |    |    | fd stored in r0, returns 0 on failure |
