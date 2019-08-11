@@ -1,6 +1,8 @@
 # Guides
 * Quick Start Guides
-    * [PC](https://github.com/AO-SF/ArduinoOS/wiki/PC%20Quick%20Start%20Guide)
+    * [Downloading/Obtaining](https://github.com/AO-SF/ArduinoOS/wiki/Downloading)
+    * [PC - Compiling and Basic Usage](https://github.com/AO-SF/ArduinoOS/wiki/PC%20Quick%20Start%20Guide)
+    * [Arduino - Compiling and Basic Usage](https://github.com/AO-SF/ArduinoOS/wiki/Arduino%20Quick%20Start%20Guide)
 
 # Documentation
 * Kernel
