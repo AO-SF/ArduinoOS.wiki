@@ -1,5 +1,7 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
+A brief list of user space programs/utilities installed by default. For more information see `/usr/man/1` directory [here](https://github.com/AO-SF/ArduinoOS/tree/master/src/userspace/man/1).
+
 # Overview
 
 | Program | Description |
