@@ -94,6 +94,9 @@ call square
 
 A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, and then increasing `r6` by the size of the value/data so that it does not get overwritten. The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
 
+# Signal and Signal Handlers
+TODO
+
 # Allocations and Constants
 TODO
 
