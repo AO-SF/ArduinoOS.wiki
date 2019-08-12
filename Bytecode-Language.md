@@ -1,7 +1,7 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # Overview
-<img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/ArdOsBytecodeMemoryLayout.png" width="400" align="right">
+<img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/ArdOsBytecodeMemoryLayoutV2.png" width="400" align="right">
 
 16-bit words with 8 registers - r0 through r7. Generally operations use only registers, with separate load/store instructions to access memory (so a RISC architecture). Program code and const variables are kept in a separate read-only region (using the lower 32kb range of the address space), while RAM data is stored in a RW'able file (using the upper 32kb range).
 
