@@ -8,23 +8,23 @@ In the kernel this is mainly implemented by ``kernelfs.c``, which provides all o
 User space accesses the VFS via a syscall based API, including calls such as ``open`` and ``write`` (see [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System%20Calls) for more information). However most programs will want to use the standard library wrappers (as described in [Libraries](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Libraries)). There are also user space utilities to do things such as create/delete files and mount/unmount volumes (see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs)).
 
 # Structure
-* / - root
-* /bin - contains essential utilities such as ``true``, ``sh``, ``cat``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
-* /dev - contains special device files such as ``/dev/null``. These are implemented in software. See [virtual devices files](#Virtual-Device-Files) for more information.
-* /etc - space for configuration files, 1kb, stored in EEPROM formatted as a 'MiniFs'.
-    * /etc/startup - ran by ``init`` on startup before it drops into a shell. Currently implemented as a shell script which mounts a the user's home directory from the EEPROM virtual device file. Also see [Boot Process](https://github.com/AO-SF/ArduinoOS/wiki/Boot%20Process).
-    * /etc/shutdown - ran by ``init`` when the system is shutting down. Currently implemented as a shell script which unmounts the user's home directory. Also see [Shutdown Process](https://github.com/AO-SF/ArduinoOS/wiki/Shutdown%20Process).
-* /home - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card
-* /lib - contains assembler library files for things such as the standard library. If space, stored in read-only PROGMEM formatted as a 'MiniFs'.
-* /media - used to mount external drives such as SD cards (after they have been mapped to a virtual device in ``/dev``)
-* /tmp - directory to create temporary files in. 2-4kb, stored in SRAM formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state but can be used from user space.
-* usr - contains read only files such as utilities which are not important enough to be in ``/bin``
-    * /usr/bin - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
-    * /usr/games - currently contains a [Sokoban](https://en.wikipedia.org/wiki/Sokoban) style game. Stored in read-only PROGMEM formatted as a 'MiniFs'
-    * /usr/man - man pages, stored in read-only PROGMEM formatted as a 'MiniFs'. Split into three categories:
-        * /usr/man/1 - user commands
-        * /usr/man/2 - system calls
-        * /usr/man/3 - standard library functions
+* `/` - root
+* `/bin` - contains essential utilities such as ``true``, ``sh``, ``cat``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
+* `/dev` - contains special device files such as ``/dev/null``. These are implemented in software. See [virtual devices files](#Virtual-Device-Files) for more information.
+* `/etc` - space for configuration files, 1kb, stored in EEPROM formatted as a 'MiniFs'.
+    * `/etc/startup` - ran by ``init`` on startup before it drops into a shell. Currently implemented as a shell script which mounts a the user's home directory from the EEPROM virtual device file. Also see [Boot Process](https://github.com/AO-SF/ArduinoOS/wiki/Boot%20Process).
+    * `/etc/shutdown` - ran by ``init`` when the system is shutting down. Currently implemented as a shell script which unmounts the user's home directory. Also see [Shutdown Process](https://github.com/AO-SF/ArduinoOS/wiki/Shutdown%20Process).
+* `/home` - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card
+* `/lib` - contains assembler library files for things such as the standard library. If space, stored in read-only PROGMEM formatted as a 'MiniFs'.
+* `/media` - used to mount external drives such as SD cards (after they have been mapped to a virtual device in ``/dev``)
+* `/tmp` - directory to create temporary files in. 2-4kb, stored in SRAM formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state but can be used from user space.
+* `usr` - contains read only files such as utilities which are not important enough to be in ``/bin``
+    * `/usr/bin` - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
+    * `/usr/games` - currently contains a [Sokoban](https://en.wikipedia.org/wiki/Sokoban) style game. Stored in read-only PROGMEM formatted as a 'MiniFs'
+    * `/usr/man` - man pages, stored in read-only PROGMEM formatted as a 'MiniFs'. Split into three categories:
+        * `/usr/man/1` - user commands
+        * `/usr/man/2` - system calls
+        * `/usr/man/3` - standard library functions
 
 # Storage Locations
 The table below summaries the memory we have avaible when running on a Mega 2560.
@@ -48,12 +48,12 @@ The table below lists all current device files in ``/dev``.
 
 | Path | Description |
 |------|-------------|
-| /dev/eeprom | Block device with the flat file format backed by the remaining 3kb of EEPROM left after ``/etc`` is allocated. |
-| /dev/full | Reads return 0x00, writes fail. |
-| /dev/null | Reads fail, writes succeed. |
-| /dev/ttyS0 | Connected to USB serial interface on the Arduino, or stdin/stdout if being emulated on a PC. |
-| /dev/urandom | A pseudorandom number generator. |
-| /dev/zero | Reads return 0x00, writes succeed |
-| /dev/pinX | Character devices representing Arduino pins which can be read from or written to as one would expect. PC version contains emulation logic for this. |
-| /dev/spi | Represents the SPI bus - can only be opened once providing a locking mechanism. |
-| /dev/sd | If an SD card has been mounted it may be mapped to this file (and then mounted to e.g. ``/media/sd``). |
+| `/dev/eeprom` | Block device with the flat file format backed by the remaining 3kb of EEPROM left after ``/etc`` is allocated. |
+| `/dev/full` | Reads return 0x00, writes fail. |
+| `/dev/null` | Reads fail, writes succeed. |
+| `/dev/ttyS0` | Connected to USB serial interface on the Arduino, or stdin/stdout if being emulated on a PC. |
+| `/dev/urandom` | A pseudorandom number generator. |
+| `/dev/zero` | Reads return 0x00, writes succeed |
+| `/dev/pinX` | Character devices representing Arduino pins which can be read from or written to as one would expect. PC version contains emulation logic for this. |
+| `/dev/spi` | Represents the SPI bus - can only be opened once providing a locking mechanism. |
+| `/dev/sd` | If an SD card has been mounted it may be mapped to this file (and then mounted to e.g. ``/media/sd``). |
