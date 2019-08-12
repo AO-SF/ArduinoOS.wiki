@@ -4,7 +4,7 @@ This is a guide on using a MicroSD card reader and a MicroSD card to extend the 
 
 # Requirements
 * Ensure you have obtained the source repository, compiled the kernel, and uploaded it to your Arduino, as explained [here](https://github.com/AO-SF/ArduinoOS/wiki/Arduino%20Quick%20Start%20Guide).
-* An SPI based MicroSD card reader breakout board, such as [this one](https://www.adafruit.com/product/254) produced by Adafruit.
+* An SPI based MicroSD card reader breakout board, such as [this one](https://www.adafruit.com/product/254) produced by Adafruit. If you choose an alternative, make sure that it has hardware to reduce the Arduino pin's 5v output down to the 3v cards require.
 * A MicroSD card (note that we do not currently support all cards - newer ones are more likely to work)
 
 # Wiring
@@ -22,6 +22,8 @@ First the card reader must be connected to the Mega's SPI bus, as the table belo
 |  D46     | 5v              | power |
 
 The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen because below we will register the card reader as SPI device 0, and these are the pins associated with said device. See [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for more information on the Mega's pins.
+
+> Note: as the `power` pin - here `D46` as we are using SPI device slot 0 - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduinos +5v pin, assuming the card reader is of the type described in the first section).
 
 # Registering Card Reader as SPI Device
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device as such with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
