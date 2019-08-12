@@ -60,7 +60,7 @@ EB 58 90 6D 6B 66 73 2E 66 61 74 00 02 10 20 00 02 00 00 00 00 F8 00 00 20 00 40
 
 The warning in the above example is because the kernel internally uses 32 bit file offsets, so the device file representing the card - ``/dev/sd`` - can only be 4gb maximum, and thus only the first 4gb of the card can be used.`
 
-Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. Ideally this would be achieved be calling the ``spidevicesdcardreaderunmount`` syscall, but currently there is no such user space utility to do this. Instead doing ``spidereg 0`` will perform the unmounting step automatically.
+> Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. Ideally this would be achieved be calling the ``spidevicesdcardreaderunmount`` syscall, but currently there is no such user space utility to do this. Instead doing ``spidereg 0`` will perform the unmounting step automatically.
 
 # Mounting SD Card as Formatted Volume
 Now that we have the virtual device file ``/dev/sd`` to represent the SD card, we can attempt to mount it properly as a file system. Currently the standard SD card format FAT is not supported, so instead we will have to make do with a MiniFs volume.
@@ -69,7 +69,7 @@ To create such a MiniFs volume the ``minifsbuilder`` tool can be used, see ``bui
 
 Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
 
-# Notes
-The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` already contain code similar to that above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and it should be ready to use.
+# Automatic Mounting
+The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` are ran at the expected times and thus can be used to prepare a volume automatically on boot and then tidy up again on shutdown. In the standard kernel build they should already contain code similar to that given above to register a card reader in slot 0 and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and the card should appear as ``/media/sd`` and be ready to use.
 
-As mentioned above, due to an internal cache, if writing to an SD card ensure afterwards that ``shutdown`` is called which will unmount the card, forcing any cache data to be written to disk.
+As previously mentioned, due to an internal cache, if writing to an SD card ensure afterwards that the ``shutdown`` utility is ran which will in the process unmount the card, forcing any cache data to be written to disk.
