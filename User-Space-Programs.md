@@ -10,6 +10,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/factor | Factor numbers |
 | /usr/bin/getpin | Read from one of the Arduino pins |
 | /usr/bin/hash | Hash a file |
+| /usr/bin/lsof | For each process list all open files and their fds. |
 | /usr/bin/hexdump | Print contents of a file in hex/base 16. |
 | /usr/bin/kloglevel | Get/set kernel logging level |
 | /usr/bin/man | Man page reader |
