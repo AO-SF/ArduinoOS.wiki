@@ -28,6 +28,16 @@ While SPI devices can be controlled fully from user space 'unregistered' (using 
 
 To register the device we will use the ``spireg`` user space utility as follows: ``spireg 0 2``. This registers slot 0 as a type 2 device (an SD card reader). Use ``spiinfo`` to confirm this has worked. The device can later be deregistered by running ``spidereg 0``.
 
+```
+/bin$ spiinfo
+0 unused
+1 unused
+/bin$ spireg 0 2
+/bin$ spiinfo
+0 SD card reader
+1 unused
+```
+
 Once we have registered the SD card reader the kernel will keep the associated power pin low and slave select pin high until we want to use it.
 
 # Mounting SD Card as Raw Block Device
@@ -35,7 +45,22 @@ Ensure the MicroSD card is inserted into the reader and then run ``spisdmnt 0 /d
 
 At this point the SD card is mounted in a 'raw' format where the card's data can be read/written directly, without involving any file system. You can verify the contents of the card by running ``hexdump /dev/sd`` (cancelling when done with ``ctrl+c``).
 
-Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. This would be achieved be calling the ``spidevicesdcardreaderunmount`` syscall ideally, but in user space no utility exists to do this. Instead doing ``spidereg 0`` will perform the unmounting step automatically.
+```
+/bin$ ls /dev
+eeprom full null ttyS0 spi urandom zero pin0 pin1 pin2 pin3 pin4 pin5 pin6 pin7 pin8 pin12 pin13 pin14 pin15 pin16 pin17 pin18 pin19 pin20 pin21 pin22 pin23 pin24 pin25 pin31 pin35 pin36 pin37 pin48 pin49 pin50 pin59 pin60 pin61 pin62 pin88 pin89 pin90 pin91 pin92 pin93 pin94 pin95
+/bin$ spisdmnt 0 /dev/sd
+  0:02:21:233 fr0755 WARNING SPI device SD card reader mount: block count too large, reducing from 31116288 to 8388607 (id=0, mountPoint='/dev/sd')
+/bin$ ls /dev
+eeprom full null ttyS0 spi urandom zero pin0 pin1 pin2 pin3 pin4 pin5 pin6 pin7 pin8 pin12 pin13 pin14 pin15 pin16 pin17 pin18 pin19 pin20 pin21 pin22 pin23 pin24 pin25 pin31 pin35 pin36 pin37 pin48 pin49 pin50 pin59 pin60 pin61 pin62 pin88 pin89 pin90 pin91 pin92 pin93 pin94 pin95 sd
+/bin$ hexdump /dev/sd
+EB 58 90 6D 6B 66 73 2E 66 61 74 00 02 10 20 00 02 00 00 00 00 F8 00 00 20 00 40 00 00 00 00 00 00 CC DA 01 4B 3B 00 00 00 00 00 00 02 00 00 
+[ctrl+c pressed]
+/bin$
+```
+
+The warning in the above example is because the kernel internally uses 32 bit file offsets, so the device file representing the card - ``/dev/sd`` - can only be 4gb maximum, and thus only the first 4gb of the card can be used.`
+
+Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. Ideally this would be achieved be calling the ``spidevicesdcardreaderunmount`` syscall, but currently there is no such user space utility to do this. Instead doing ``spidereg 0`` will perform the unmounting step automatically.
 
 # Mounting SD Card as Formatted Volume
 Now that we have the virtual device file ``/dev/sd`` to represent the SD card, we can attempt to mount it properly as a file system. Currently the standard SD card format FAT is not supported, so instead we will have to make do with a MiniFs volume.
