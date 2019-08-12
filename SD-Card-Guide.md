@@ -23,7 +23,7 @@ First the card reader must be connected to the Mega's SPI bus, as the table belo
 
 The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen because below we will register the card reader as SPI device 0, and these are the pins associated with said device. See [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for more information on the Mega's pins.
 
-> Note: as the `power` pin - here `D46` as we are using SPI device slot 0 - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduinos +5v pin, assuming the card reader is of the type described in the first section).
+> Note: as the `power` pin - here `D46` as we are using SPI device slot 0 - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduino's +5v pin, assuming the card reader is of the type described in the first section).
 
 # Registering Card Reader as SPI Device
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device as such with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
