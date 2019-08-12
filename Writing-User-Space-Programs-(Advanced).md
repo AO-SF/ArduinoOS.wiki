@@ -61,12 +61,38 @@ Most system calls are essential as otherwise there would be no way to achieve th
 See [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System-Calls) for a full list of such calls and their arguments.
 
 # Functions and the Stack
-TODO
+While techically optional via the `nostack` assembler directive, almost every program will want to use the stack. It allows creating and calling functions (or more importantly returning back from them) and protecting registers during such calls (or other operations where registers are tight).
 
-* general stack overview, push/pop instructions
-* writing and calling functions
-* using push/pop to protect regs during function calls
-* using stack pointer to create local space for variables (same as c automatic variables, check this is correct terminology)
+The stack is implemented via the `SP` register - `r6` - which as the program starts is setup by an instruction inserted by the assembler to point into the RW section of process memory, just beyond the last allocation (see [Allocations and Constants](#Allocations-and-Constants)). The SP register always points just past the last value pushed to the stack, and so as the stack grows `SP` increases, limited only by the width of register used to store it (16 bits) and the ability to grow the processes ram file in `/tmp`. Note however that for basic stack usage programs generally do not require accessing or modifying `r6` directly at all.
+
+Saving and restoring values can be achieved by using pairs of the `push8`/`pop8` or `push16`/`pop16` instructions, taking great care that they are always used in pairs and in the correct order when placing many values on the stack. This can be useful when calling a function to protect any registers which contain important values by pushing them before the `call` instruction, and popping them back after.
+
+```asm
+; protecting registers example
+push8 r0 ; push lower 8 bits of r0, using 1 byte of stack
+push16 r1 ; push all of r1, using 2 bytes of stack
+call func
+pop16 r1 ; pop in reverse order
+pop8 r0
+```
+
+We have talked about calling functions, but not how to create them or how calling actually works. Functions are defined simply by creating a label - used to identify and call the function - and are terminated by the first `ret` instruction encountered. Arguments are generally passed in registers where possible (although the stack could be used if required), and the return value, if any, is placed into `r0`.
+
+```asm
+; r0=square(x=r0) - take x from r0 and square it (compute x*x), returning result in r0
+label square
+mul r0 r0 r0
+ret
+
+...
+mov r0 3
+call square
+; r0 now contains 9
+...
+
+```
+
+A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, and then increasing `r6` by the size of the value/data so that it does not get overwritten. The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
 
 # Allocations and Constants
 TODO
