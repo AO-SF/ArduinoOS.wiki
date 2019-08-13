@@ -98,9 +98,33 @@ db msg 'Hello world!\n',0 ; define a series of bytes
 dw data 2,15,65535 ; define 3 words using 6 bytes
 ```
 
-> Note that these constants are very much that - constant. They are placed in the first half of memory which is read-only and so any attempt to write to one will reset in the process being killed by the kernel. See the memory model on the [bytecode page](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
+> Note that these constants are very much that - constant. They are placed in the first half of memory which is read-only and so any attempt to write to one will result in the process being killed by the kernel. See the memory model on the [bytecode page](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
 
-TODO: talk about variables (`ab` and `aw`)
+True variables can be created with the two allocation commands `ab` and `aw`. These allocate a region of memory somewhere in the RW section, with enough space for the specified number of bytes or words, and create a symbol which points to the base address of the chosen location.
+
+```asm
+ab flag 1 ; allocate a single byte to use as a boolean flag
+ab pathBuf PathMax ; allocate (64) bytes to hold a file path
+aw cpuCounts PidMax ; allocate an array of 16 bit words to hold return from `GetAllCpuCounts` system call
+```
+
+Note that the definitions above do not assign any data to the memory regions they allocate, which could contain any values initially. As the bytecode is a RISC style instruction set - with operations generally acting on registers not memory - variables must usually be read/written by using the `load8`/`load16` and `store8`/`store16` functions.
+
+```asm
+; set flag to true
+mov r0 flag
+mov r1 1
+store8 r0 r1
+
+; print file path
+mov r0 pathBuf
+call puts0
+
+; access 2nd cpu count
+mov r0 cpuCounts
+inc2 r0 ; move to 2nd element by advancing address by 2 bytes (16 bits)
+load16 r1 r0 ; r1 now contains values of cpuCounts[1]
+```
 
 # Functions and the Stack
 While techically optional via the `nostack` assembler directive, almost every program will want to use the stack. It allows creating and calling functions (or more importantly returning back from them) and protecting registers during such calls (or other operations where registers are tight).
