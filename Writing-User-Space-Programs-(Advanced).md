@@ -161,7 +161,68 @@ call square
 A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, and then increasing `r6` by the size of the value/data so that it does not get overwritten. The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
 
 # Signal and Signal Handlers
-TODO
+Signals provide a basic mechanism for IPC (inter-process communication). When a signal is sent to a process the kernel checks if the process has previously registered a handler for the signal in question, and if it has the kernel will 'call' this handler, otherwise the signal will be ignored.
+
+Invoking signals is straight forward - see the `signal` system call
+
+It is not so important how the kernel actually calls signal handlers, but it is worth noting that if you are using them then at any moment (technically between any two instructions, or during a long system call) the flow of execution might jump to the handler, with the original IP value stored on the stack for when the handler later returns. When this happens it is up to the handler to protect any registers it uses (the stack can be used for this) so that on return their values are as they were when the signal handler was called. It can also be necessary in some cases to use `locks` to ensure *standard* code and handler code do not contain race-conditions - see the shell implementation `sh.s` for an example of this (using the `thread.s` threading library).
+
+```asm
+; signal handler example - suicide handler to exit
+
+label suicideHandler
+mov r0 0
+mov r1 1
+syscall
+```
+
+The above example is about a simple as a useful handler can be. Note that it does not attempt to protect any registers nor does it execute `ret` as the final instruction. This is because the process will be terminated as soon as the syscall in invoked. The example below is perhaps more typical.
+
+```asm
+; signal handler example 2 - interrupt handler to stop long loop
+
+ab stopFlag 1
+
+; set stopFlag to false (note we have to do this before registering the handler to avoid a race-condition)
+mov r0 stopFlag
+mov r1 0
+store8 r0 r1
+
+; register handler
+mov r0 1024 ; register signal handler
+mov r1 0 ; interrupt signal id
+mov r2 interruptHandler
+syscall
+
+; 'infinite' loop
+label loopstart
+; ... loop logic goes here
+mov r0 stopFlag
+load8 r1 r0 ; load stopFlag value into r1
+cmp r1 r1 r1
+skipneqz r1 ; if stopFlag is true skip over the jump back to the start
+jmp loopstart
+
+; exit
+mov r0 0
+mov r1 0
+syscall
+
+; interrupt handler
+label interruptHandler
+; protect r0 and r1
+push8 r0
+push8 r1
+; set stopFlag=true
+mov r0 stopFlag
+mov r1 1
+store8 r0 r1
+; restore r0 and r1
+pop8 r1
+pop8 r0
+ret
+
+```
 
 # Debugging
 If your program can run under the emulator then there are various options which can be passed to help debug programs.
