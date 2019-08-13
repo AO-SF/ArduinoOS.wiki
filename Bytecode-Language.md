@@ -42,7 +42,8 @@ Bits                  | Name               | Length (bytes) | Description
 ``11000000``          | MiscNop            | 1 | null-operation
 ``11000001``          | MiscSyscall        | 1 | syscall (syscall number in r0)
 ``11000010``          | MiscClearInstructionCache | 1 | clear any cached instructions (will slow down execution significantly if used often but is required if the code is modified while running)
-``11000011 ``         | reserved           | 1 | 13 free in this range
+``11000011 ``         | illegal instruction | 1 | this byte should never be encountered (it is undefined behavior what happens if it is)
+``11000100 ``         | reserved           | 1 | 12 free in this range
 ``...``               | ...                | 1 |
 ``11001111``          | reserved           | 1 |
 ``11010ddd.vvvvvvvv`` | MiscSet8           | 2 | dest=value set to 8 bit constant (upper half cleared)
