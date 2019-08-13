@@ -60,10 +60,52 @@ Most system calls are essential as otherwise there would be no way to achieve th
 
 See [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System-Calls) for a full list of such calls and their arguments.
 
+# Constants and Variables
+In the previous section we invoked system calls using harcoded *magic numbers* for values such as the call id. Clearly a constant defined someone once would be a better solution. The assembler provides the `const` instruction for this, which can be seen used in the library file `lib/sys/syscall.s`:
+
+```asm
+; Syscall ids
+const SyscallIdExit 0
+const SyscallIdGetPid 1
+const SyscallIdArgc 2
+const SyscallIdArgvN 3
+const SyscallIdFork 4
+const SyscallIdExec 5
+const SyscallIdWaitPid 6
+const SyscallIdGetPidPath 7
+...
+```
+
+We can thus update our example from the previous section.
+
+```asm
+; improved syscall example - grab our PID and return it as exit status without using magic numbers
+
+require lib/sys/syscall.s
+
+mov r0 SyscallIdGetPid ; place id of getPid syscall into r0
+syscall ; execute getPid syscall
+mov r1 r0 ; move returned PID from r0 to r1 to be 1st argument of exit syscall
+mov r0 SyscallIdExit ; place id of exit syscall into r0
+syscall ; execute exit syscall
+```
+
+Note that constants defined in this way are substituted at compile-time, and so do not occupy any space in the final executable. For this reason, it makes no sense to try to make a pointer to such data and it is not suited to arrays of data such as strings. For constants such as strings, it is better to use one of the `define` instructions - either `db` to define some bytes or `dw` to define some 16-bit words. The examples below show the supported syntax:
+
+```asm
+db magicNumber 42 ; define a singe byte
+db msg 'Hello world!\n',0 ; define a series of bytes
+dw data 2,15,65535 ; define 3 words using 6 bytes
+```
+
+> Note that these constants are very much that - constant. They are placed in the first half of memory which is read-only and so any attempt to write to one will reset in the process being killed by the kernel. See the memory model on the [bytecode page](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
+
+TODO: talk about variables (`ab` and `aw`)
+
 # Functions and the Stack
 While techically optional via the `nostack` assembler directive, almost every program will want to use the stack. It allows creating and calling functions (or more importantly returning back from them) and protecting registers during such calls (or other operations where registers are tight).
 
-The stack is implemented via the `SP` register - `r6` - which as the program starts is setup by an instruction inserted by the assembler to point into the RW section of process memory, just beyond the last allocation (see [Allocations and Constants](#Allocations-and-Constants)). The SP register always points just past the last value pushed to the stack, and so as the stack grows `SP` increases, limited only by the width of register used to store it (16 bits) and the ability to grow the processes ram file in `/tmp`. Note however that for basic stack usage programs generally do not require accessing or modifying `r6` directly at all.
+The stack is implemented via the `SP` register - `r6` - which as the program starts is setup by an instruction inserted by the assembler to point into the RW section of process memory, just beyond the last allocation (see [Constants and Variables](#Constants-and-Variables)). The SP register always points just past the last value pushed to the stack, and so as the stack grows `SP` increases, limited only by the width of register used to store it (16 bits) and the ability to grow the processes ram file in `/tmp`. Note however that for basic stack usage programs generally do not require accessing or modifying `r6` directly at all.
 
 Saving and restoring values can be achieved by using pairs of the `push8`/`pop8` or `push16`/`pop16` instructions, taking great care that they are always used in pairs and in the correct order when placing many values on the stack. This can be useful when calling a function to protect any registers which contain important values by pushing them before the `call` instruction, and popping them back after.
 
@@ -95,9 +137,6 @@ call square
 A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, and then increasing `r6` by the size of the value/data so that it does not get overwritten. The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
 
 # Signal and Signal Handlers
-TODO
-
-# Allocations and Constants
 TODO
 
 # Debugging
