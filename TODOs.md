@@ -12,7 +12,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 * instruction cache worked well, what about a data one?
 	* would apply to both RO and RW sections, and would be used whenever user did a load or store (and presumably some syscalls which operate on memory)
 	* perhaps we implement in low level procmanprocessramfilewrite function or w/e, and read equiv of course
-* assembler uses 3 byte set16 instruction a lot of the time, but sometimes 1 or 2 byte set4/set8 would work instead. Once everything is calculated it could loop removing these one at a time, recalculating after each one, until no further changes.
 * think about spi speeds, good to start slow for most devices (say div64), but can probably speed up for sd cards (say div8)
 	* potentially switching depending on device using it at that moment
 * minifs speed improvements (prompted by minifs mounted from sd card over spi)
