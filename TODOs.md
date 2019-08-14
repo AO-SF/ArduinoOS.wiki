@@ -55,9 +55,6 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 * others
 
 # Bugs
-* issue with SPI device power pins is that apparently arduino pins can only do 40ma
-	* but e.g. SD cards may need 30ma or way more of the order of several hundred miliamps
-	* works for now, but could presumably add a transitor to fix it properly
 * adding e.g. ``/usr/games/rpg`` to ``/usr/games`` (both minifs volumes) succeeds, but is buggy
     * ``cd /usr/games`` then ``ls`` shows just sokoban stuff, but we can do ``cd /usr/games/rpg``, and it has all of the data, also we can not do ``rpg`` from ``/usr/games/rpg``, but we can do ``./rpg``
     * the problem is that we are adding a virtual device as the child of a block device
