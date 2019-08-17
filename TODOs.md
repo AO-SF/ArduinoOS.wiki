@@ -67,6 +67,19 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
     * then modify it again in sendsignal (saving it),
     * before saving now partially out-dated version again after execinstruction.
     * DJW: without looking at the code a naive fix would be to save the data in execinstruction twice - once before sendsignal, then reload after, before saving again at the end
+* problem with readme game image - probably line ending stuff, needs marking as binary file
+* bug with certain stack usage pattern?
+	* because signal handlers may use the stack at any time, SP must never point to valid data
+	* so if some asm code wants to use the stack for local automatic variables
+	* it cannot first copy the data into *SP the inc SP, because if a handler ran between if would overwrite the stored data
+	* this also applies to using the stack temporarily without even adjusting the pointer
+	* say for fputc using *SP without adjusting SP because a syscall shouldn't care
+	* what is the solution?
+	* one is to adjust code to inc SP first, then copy data
+	* and always inc'ing even if just doing a syscall for example, still needs to be safe
+	* is there another solution?
+	* using atomic push/pop instructions might be safe
+	* will have to look at how we use stack, e.g. to store copies of strings, do we copy then inc, or push?
 
 # User Space Improvements
 * add man pages for new programs: spireg, spidereg, spiinfo, spisdmnt, hexdump
