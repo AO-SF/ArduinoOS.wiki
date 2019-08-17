@@ -249,8 +249,6 @@ The kernel will also need updating to support this as follows:
 	* will make more reliable rate of blinking regardless of code speed
 	* will need high resolution clock syscall first
 * Could save 2-4 bytes in KernelFsDevice struct by having single functor which takes a type argument to determine if it is being called as canread, read or write. Will add up to 256-512 bytes saved overall, but is quite hacky.
-
-# Other
 * want to change to SPOR, use logo for org
 * change readme slightly
 	* change guides and documentation section
