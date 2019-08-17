@@ -24,6 +24,22 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 		* not the issue it seems - must be something else
 		* actually might be related to finding the file or such
 		* cat'ing a file showed alternate block 0 and block n requests
+* optimising asm library routines
+	* strequal - use strcmp/memcmp and/or make syscall
+		actually we do not have strcmp or memcmp
+		add memcmp syscall and then asm library file+function
+		the add asm library file+function strcmp based on memcmp,
+		then update strequal to be based on strcmp
+	* strrchr - add syscall like we already have for strchr
+	* strtoint - bit with 9 and 10 constants can probably use 10 for both
+	* push8/pop8 could perhaps be added to alu instruction group - currently 3 bytes and 2 instructions
+	* perhaps call can benefit from the same len2addr logic as jump
+		* so addr might actually fit in set8 not set16
+		* can we make a test program for this?
+		* will lots of nops
+		* so that assembler uses set16 for call setup, rather than set8?
+		* even though would fit in 255 if we did use set8, but doesn't because of set16 pushing it to 256
+		* very minor benefit in any case
 
 # Hardware Extensions
 * SD card support
@@ -108,6 +124,10 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* sokoban add move counter
 	* sokoban game - would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
 * add mv - asm program doing same as cp then rm
+* programs to add suicide handlers to (so they terminate quickly on ctrl+c and shutdown):
+	* sokoban.s - will need to reset terminal as well as exiting
+	* time.s - presumably we want special handling of child, i.e. send it a suicide signal first and wait for it to die before exiting ourselves 	(killing child if needed)
+* So that user space can access more than first 64kb of files, could add new read/write32 syscalls, these would take ptrs to 4 byte addresses. Would also presumably add resize32, getsize32 and others at the same time.
 
 # Dynamic Linking
 Dynamic linking would allow pre-compiling libraries and more importantly sharing of the code, rather than duplicating it in each program. We would first have to produce a shared/dynamic library. This would be compiled slightly differently to a standard executable as follows:
