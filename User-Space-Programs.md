@@ -17,10 +17,10 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/ps | Shows a list of running processes and their CPU usage |
 | /usr/bin/reset | Reset terminal settings |
 | /usr/bin/setpin | Write to one of the Arduino pins |
-| /usr/bin/spidereg | Deregister existing SPI device |
-| /usr/bin/spiinfo | Print info on all SPI devices |
-| /usr/bin/spireg | Register new SPI device |
-| /usr/bin/spisdmnt | Using an SPI device registered as an SD card reader, mount a card. |
+| /usr/bin/hwdereg | Deregister existing HW device |
+| /usr/bin/hwinfo | Print info on all HW devices |
+| /usr/bin/hwreg | Register new HW device |
+| /usr/bin/hwsdmnt | Using an HW device registered as an SD card reader, mount a card. |
 | /usr/bin/time | Time running a program |
 | /usr/bin/uptime | Print time since system boot |
 | /usr/games/sokoban | A 2D ascii art based game |
