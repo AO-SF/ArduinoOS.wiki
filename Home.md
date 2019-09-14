@@ -25,6 +25,7 @@
     * [Assembly](https://github.com/AO-SF/ArduinoOS/wiki/Assembly-Language)
 * [Tools](https://github.com/AO-SF/ArduinoOS/wiki/Tools)
 * Hardware Notes
+    * [Hardware Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices)
     * [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins)
 
 # TODOs
