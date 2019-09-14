@@ -56,8 +56,8 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        6 | 0 |strchr|1536|str|c||| strchr |
 |        6 | 1 |strchrnul|1537|str|c||| like strchr but if ``c`` is not found then returns a pointer to the null-terminator of ``str`` |
 |        6 | 2 |memmove|1538|dest|src|size|| memmove |
-|        7 | 0 |spideviceregister|1792|id|type||| Register a new SPI device, returns 1/0 in r0 for success/failure. id in range [0,3], type one of: 1 - raw user space access, 2 - sd card reader. |
-|        7 | 1 |spidevicederegister|1793|id|||| Deregister an SPI device. |
-|        7 | 2 |spidevicegettype|1794|id|||| Get type of SPI device in slot given by id. Returns 0 if unused. |
-|        7 | 3 |spidevicesdcardreadermount|1795|id|mountPoint||| Attempt to mount an SD card attached to the given SPI device (which must be registered as an SD card reader). Returns 1/0 for success/failure in r0. |
-|        7 | 4 |spidevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
+|        7 | 0 |hwdeviceregister|1792|id|type||| Register a new HW device, returns 1/0 in r0 for success/failure. id in range [0,3], type one of: 1 - raw user space access, 2 - sd card reader. |
+|        7 | 1 |hwdevicederegister|1793|id|||| Deregister an HW device. |
+|        7 | 2 |hwdevicegettype|1794|id|||| Get type of HW device in slot given by id. Returns 0 if unused. |
+|        7 | 3 |hwdevicesdcardreadermount|1795|id|mountPoint||| Attempt to mount an SD card attached to the given HW device (which must be registered as an SD card reader). Returns 1/0 for success/failure in r0. |
+|        7 | 4 |hwdevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
