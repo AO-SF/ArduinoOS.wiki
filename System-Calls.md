@@ -61,3 +61,5 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        7 | 2 |hwdevicegettype|1794|id|||| Get type of HW device in slot given by id. Returns 0 if unused. |
 |        7 | 3 |hwdevicesdcardreadermount|1795|id|mountPoint||| Attempt to mount an SD card attached to the given HW device (which must be registered as an SD card reader). Returns 1/0 for success/failure in r0. |
 |        7 | 4 |hwdevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
+|        7 | 5 |hwdevicedht22gettemperature|1797|id|||| Returns last read temperature value multiplied by 10 as an integer (signed 16 bit). |
+|        7 | 6 |hwdevicedht22gethumidity|1798|id|||| Returns last read humidity percentage multiplied by 10 as an integer (unsigned 16 bit). |
