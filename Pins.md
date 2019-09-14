@@ -60,7 +60,7 @@ All pins are general purpose unless stated otherwise.
 | PinD52 | 9 |             | SPI SCK - reserved for SPI bus |
 | PinD53 | 8 |             | SPI SS - reserved for SPI bus - permanently high |
 
-\* can only be used from user space if device has been registered as raw
+\* See [Hardware Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices) for more info
 
 # Analogue Pins
 These are currently unsupported.
