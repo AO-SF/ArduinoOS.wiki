@@ -30,7 +30,7 @@ The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen bec
 # Registering Card Reader as HW Device
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
 
-To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 2``. This registers slot 2 as a type 2 device (an SD card reader). Use ``hwinfo`` to confirm this has worked. The device can later be deregistered by running ``hwdereg 2``.
+To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 sdcardreader``. This registers the device using slot 2. Use ``hwinfo`` to confirm this has worked. The device can later be deregistered by running ``hwdereg 2``.
 
 ```
 /bin$ hwinfo
@@ -38,7 +38,7 @@ To register the device we will use the ``hwreg`` user space utility as follows: 
 1 unused
 2 unused
 3 unused
-/bin$ hwreg 0 2
+/bin$ hwreg 2 sdcardreader
 /bin$ hwinfo
 0 unused
 1 unused
@@ -78,6 +78,6 @@ To create such a MiniFs volume the ``minifsbuilder`` tool can be used, see ``bui
 Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
 
 # Automatic Mounting
-The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` are ran at the expected times and thus can be used to prepare a volume automatically on boot and then tidy up again on shutdown. In the standard kernel build they should already contain code similar to that given above to register a card reader in slot 0 and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and the card should appear as ``/media/sd`` and be ready to use.
+The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` are ran at the expected times and thus can be used to prepare a volume automatically on boot and then tidy up again on shutdown. In the standard kernel build they should already contain code similar to that given above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and the card should appear as ``/media/sd`` and be ready to use.
 
 As previously mentioned, due to an internal cache, if writing to an SD card ensure afterwards that the ``shutdown`` utility is ran which will in the process unmount the card, forcing any cache data to be written to disk.
