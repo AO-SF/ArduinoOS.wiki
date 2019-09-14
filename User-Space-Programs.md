@@ -7,6 +7,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | Program | Description |
 |---------|-------------|
 | /usr/bin/burn | Uses 100% CPU |
+| /usr/bin/dht22read | Prints last read temperature and humidity for a DHT22 registered HW device. |
 | /usr/bin/factor | Factor numbers |
 | /usr/bin/getpin | Read from one of the Arduino pins |
 | /usr/bin/hash | Hash a file |
