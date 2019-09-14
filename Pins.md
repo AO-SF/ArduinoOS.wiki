@@ -47,14 +47,14 @@ All pins are general purpose unless stated otherwise.
 | PinD39 | 50 | ``/dev/pin50`` |  |
 | PinD40 | 49 | ``/dev/pin49`` |  |
 | PinD41 | 48 | ``/dev/pin48`` |  |
-| PinD42 | 95 | ``/dev/pin95`` |  |
-| PinD43 | 94 | ``/dev/pin94`` |  |
-| PinD44 | 93 | ``/dev/pin93`` |  |
-| PinD45 | 92 | ``/dev/pin92`` |  |
-| PinD46 | 91 | ``/dev/pin91`` | SPI Device 0 Power Pin - can only be used from user space if device has been registered as raw |
-| PinD47 | 90 | ``/dev/pin90`` | SPI Device 0 Slave Select Pin - can only be used from user space if device has been registered as raw |
-| PinD48 | 89 | ``/dev/pin89`` | SPI Device 1 Power Pin - can only be used from user space if device has been registered as raw |
-| PinD49 | 88 | ``/dev/pin88`` | SPI Device 1 Slave Select Pin - can only be used from user space if device has been registered as raw |
+| PinD42 | 95 | ``/dev/pin95`` | HW Device 0 Power Pin - can only be used from user space if device has been registered as raw |
+| PinD43 | 94 | ``/dev/pin94`` | HW Device 0 Data Pin - can only be used from user space if device has been registered as raw |
+| PinD44 | 93 | ``/dev/pin93`` | HW Device 1 Power Pin - can only be used from user space if device has been registered as raw |
+| PinD45 | 92 | ``/dev/pin92`` | HW Device 1 Data Pin - can only be used from user space if device has been registered as raw |
+| PinD46 | 91 | ``/dev/pin91`` | HW Device 2 Power Pin - can only be used from user space if device has been registered as raw |
+| PinD47 | 90 | ``/dev/pin90`` | HW Device 2 Data Pin - can only be used from user space if device has been registered as raw |
+| PinD48 | 89 | ``/dev/pin89`` | HW Device 3 Power Pin - can only be used from user space if device has been registered as raw |
+| PinD49 | 88 | ``/dev/pin88`` | HW Device 3 Data Pin - can only be used from user space if device has been registered as raw |
 | PinD50 | 11 |            | SPI MISO - reserved for SPI bus |
 | PinD51 | 10 |            | SPI MOSI - reserved for SPI bus |
 | PinD52 | 9 |             | SPI SCK - reserved for SPI bus |
