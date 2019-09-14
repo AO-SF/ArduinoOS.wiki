@@ -24,6 +24,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/hwsdmnt | Using an HW device registered as an SD card reader, mount a card. |
 | /usr/bin/time | Time running a program |
 | /usr/bin/uptime | Print time since system boot |
+| /usr/bin/watch | Run a command repeatedly with a delay |
 | /usr/games/sokoban | A 2D ascii art based game |
 | /bin/rm | Delete a file/directory |
 | /bin/kill | Kill a process |
