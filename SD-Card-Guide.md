@@ -21,38 +21,42 @@ First the card reader must be connected to the Mega's SPI bus, as the table belo
 |  -       | 3v              | unused |
 |  D46     | 5v              | power |
 
-The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen because below we will register the card reader as SPI device 0, and these are the pins associated with said device. See [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for more information on the Mega's pins.
+The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen because below we will register the card reader as SPI device 2, and these are the pins associated with said device. See [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for more information on the Mega's pins.
 
 <img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/sdcard_bb.png" height="400">
 
-> Note: as the `power` pin - here `D46` as we are using SPI device slot 0 - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduino's +5v pin, assuming the card reader is of the type described in the first section).
+> Note: as the `power` pin - here `D46` as we are using SPI device slot 2 - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduino's +5v pin, assuming the card reader is of the type described in the first section).
 
 # Registering Card Reader as SPI Device
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device as such with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
 
-To register the device we will use the ``spireg`` user space utility as follows: ``spireg 0 2``. This registers slot 0 as a type 2 device (an SD card reader). Use ``spiinfo`` to confirm this has worked. The device can later be deregistered by running ``spidereg 0``.
+To register the device we will use the ``spireg`` user space utility as follows: ``spireg 2 2``. This registers slot 2 as a type 2 device (an SD card reader). Use ``spiinfo`` to confirm this has worked. The device can later be deregistered by running ``spidereg 2``.
 
 ```
 /bin$ spiinfo
 0 unused
 1 unused
+2 unused
+3 unused
 /bin$ spireg 0 2
 /bin$ spiinfo
-0 SD card reader
+0 unused
 1 unused
+2 SD card reader
+3 unused
 ```
 
 Once we have registered the SD card reader the kernel will keep the associated power pin low and slave select pin high until we want to use it.
 
 # Mounting SD Card as Raw Block Device
-Ensure the MicroSD card is inserted into the reader and then run ``spisdmnt 0 /dev/sd``. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 0. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
+Ensure the MicroSD card is inserted into the reader and then run ``spisdmnt 2 /dev/sd``. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 2. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
 
 At this point the SD card is mounted in a 'raw' format where the card's data can be read/written directly, without involving any file system. You can verify the contents of the card by running ``hexdump /dev/sd`` (cancelling when done with ``ctrl+c``).
 
 ```
 /bin$ ls /dev
 eeprom full null ttyS0 spi urandom zero pin0 pin1 pin2 pin3 pin4 pin5 pin6 pin7 pin8 pin12 pin13 pin14 pin15 pin16 pin17 pin18 pin19 pin20 pin21 pin22 pin23 pin24 pin25 pin31 pin35 pin36 pin37 pin48 pin49 pin50 pin59 pin60 pin61 pin62 pin88 pin89 pin90 pin91 pin92 pin93 pin94 pin95
-/bin$ spisdmnt 0 /dev/sd
+/bin$ spisdmnt 2 /dev/sd
   0:02:21:233 fr0755 WARNING SPI device SD card reader mount: block count too large, reducing from 31116288 to 8388607 (id=0, mountPoint='/dev/sd')
 /bin$ ls /dev
 eeprom full null ttyS0 spi urandom zero pin0 pin1 pin2 pin3 pin4 pin5 pin6 pin7 pin8 pin12 pin13 pin14 pin15 pin16 pin17 pin18 pin19 pin20 pin21 pin22 pin23 pin24 pin25 pin31 pin35 pin36 pin37 pin48 pin49 pin50 pin59 pin60 pin61 pin62 pin88 pin89 pin90 pin91 pin92 pin93 pin94 pin95 sd
