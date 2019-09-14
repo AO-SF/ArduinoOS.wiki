@@ -6,6 +6,7 @@
 * [Writing User Space Programs](https://github.com/AO-SF/ArduinoOS/wiki/Writing-User-Space-Programs)
 * [Writing User Space Programs (Advanced)](https://github.com/AO-SF/ArduinoOS/wiki/Writing-User-Space-Programs-(Advanced))
 * [Using SD Cards](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide)
+* [Using DHT22 Temperature and Humidity Sensor](https://github.com/AO-SF/ArduinoOS/wiki/Using-DHT22-Temperature-and-Humidity-Sensor)
 * [Issues/Troubleshooting](https://github.com/AO-SF/ArduinoOS/wiki/Issues)
 
 # Documentation
