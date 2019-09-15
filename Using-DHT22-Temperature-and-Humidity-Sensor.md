@@ -8,10 +8,23 @@ This is a guide on using a DHT22 temperature and humidity sensor to use your boa
 * A pull-up resistor of around 4.7kOhms (optional - may work fine without)
 
 # Wiring
-TODO
+First the sensor must be connected to the Mega via a pair of pins allocated to a `HW device` slot, as the table below shows. Note that pins for the DHT22 are described left-to-right.
+
+| Mega Pin | DHT22 Pin | Notes |
+|----------|-----------|-------|
+| D44      | 1 - VCC   | +5v   |
+| D45      | 2 - DATA  | single pin data channel  |
+|          | 3 - unused |  |
+| GND      | 4 - ground | ground |
+
+``D44`` and ``D45`` were chosen because below we will later register the DHT22 sensor in HW device slot 1, and these are the pins associated with said slot. See [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for more information on the Mega's pins.
+
+<img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/dht22_bb.png" height="300">
+
+> Note: it can be useful to add a 4.7kOhms pull-up resistor between the Arduino's +5v and the data line, although it will probably work without over short distances.
 
 # Reading Values
-The DHT22 sensor we are using uses a single wire protocol to communicate with the Arduino. This protocol requires strict timings, and thus user space is not a suitable place to implement it. Instead we will use the kernel's concept of [HW Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices) which allows us to register a DHT22 type device and let kernel space handle the protocol.
+The DHT22 sensor we are using uses a single wire protocol to communicate with the Arduino. This protocol requires strict timings, and thus user space is not a suitable place to implement it. Instead we will use the kernel's concept of [HW Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices) which allows us to register a DHT22 type device and let kernel space code handle all communication.
 
 To register a HW device we use `hwreg` (in this case using slot 1, with the associated pins as described above). We can use `hwinfo` to confirm this was successful.
 
