@@ -9,7 +9,7 @@ Devices first have to be registered to be used. This can be done from user space
 ## Unused (0)
 This is the default state for each slot after booting. While in this state the power pin is low and the data pin is high, and both pins cannot be written to from user space.
 
-Note: the choice of power pin loow and data pin high is to try to keep devices powered down where possible, and also keep SPI devices deselected if applicable.
+Note: the choice of power pin low and data pin high is to try to keep devices powered down where possible, and also keep SPI devices deselected if applicable.
 
 ## Raw (1)
 A special mode which allows user space to access the two associated pins in a safe way by preventing other devices from being registered to the same pins. 
