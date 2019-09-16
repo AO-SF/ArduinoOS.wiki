@@ -16,7 +16,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 2 | argc   |  2 |    |    |    |    | returns argc in r0 |
 |        0 | 3 | argvn  |  3 |  n | buf | len |  | puts argv[n] into given buf (up to len bytes), returns actual size of argv[n] (which is 0 if n>=argc) |
 |        0 | 4 | fork   |  4 |    |    |    |    | fork current process. on success the parent's r0 register contains the child PID, while the child's r0 register contains 0. on failure ProcManPidMax is returned |
-|        0 | 5 | exec   |   5 | path | arg1 |arg2|arg3| change current process image to that at the given path. on success does not return |
+|        0 | 5 | exec   |   5 | argc | argv | | | change current process image to that at the given path, which is the first argument in the argc list (which is simply a list of null-terminated arguments one after another). on success does not return |
 |        0 | 6 | waitpid | 6 | pid | timeout |    |    | waits until the given pid has been killed (if pid does not exist to begin with, returns immediately. if the process still exists after timeout seconds, returns anyway (unless timeout=0, in which case timeout is infinite) |
 |        0 | 7 | getpidpath | 7 | pid | buf |   |    | fills buf with path pid is executing, returns 1/0 in r0 based on whether process exists |
 |        0 | 8 | getpidstate | 8 | pid | buf |   |    | fills buf with state of pid as a str, returns 1/0 in r0 based on whether process exists |
