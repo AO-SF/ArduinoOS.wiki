@@ -115,9 +115,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* will have to look at how we use stack, e.g. to store copies of strings, do we copy then inc, or push?
 
 # User Space Improvements
-* add man pages for new programs: hwreg, hwdereg, hwinfo, hwsdmnt, hexdump
-* update pinget/set and mode one if exists, to take either raw number as currently do, or e.g. a15, d53
-* hwreg utility needs to allow text strings for 2nd arg, e.g. raw, sdcardreader
+* add man pages for new programs: hwdereg, hwinfo, hwsdmnt, hexdump
 * add text editor - either just sed or similar, or better interactive editor
 * add hex editor - for editing config files, writing and modifying executables etc
 * update shell - perhaps wait for compiler first and rewite in that lanugage
@@ -125,7 +123,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
         * piping test
             * /home/tgbm6.sol: ``sawaawwwwwdddssdddsssaaaaadddddwwwaaassdssaawdsdwddsssaaawsdddwwwaaaasd``
             * shell command:``cat /home/tgbm6.sol | sokoban tgbm6.sok``
-    * need to support strings in shell so that we can do e.g. echo "a b c d e f" without running out of arguments
+    * need to support strings in shell so that we can do e.g. echo "a b c d e f"
     * need to support ifs, variables, loops etc in shell
     * the shell can now use waitpid return status in r0 to implement $$ (shell replaces it in commands, could also add e.g. !! for last command).
 * userspace format utility to complement mount would be good
