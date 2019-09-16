@@ -136,10 +136,8 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* could support run-length encoding in sokoban levels. so when loading level, if we find a digit - 2-9 - we can repeat the char after
 	* sokoban add move counter
 	* sokoban game - would be nice to centre the level in the terminal - will need cursesGetW/H and to store the levels w/h or offset w/e when loading, ready for drawing
+        * support suicide signal to end quickly
 * add mv - asm program doing same as cp then rm
-* programs to add suicide handlers to (so they terminate quickly on ctrl+c and shutdown):
-	* sokoban.s - will need to reset terminal as well as exiting
-	* time.s - presumably we want special handling of child, i.e. send it a suicide signal first and wait for it to die before exiting ourselves 	(killing child if needed)
 * So that user space can access more than first 64kb of files, could add new read/write32 syscalls, these would take ptrs to 4 byte addresses. Would also presumably add resize32, getsize32 and others at the same time.
 
 # Dynamic Linking
