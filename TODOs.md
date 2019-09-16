@@ -8,7 +8,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 * Create a new cmpskip instruction to save instructions?
 	* dest reg would not exist (so the result is thrown away), but instead is used to indicate which condition to check, equal to, less than, etc
 	* note: skipdist=1 always in this version
-* putdec seems to loop over all 5 potential digits, even if the number is smaller than this. Can we adjust loop start conditions to skip some pointless loops?
 * instruction cache worked well, what about a data one?
 	* would apply to both RO and RW sections, and would be used whenever user did a load or store (and presumably some syscalls which operate on memory)
 	* perhaps we implement in low level procmanprocessramfilewrite function or w/e, and read equiv of course
