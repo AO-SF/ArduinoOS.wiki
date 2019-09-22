@@ -24,13 +24,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 		* actually might be related to finding the file or such
 		* cat'ing a file showed alternate block 0 and block n requests
 * optimising asm library routines
-	* strequal - use strcmp/memcmp and/or make syscall
-		actually we do not have strcmp or memcmp
-		add memcmp syscall and then asm library file+function
-		the add asm library file+function strcmp based on memcmp,
-		then update strequal to be based on strcmp
-	* strrchr - add syscall like we already have for strchr
-	* strtoint - bit with 9 and 10 constants can probably use 10 for both
 	* push8/pop8 could perhaps be added to alu instruction group - currently 3 bytes and 2 instructions
 	* perhaps call can benefit from the same len2addr logic as jump
 		* so addr might actually fit in set8 not set16
