@@ -57,6 +57,8 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        6 | 0 |strchr|1536|str|c||| strchr |
 |        6 | 1 |strchrnul|1537|str|c||| like strchr but if ``c`` is not found then returns a pointer to the null-terminator of ``str`` |
 |        6 | 2 |memmove|1538|dest|src|size|| memmove |
+|        6 | 3 |memcmp|1539|p1|p2|size|| memcmp |
+|        6 | 4 |strrchr|1540|str|c||| strrchr (returns NULL pointer on failure) |
 |        7 | 0 |hwdeviceregister|1792|id|type||| Register a new HW device, returns 1/0 in r0 for success/failure. id in range [0,3], type one of: 1 - raw user space access, 2 - sd card reader, 3 - DHT22 sensor. |
 |        7 | 1 |hwdevicederegister|1793|id|||| Deregister an HW device. |
 |        7 | 2 |hwdevicegettype|1794|id|||| Get type of HW device in slot given by id. Returns 0 if unused. |
