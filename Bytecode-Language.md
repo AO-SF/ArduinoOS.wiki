@@ -43,7 +43,7 @@ Bits                  | Name               | Length (bytes) | Description
 ``11000001``          | MiscSyscall        | 1 | syscall (syscall number in r0)
 ``11000010``          | MiscClearInstructionCache | 1 | clear any cached instructions (will slow down execution significantly if used often but is required if the code is modified while running)
 ``11000011 ``         | illegal instruction | 1 | this byte should never be encountered (it is undefined behavior what happens if it is)
-``11000100 ``         | MiscDebu           | 1 | generally causes process state to be written to kernel log
+``11000100 ``         | MiscDebug          | 1 | generally causes process state to be written to kernel log
 ``11000101 ``         | reserved           | 1 | 11 free in this range
 ``...``               | ...                | 1 |
 ``11001111``          | reserved           | 1 |
