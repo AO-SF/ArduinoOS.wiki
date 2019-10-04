@@ -229,7 +229,7 @@ If your program can run under the emulator then there are various options which 
 
 ```
 $ ./bin/emulator
-Usage: ./bin/emulator [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] inputfile [inputargs ...]
+Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] inputfile [inputargs ...]
 ```
 
 * ``--infosyscalls`` - Will print information about every system-call made along with any arguments and return value. This is useful for monitoring file IO for example.
