@@ -7,7 +7,7 @@ This is a basic guide on compiling and using the Arduino OS with Arduino hardwar
 * An Arduino Mega 2560 and USB cable to connect to PC.
 
 # Compiling
-* From the project's root directory, run ``make clean`` followed by ``make arduino``. This will compile all tools (such as the assembler), create a mockup of the [VFS](https://github.com/AO-SF/ArduinoOS/wiki/Virtual%20File%20System) and convert parts of it to various images, before finally compiling the kernel and preparing the EEPROM data.
+* From the project's root directory, run ``make clean``, ``make arduino`` followed by ``make install``. This will compile all tools (such as the assembler), create a mockup of the [VFS](https://github.com/AO-SF/ArduinoOS/wiki/Virtual%20File%20System) and convert parts of it to various images, before finally compiling the kernel and preparing the EEPROM data.
 * With an Arduino Mega connected to ``/dev/ttyACM0``, run ``make upload`` to flash the kernel and EEPROM images to it. Note that your board may be represented by a different device file in practice and so the root Makefile may need modifying (use the Arduino IDE to determine it if necessary).
 
 # Running
