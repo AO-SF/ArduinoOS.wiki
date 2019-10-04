@@ -8,7 +8,7 @@ This is a guide on writing new programs to run in user space.
 # Bytecode and Assembly Languages
 In final 'machine code' form, all user space programs use a custom format know as the 'bytecode language'. This is a RISC style instruction set, preferring to use data in registers with separate load/store instructions to access RAM. See [Bytecode Language](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
 
-However while very compact, the Bytecode representation is very difficult to program in, and so an assembly language and assembler have been developed. In addition, a disassembler has also been written to help inspect and verify the assembler's output. These can be invoked by running ``./bin/assembler`` and ``./bin/disassembler``.
+However while very compact, the Bytecode representation is very difficult to program in, and so an assembly language and assembler have been developed. In addition, a disassembler has also been written to help inspect and verify the assembler's output. These can be invoked by running ``aosf-asm`` and ``aosf-disassembler``.
 
 # Hello World!
 The following example shows how one would use the assembly language, along with the standard library, to write a basic program which outputs 'Hello world!'.
@@ -33,7 +33,7 @@ call exit
 
 ```
 
-This can be assembled by running ``./bin/assembler ./src/userspace/bin/helloworld.s helloworld``, producing the ``helloworld`` output executable. As this is a fairly simple program, to test it we do not need to worry about 'installing' it to the operating system itself, but can simply use the much more basic emulator by running ``./bin/emulator helloworld``.
+This can be assembled by running ``aosf-asm -I/usr/include/aosf-stdlib ./src/userspace/bin/helloworld.s helloworld``, producing the ``helloworld`` output executable. As this is a fairly simple program, to test it we do not need to worry about 'installing' it to the operating system itself, but can simply use the much more basic emulator by running ``aosf-emu helloworld``.
 
 As an example, the following shows the output from the disassembler ran on the ``helloworld`` executable (with comments added to explain how it matches up with our original source code):
 
