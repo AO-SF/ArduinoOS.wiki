@@ -6,14 +6,14 @@ Included in the main repository are a collection of tools to ease development.
 Takes an assembly file and outputs assembled bytecode. Supports most genuine instructions and adds some of its own such as defines, labels, skipLT etc.
 
 ```
-Usage: ./bin/assembler [--verbose] [-Iincludepath] inputfile outputfile
+Usage: aosf-asm [--verbose] [-Iincludepath] inputfile outputfile
 ```
 
 # Disassembler
 Takes an assembled bytecode file from its first argument and outputs disassembled info, one instruction per line, to stdout.
 
 ```
-Usage: ./bin/disassembler inputfile
+Usage: aosf-disassembler inputfile
 ```
 
 # Emulator
@@ -22,12 +22,12 @@ A basic emulator for bytecode programs which is much more lightweight than the k
 Programs are started as if they were run by the shell - so e.g. ``stdin`` & ``stdout`` are set up correctly already.
 
 ```
-Usage: ./bin/emulator [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] inputfile [inputargs ...]
+Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] inputfile [inputargs ...]
 ```
 
 # MiniFs Builder
 Takes a directory and creates a MiniFs volume representing all of the files within the directory (either as a c-header or a flat file). Used by the builder script to assemble the virtual file system before flashing to the Arduino.
 
 ```
-usage: ./bin/minifsbuilder [--size=SIZE] -fOUTPUTFORMAT srcdir volumename destdir
+usage: aosf-minifsbuilder [--size=SIZE] -fOUTPUTFORMAT srcdir volumename destdir
 ```
