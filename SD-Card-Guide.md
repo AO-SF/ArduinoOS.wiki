@@ -73,7 +73,7 @@ The warning in the above example is because the kernel internally uses 32 bit fi
 # Mounting SD Card as Formatted Volume
 Now that we have the virtual device file ``/dev/sd`` to represent the SD card, we can attempt to mount it properly as a file system. Currently the standard SD card format FAT is not supported, so instead we will have to make do with a MiniFs volume.
 
-To create such a MiniFs volume the ``minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC.
+To create such a MiniFs volume the ``aosf-minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC.
 
 Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
 
