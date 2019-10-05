@@ -133,6 +133,6 @@ The easiest way to do this is to modify the ``builder`` script in the project ro
 An alternative but more advanced method, to avoid having to re-upload the kernel, would be to assemble the source manually and then copy the assembled executable to an SD card, before mounting this via an SD card reader. See [SD Cards](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide) for more information.
 
 # Next Steps
-Once you are comfortable assembling and *installing* programs to run on the Arduino, it would be worth looking in ``src/userspace/bin`` at some of the other assembly programs. Simple programs such as ``blink.s`` and ``fib.s`` would make good starting candidates, but more complex examples include ``ps.s`` and ``sh.s``. Finally all documentation can be found [here](https://github.com/AO-SF/ArduinoOS/wiki/Home), of specific interest would be the pages on syscalls, signals and the assembly language.
+Once you are comfortable assembling and installing programs to run on the Arduino, it would be worth looking in ``src/userspace/bin`` at some of the other assembly programs. Simple programs such as ``blink.s`` and ``fib.s`` would make good starting candidates, but more complex examples include ``ps.s`` and ``sh.s``. Finally all documentation can be found [here](https://github.com/AO-SF/ArduinoOS/wiki/Home), of specific interest would be the pages on syscalls, signals and the assembly language.
 
 There is also a 2nd part to this guide which can be found [here](https://github.com/AO-SF/ArduinoOS/wiki/Writing-User-Space-Programs-(Advanced)).
