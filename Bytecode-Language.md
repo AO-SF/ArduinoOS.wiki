@@ -70,7 +70,7 @@ Bits                  | Name               | Length (bytes) | Description
 ``1111101d.ddsss100`` |           AluPop16 | 2 | ``src-=2, dest=*src`` 16 bit pop
 ``1111101a.aasss101`` |            AluCall | 2 | jump to address in reg A, pushing return addr onto stack pointed to by reg S
 ``1111101a.aabbb110`` |           AluXchg8 | 2 | swap byte in memory at addr in reg aaa, with value in reg bbb
-``1111101d.ddsss111`` |           reserved | 2 |
+``1111101d.ddsss111`` |           AluClz | 2 | count number of leading zeros in value in reg sss (0-16), placing result into reg ddd
 ``1111110d.ddxxxxxx`` |           reserved | 2 |
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
 
