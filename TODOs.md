@@ -282,3 +282,59 @@ The kernel will also need updating to support this as follows:
 		* mention uses might include data logger application, using sensors via pins, sd card to store data, and wifi to share data
 * kernel logging on pc can use stderr - this way users can separate if they want to quite easily, but by default you see all
 * add lsof to wiki list of user space utilities - maybe this should just point to man directory to save having to update multiple places?
+* SdCard struct: can combine type and addressMode fields into single 8 bit one?
+* ProcManProcess struct can probably squeeze state byte into other fields, as probably only needs a few bits (only 5 states so far, so 3 bits is enough)
+* assembler could support label values in const/defines
+	* but currently this is written once?
+	* or rather than data for it is created once when the 'define' statement is processed
+	* then later in machinecodegen we simply repeatedly copy this 'cached' data
+	* but instead we now want to re-create data based on things like labels
+	* only problem is this messes up optimisation where we squash arrays together if common parts shared
+	* might be worth measuring how much this even saves - seems 'non-asmy' to not implement as programmer has written
+* procman: "Forbid mode changes from user space to SPI device pins (even if associated device has type HwDeviceTypeRaw)." - ..... bit about raw might be wrong
+* assembler - want \ continuation character for chess posArrayStartPos ideally, but how to implement?
+	* perhaps in assemblerProgramPreprocess we modify?
+	* hard to get line info back from error messages either way
+	* given this info is only stored per instruction
+* assembler - want to support const symbols in defines for posArrayStartPos ideally, but how to implement?
+* assembler - error out if bad string constant in defines, something like this anyway just assembled silently
+* emulator should act as kernel and arduino do regarding echo and tryreadbyte - seems to affect games like chess
+* assembler verbose output
+	* no point showing const defines?
+		* and potentially labels etc as well,
+		* i.e. hide 0 length instructions
+		* but some are useful
+		* perhaps only show stuff that is used?
+		* e.g. if a const symbol is never referenced, or a label never mov'd/jumped, dont show
+		* add an option for this
+	* make path more friendly
+		* so base on calling dir probably
+		* only giving full if needed cause above or something
+	* less indentation - simply no need and forces off RHS of screen
+* add wiki guide on debugging and profiling
+	* with this change, may want to flesh out 'writing user space programs' into its own section
+	* debugging
+		* running under emulator with various info flags
+		* turn on info logging level
+		* using 'debuginterrupt' instruction to check program flow
+		* if really stuck can try disassembling to verify assembled correctly
+	* profiling
+		* time utility
+		* emulator instruction counts
+		* adding 'breakpoints' (or debuginterrupts? perhaps) and using kernel logs timings
+		* using pc version to generate profile files, then using asm --verbose combined with disasm asd profile.asd
+* might be worth updating sd card reader tutorial to use device slot 0
+	* [which means updating wiring image in particular]
+	* or perhaps even reversing direction of slot numbering
+	* so slot 0 uses 48+49, slot 1 uses 46+47, slot 2 uses 44+45 etc
+	* this way future expansions don't cause issues
+* getpin and setpin appear to change pins mode
+	but need to e.g. set input pin high to enable pullup
+	so also add get/setpinmode utilities and remove this 'feature' from get/setpinstate (renaming them)
+* pinsValidArray:
+	* can move this to progmem on arduino
+	* seems like a reasonable saving considering single array
+	* can also 'rephrase' this array as having 12 bytes
+	* one byte per group, then fits better with existing 3 arrays
+	* (which it may be possible to combine as well with a struct)
+	* with above idea in mind, becomes pinsGroupData that we want to store in progmem
