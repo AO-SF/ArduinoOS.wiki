@@ -156,6 +156,34 @@ The kernel will also need updating to support this as follows:
 * Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
 
 # Other
+* int32 asm lib improvements
+	* factor32 - i.e. allow factoring numbers larger than 2^16
+		even make default if not too slow
+	* cat32, echo32 and others?
+		but only if they make sense
+		even make these default if not too slow
+	* /lib/std/int32 source code dir we auto create is almost at 16k limit
+		* perhaps just don't include, no way around this?
+		* unless we can make a new 32 bit version of minifs?
+		* though progmem region only has 256kb anyway so can't go that much more above 16kb often
+	* can easily-ish add int32mul32
+		* by simply doing (aL*bH+aH*bL)<<16 + (aL*bL)
+		* where each multiplication is 16 by 16 bit using our existing function
+	* int32set32
+	* we could use memmove as below?
+	* work out if actually faster/smaller
+	* code
+	    * mov r2 r1
+	    * mov r1 r0
+	    * mov r0 SyscallIdMemmove
+	    * mov r3 4 ; 32 bits = 4 bytes
+	    * syscall
+	    * ret
+* int32div32 speedup
+	* this is by far the most important speed up currently, will help with printing in decimal
+	* want to shift divisor left until either msb is 1, or until first 1 bit matches numerator
+		can then attempt to subtract, then shift left, etc repeat
+		shifting result counter left by one each iteration or similar
 * emulator improvements/features
 	* BytecodeSyscallIdGetPidState syscall for own pid
 	* BytecodeSyscallIdGetAllCpuCounts can be done for init and own process
