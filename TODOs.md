@@ -156,6 +156,14 @@ The kernel will also need updating to support this as follows:
 * Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
 
 # Other
+* emulator improvements/features
+	* BytecodeSyscallIdGetPidState syscall for own pid
+	* BytecodeSyscallIdGetAllCpuCounts can be done for init and own process
+	* BytecodeSyscallIdSignal to allow signalling own process at least
+		would want BytecodeSyscallIdRegisterSignalHandler as well
+	* BytecodeSyscallIdTryReadByte syscall for stdin
+	* BytecodeSyscallIdTimeMonotonic
+	* BytecodeSyscallIdShutdown could basically kill the kernel
 * minifsfactor makes no sense applied to file sizes?
     * with only 1 extra byte we could store as 16 bit like length
     * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
