@@ -33,7 +33,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 6 | resizefile | 262 | path | newSize | | | resize given file, with boolean result stored back into r0. if path does not exist, we attempt to create it also (see `resizefile32` for handling files larger than 64kb) |
-|        1 | 7 | getfilelen | 263 | path |      |  | | puts size into r0 (0 if file does not exist, or is a directory, see `resizefile32` for handling files larger than 64kb) |
+|        1 | 7 | getfilelen | 263 | path |      |  | | puts size into r0 (0 if file does not exist, or is a directory, see `getfilelen32` for handling files larger than 64kb) |
 |        1 | 8 | tryreadbyte | 264 | fd | |   |    | attempts to read a byte from the given fd, returning 256 on failure. if no input waiting, returning immediately (unlike standard read syscall) |
 |        1 | 9 | isdir | 265 | pathBuf | |   |    | is the given path a directory? returns boolean result in r0 |
 |        1 |10 | fileexists | 266 | pathBuf | |   |    | does the given path exist? returns boolean result in r0 |
