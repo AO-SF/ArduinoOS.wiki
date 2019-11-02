@@ -50,7 +50,10 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        2 | 5 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer) |
 |        2 | 6 | envgetstdoutfd | 518 | | |    |    | puts stdoutfd into r0 |
 |        2 | 7 | envsetstdoutfd | 519 | stdoutfd | |    |    | sets stdoutfd from r1 |
-|        3 | 0 |timemonotonic|768|  | |    |    | returns time in seconds since boot in r0 |
+|        3 | 0 |timemonotonic16s|768|  | |    |    | returns time in seconds since boot in r0 as explicit 16 bit value. overflows roughly every 18 hours) |
+|        3 | 1 |timemonotonic16ms|769|  | |    |    | returns time in milliseconds since boot in r0 as explicit 16 bit value. overflows roughly every 66s) |
+|        3 | 2 |timemonotonic32s|770| destPtr | |    |    | places time in seconds since boot as a 32 bit value into memory at destPtr. overflows roughly every 136 years) |
+|        3 | 3 |timemonotonic32ms|771| destPtr | |    |    | places time in milliseconds since boot as a 32 bit value into memory at destPtr. overflows roughly every 50 days) |
 |        4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler. addr should be less than 256 |
 |        5 | 0 |shutdown|1280| | ||| shutdown (busy halts on arduino) |
 |        5 | 1 |mount|1281|type|devicepath|dirpath|| mount given device, of the given format/type, at dirpath. returns boolean success result in r0 |
