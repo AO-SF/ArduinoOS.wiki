@@ -32,14 +32,16 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 3 | close   | 259 | fd | |    |    | closes given fd |
 |        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
-|        1 | 6 | resizefile | 262 | path | newSize | | | resize given file, with boolean result stored back into r0. if path does not exist, we attempt to create it also |
-|        1 | 7 | getfilelen | 263 | pathh |      |  | | puts size into r0 (0 if file does not exist, or is a directory) |
+|        1 | 6 | resizefile | 262 | path | newSize | | | resize given file, with boolean result stored back into r0. if path does not exist, we attempt to create it also (see `resizefile32` for handling files larger than 64kb) |
+|        1 | 7 | getfilelen | 263 | path |      |  | | puts size into r0 (0 if file does not exist, or is a directory, see `resizefile32` for handling files larger than 64kb) |
 |        1 | 8 | tryreadbyte | 264 | fd | |   |    | attempts to read a byte from the given fd, returning 256 on failure. if no input waiting, returning immediately (unlike standard read syscall) |
 |        1 | 9 | isdir | 265 | pathBuf | |   |    | is the given path a directory? returns boolean result in r0 |
 |        1 |10 | fileexists | 266 | pathBuf | |   |    | does the given path exist? returns boolean result in r0 |
 |        1 |11 | delete | 267 | pathBuf | |   |    | fails if non-empty dir, among other results. returns boolean result in r0 |
 |        1 | 12 | read32  | 268 | fd | offsetPtr | data | len | version of `read` where `offset` is a pointer to a 32 bit value, allowing handling of files larger than 64kb. Note however that `len` is still 16 bit as `data` points into process memory which cannot exceed 64kb anyway. Number of bytes read stored into r0 (also only needs to be 16 bit due to 16 bit len) |
 |        1 | 13 | write32 | 269 | fd | offsetPtr | data | len | 32 bit version of `write` - see `read32` for details. number of bytes written stored into r0 (16 bit due to 16 bit len) |
+|        1 | 14 | resizefile32 | 270 | path | newSizePtr | | | 32 bit version of `resizefile`. resize given file, with boolean result stored back into r0. `newSizePtr` is a pointer to a 32 bit value. if path does not exist, we attempt to create it also |
+|        1 | 15 | getfilelen32 | 271 | path | destPtr |  | | 32 bit version of `getfilelen`. puts 32 bit size into destPtr (0 if file does not exist, or is a directory) |
 |        2 | 0 | envgetstdinfd | 512 | | |    |    | puts stdinfd into r0 |
 |        2 | 1 | envsetstdinfd | 513 | stdinfd | |    |    | sets stdinfd from r1 |
 |        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
