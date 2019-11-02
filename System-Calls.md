@@ -26,8 +26,8 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 12 | signal | 12 | pid | signalid | | | send given signal to given process |
 |        0 | 13 | getpidfdn | 13 | pid | n | | | Returns in r0 the nth fd open by process with given pid. Returns invalid fd if no such process or bad n value. |
 |        0 | 14 | exec2   |   14 | start | count | | | acts like `exec` syscall but uses args of calling process to create new process. so if the original program was called as `watch 2 dht22read 1` then with start=2 and count=2 this call would start a program as `dht22read 1` |
-|        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 |
-|        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 |
+|        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 (see read32 for handling files larger than 64kb) |
+|        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 (see write32 for handling files larger than 64kb) |
 |        1 | 2 | open   | 258 | path | |    |    | fd stored in r0, returns 0 on failure |
 |        1 | 3 | close   | 259 | fd | |    |    | closes given fd |
 |        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
@@ -38,6 +38,8 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 9 | isdir | 265 | pathBuf | |   |    | is the given path a directory? returns boolean result in r0 |
 |        1 |10 | fileexists | 266 | pathBuf | |   |    | does the given path exist? returns boolean result in r0 |
 |        1 |11 | delete | 267 | pathBuf | |   |    | fails if non-empty dir, among other results. returns boolean result in r0 |
+|        1 | 12 | read32  | 268 | fd | offsetPtr | data | len | version of `read` where `offset` is a pointer to a 32 bit value, allowing handling of files larger than 64kb. Note however that `len` is still 16 bit as `data` points into process memory which cannot exceed 64kb anyway. Number of bytes read stored into r0 (also only needs to be 16 bit due to 16 bit len) |
+|        1 | 13 | write32 | 269 | fd | offsetPtr | data | len | 32 bit version of `write` - see `read32` for details. number of bytes written stored into r0 (16 bit due to 16 bit len) |
 |        2 | 0 | envgetstdinfd | 512 | | |    |    | puts stdinfd into r0 |
 |        2 | 1 | envsetstdinfd | 513 | stdinfd | |    |    | sets stdinfd from r1 |
 |        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
