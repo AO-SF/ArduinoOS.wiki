@@ -107,6 +107,14 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* will have to look at how we use stack, e.g. to store copies of strings, do we copy then inc, or push?
 
 # User Space Improvements
+* update user space file utilities to support 32 bit
+	* cat
+	* cp
+	* hash
+	* hexdump
+	* sh
+	* tree
+	* truncate
 * add text editor - either just sed or similar, or better interactive editor
 * add hex editor - for editing config files, writing and modifying executables etc
 * update shell - perhaps wait for compiler first and rewite in that lanugage
@@ -122,7 +130,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
     * which would write 64/128 bytes or so of header needed to setup a minifs volume
     * might want to wait until we decide if we will remove minifsfactor
 * finish man pages (sections 2 and 3)
-* update factor and fib to use 32 bit numbers (this will need int32print and int32fromstr)
+* update factor to use 32 bit numbers (this will need int32print and int32fromstr)
 * man page viewer should search if no section given, showing first match, if any
 * sokoban game
 	* add some event when all goals covered - perhaps print a message but just let user continue/quit
