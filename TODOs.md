@@ -163,6 +163,27 @@ The kernel will also need updating to support this as follows:
 * All reads to the progmem region need checking to see whether they refer to the original program, a dynamic library, or out of range. If refers to a dynamic library need to subtract library offset from given address and read from there in the .so file (which will be open constantly much like the proc data and ram FDs).
 * Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
 
+# Pin Watcher Branch
+summary:
+* add a /dev/pinXhist virtual device file with a single byte associated to it
+	* this byte stores current state of pin, and how many changes not yet read in remaining 7 bits
+* internally kernel will map all changes to a single interrupt
+	* for each pin,
+	* it will be able to compare current state to that stored at 'head' of associated history byte
+	* can then flip state bit and inc 7 bit counter (if space)
+* then can add a user space utility perhaps to watch a pin
+	* just continously read from file, monitoring for and printing changes
+	* close file if killed
+
+actually, perhaps registering does make sense, then kernel keeps bitset of pins being watched
+
+or rather use one of 7 bits for counter reducing counter max to 63
+
+should use less memory on the whole,
+
+and not that much more awkward
+
+
 # Other
 * int32 asm lib improvements
 	* factor32 - i.e. allow factoring numbers larger than 2^16
