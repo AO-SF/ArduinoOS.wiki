@@ -147,7 +147,7 @@ Dynamic linking would allow pre-compiling libraries and more importantly sharing
 * No need to setup stack initially - the program linking against the library and calling it will already have set this up.
 * Forbid use of the equivalent to RAM allocations in assembly ('ab'/'aw'), so no variables can be put into RAM, except via the stack pointer.
 * Must not have a 'main' function (in assembly this is not an issue anyway).
-* The first two magic bytes should probably be slightly different to indicate not a standable executable.
+* The first two magic bytes should probably be slightly different to indicate not a standard standalone executable.
 * A header should be prepended to the compiled output giving a list of all function offsets (their 0-based address, equivalently their offset in the .so file being generated). This header will probably not include strings of function names, but just be an implicit list (ordered perhaps by function name alphabetically).
 * Any jumps or load/stores to symbols within the library need to be relative to the current instruction pointer (so e.g. jumping to IP+=x rather than fixed addr). Other pointers such as those passed to the lib do not need to be relative.
 * The assembler would presumably be passed a flag to indicate code should be compiled into a shared library.
@@ -159,9 +159,17 @@ Compiling programs using shared libraries would also need some special logic:
 
 The kernel will also need updating to support this as follows:
 
-* Loading a dynamic library will be done via a dlopen-like system call, with the process passing a path to the .so file to load. The kernel would lookup the .so size and find which region to allocate to in the process' progmem region, failing if no space. We will then need to open SOPATH etc, storing the fd and noting the region we have allocated. We return the offset to the calling process so they can actually access the psuedo-loaded data.
+* Loading a dynamic library will be done via a dlopen-like system call, with the process passing a path to the .so file to load. The kernel would lookup the .so size and find which region to allocate to in the process' progmem region, failing if no space (this will be in first 32kb, in whatever is spare after main program and other dynamic libraries currently loaded). We will then need to open SOPATH etc, storing the fd and noting the region we have allocated. We return the offset to the calling process so they can actually access the psuedo-loaded data.
 * All reads to the progmem region need checking to see whether they refer to the original program, a dynamic library, or out of range. If refers to a dynamic library need to subtract library offset from given address and read from there in the .so file (which will be open constantly much like the proc data and ram FDs).
-* Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 btyes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed.
+* Kernel just needs an array per process of loaded libs, with offset and fd. Offset is 16 bit, fd 8, so looking at 3-4 bytes per entry. Should be fine to allow say 8 at max using 32 bytes of procdata. If a process is the first/last to use a given library (by looping over others to check), then open/close it as needed. Can consider choose offset as a multiple of 256 so only needs single byte to store, making 2 bytes per entry and 16 total.
+
+Other considerations:
+* need to make all user space lib functions reentrant, so no global vars etc - but assembler in shared object mode should detect this
+* how will user space code work if we wanted stdlib?
+    * don't want average user to have to dlopen(stdstr), strlen=dlget() etc, just want strlen()
+    * so stdlib will need a init function which does dlopen then functors can be read as needed then cached
+    * seems very slow and/or memory intensive depending on caching or not
+    * not ideal, perhaps better way
 
 # Pin Watcher Branch
 summary:
