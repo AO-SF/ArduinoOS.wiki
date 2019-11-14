@@ -169,7 +169,26 @@ Other considerations:
     * don't want average user to have to dlopen(stdstr), strlen=dlget() etc, just want strlen()
     * so stdlib will need a init function which does dlopen then functors can be read as needed then cached
     * seems very slow and/or memory intensive depending on caching or not
-    * not ideal, perhaps better way
+    * not ideal, perhaps better way?
+
+.....
+for 'better way':
+what if header at start of .so files wasn't just a list of offsets,
+but a series of trampolines, so relative jumps basically. This way .....
+
+actually, crux of idea is to rewrite jumps at run time based on offset of loaded .so
+so to make this easier would help to have a trampoline somewhere,
+so that e.g. all strlen calls go via strlenTrampoline which is simply a relative jump (so rS=x,r7+=rS or r7+=x etc).
+this way only have one address/place to replace for each function.
+but where to put these trampolines so kernel can replace them?
+could be at the very end of the exec data, so kernel works backwards from end to parse.
+wait but how does kernel even know what .so's to load? this is where dlopoen would have came in
+
+
+.....
+as a note, it would be fairly simple if when assembling code the .so file(s) already existed, and were 'fixed'
+both in content and and order of all .so's. this way we can predict where kernel will load libraries, and thus what the offsets are for jumps, without having to do anything at run time, or have any indirection at all. still not obvious how we get label/define/const symbols from a .so though, probably need source as well which is more complicated
+
 
 # Pin Watcher Branch
 summary:
