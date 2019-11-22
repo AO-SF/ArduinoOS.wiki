@@ -54,23 +54,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 	* in the wrapper we can just read /dev/random in the host (using similar blocking logic as /dev/ttyS0 does with stdin/out).
 	* the kernel will need a pool of say 8-32 bytes which it fills at the rate above, 8 bytes/s, until full.
 	* Processes can read from this, popping from the front, or blocking if empty (until kernel generates another byte shortly after)
-* mounting sd cards is not ideally currently as we only support 'loop' volumes, i.e. with no partition table.
-	* master boot record might not be that complicated to parse though
-		* signature 0x55 0xAA is the same as FAT
-		* then at (decimal):
-			* +446 partition entry 1, length 16 bytes
-			* +462 partition entry 2, length 16 bytes
-			* +478 partition entry 3, length 16 bytes
-			* +494 partition entry 4, length 16 bytes
-		* need to look at what a partition entry has in, but shouldn't be too bad
-	* how will kernel handle this?
-	* presumably we can still present raw device as e.g. /dev/sd0
-	* but how to handle partitions?
-	* kernel could easily look through /dev/sd when mounted to look for partitions, and mount each one at /dev/sd0a, /dev/sd0b, etc, with the correct size and internally stored offset into existing /dev/sd0 file
-	* only problem is if partition table is changed by writing to base /dev/sd0 file, then mounted things will be wrong
-	* if we do implement this
-	* then can mess around having fat16, fat32 and a minifs partition on a single card, this will make testing easier
-	* but will certainly need mount to auto-detect format for each partition
 
 # Safety/Security
 Want to make sure kernel is stable and cannot be crashed from user space, as well as ensure that user space remains usable even under memory or CPU pressure.
