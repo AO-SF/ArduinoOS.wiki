@@ -77,7 +77,9 @@ To create such a MiniFs volume the ``aosf-minifsbuilder`` tool can be used, see 
 
 Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
 
+Note: it is possible to make a more standard disk image by using the `aosf-diskcreator` utility to pack the MiniFs volume as a partition with a master boot record style header. In this case the partition also needs mounting as an intermediate step, via `mount partition1 /dev/sd /dev/sd1` before doing `mount customminifs /dev/sd1 /media/sd` as before.
+
 # Automatic Mounting
 The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` are ran at the expected times and thus can be used to prepare a volume automatically on boot and then tidy up again on shutdown. In the standard kernel build they should already contain code similar to that given above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and the card should appear as ``/media/sd`` and be ready to use.
 
-As previously mentioned, due to an internal cache, if writing to an SD card ensure afterwards that the ``shutdown`` utility is ran which will in the process unmount the card, forcing any cache data to be written to disk.
+As previously mentioned, due to an internal cache, if writing to an SD card ensure afterwards that the ``shutdown`` utility is ran which will in the process unmount the card, forcing any cached data to be written to disk.
