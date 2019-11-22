@@ -43,7 +43,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 	* memory capacity = BLOCKNR * BLOCK_LEN = BLOCKNR * 512
 	* BLOCKNR = (C_SIZE+1) * 2^(C_SIZE_MULT+2)
 	* BLOCK_LEN = 2^READ_BL_LEN = 512
-    * need new Fat format for mount - handling fat14/16/32 - and use to create actual volume directory: ``mount fat /dev/sd /media/sd``.
 * WiFi chip support presumably using SPI bus. Opening a connection would probably be done via a syscall which returns an fd of an open virtual character device file representing the connection, which the process could then read from and write to.
 * On Mega we can also map other 3 serials to /dev/ttySx
 * Add restart flag to shutdown syscall (or similar). Can we use the watchdog to cause a reset?
@@ -97,7 +96,6 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* hash
 	* hexdump
 	* sh
-	* tree
 	* truncate
 * add text editor - either just sed or similar, or better interactive editor
 * add hex editor - for editing config files, writing and modifying executables etc
@@ -114,7 +112,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
     * which would write 64/128 bytes or so of header needed to setup a minifs volume
     * might want to wait until we decide if we will remove minifsfactor
 * finish man pages (sections 2 and 3)
-* update factor to use 32 bit numbers (this will need int32print and int32fromstr)
+* update factor to use 32 bit numbers (this will need int32print and int32fromstr) - tricky due to time it would take to factor integers larger than 16 bit
 * man page viewer should search if no section given, showing first match, if any
 * sokoban game
 	* add some event when all goals covered - perhaps print a message but just let user continue/quit
@@ -197,18 +195,8 @@ and not that much more awkward
 
 # Other
 * int32 asm lib improvements
-	* factor32 - i.e. allow factoring numbers larger than 2^16
-		even make default if not too slow
-	* cat32, echo32 and others?
-		but only if they make sense
-		even make these default if not too slow
-	* /lib/std/int32 source code dir we auto create is almost at 16k limit
-		* perhaps just don't include, no way around this?
-		* unless we can make a new 32 bit version of minifs?
-		* though progmem region only has 256kb anyway so can't go that much more above 16kb often
-	* can easily-ish add int32mul32
-		* by simply doing (aL*bH+aH*bL)<<16 + (aL*bL)
-		* where each multiplication is 16 by 16 bit using our existing function
+	* factor32 - i.e. allow factoring numbers larger than 2^16, even make default if not too slow
+	* cat32, echo32 and others? - but only if they make sense, even make these default if not too slow
 	* int32set32
 	* we could use memmove as below?
 	* work out if actually faster/smaller
@@ -219,11 +207,6 @@ and not that much more awkward
 	    * mov r3 4 ; 32 bits = 4 bytes
 	    * syscall
 	    * ret
-* int32div32 speedup
-	* this is by far the most important speed up currently, will help with printing in decimal
-	* want to shift divisor left until either msb is 1, or until first 1 bit matches numerator
-		can then attempt to subtract, then shift left, etc repeat
-		shifting result counter left by one each iteration or similar
 * emulator improvements/features
 	* BytecodeSyscallIdGetPidState syscall for own pid
 	* BytecodeSyscallIdGetAllCpuCounts can be done for init and own process
@@ -232,13 +215,6 @@ and not that much more awkward
 	* BytecodeSyscallIdTryReadByte syscall for stdin
 	* BytecodeSyscallIdTimeMonotonic
 	* BytecodeSyscallIdShutdown could basically kill the kernel
-* minifsfactor makes no sense applied to file sizes?
-    * with only 1 extra byte we could store as 16 bit like length
-    * and spare padding we have to add to most for factor 64 is clearly way more than 1 byte
-    * wait - factor is also used for offset in initial header
-        * doubling this is costly, but only for small volumes, header would be 128 bytes instead, only really a problem for e.g. /tmp or /etc
-        * just do it for now, make total size 16 bit passed in
-        * and get rid of factor completely, everywhere
 * disassembler: if we find 'rX=rY|rY' then just show rX=rY (same for rY&rY), with original in brackets afterwards
 * disassembler: if we find 'set r7 constant' then insert a programatically generated label at the address specified by constant, and show instead 'jmp LABEL'. Can also do other things:
 	* add newline and avoid printing addr etc
@@ -290,16 +266,6 @@ and not that much more awkward
 		* this tries to open the given file, and if it suceeds it can then use a syscall to update stored log fd
 		* this sort of works nicely, but tricky in reality as to use an fd and kernelfswriteoffset, we need to keep track of offset, or rather add an append function, which also needs to resize file as we add to it.
 * shutdown syscall could take timeout in ms or cs or ds or s, with a value to cancel existing, and a way to get existing. Then make default for the shutdown utility to be 30s or so, and print how to cancel. Also provide way to just 'shutdown now'.
-* better timing resolution
-	* we already  have timemonotonic syscall, returning time since boot in seconds, allowing 65536s=1092m=18h
-	*  internally however we have time in ms, so could add something to get remaining number of ms past the last second
-	* or perhaps better would be to return whole time in ms as 32 bits at once
-	* so add a new syscall for this
-		* could use two registers to return result, but a bit hacker
-		* or better might be that the user passes a ptr to a struct to hold two 16 bit parts
-			* this would match int32.s library format preferably
-	* with 32 bits at ms precision we have: 2^32ms > 1000 hours > 49 days
-	* can eventually then update userspace time and uptime utilities
 * want to add automatic tests
 	* create new tests dir
 	* want to try to automate with e.g. git pre-commit hooks, or github PR stuff
@@ -321,7 +287,6 @@ and not that much more awkward
 		* mention heavily monolithic (to leverage better performance)
 		* mention uses might include data logger application, using sensors via pins, sd card to store data, and wifi to share data
 * kernel logging on pc can use stderr - this way users can separate if they want to quite easily, but by default you see all
-* add lsof to wiki list of user space utilities - maybe this should just point to man directory to save having to update multiple places?
 * SdCard struct: can combine type and addressMode fields into single 8 bit one?
 * ProcManProcess struct can probably squeeze state byte into other fields, as probably only needs a few bits (only 5 states so far, so 3 bits is enough)
 * assembler could support label values in const/defines
