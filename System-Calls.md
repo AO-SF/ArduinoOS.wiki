@@ -43,6 +43,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 14 | resizefile32 | 270 | path | newSizePtr | | | 32 bit version of `resizefile`. resize given file, with boolean result stored back into r0. `newSizePtr` is a pointer to a 32 bit value. if path does not exist, we attempt to create it also |
 |        1 | 15 | getfilelen32 | 271 | path | destPtr |  | | 32 bit version of `getfilelen`. puts 32 bit size into destPtr (0 if file does not exist, or is a directory) |
 |        1 | 16 | append | 272 | path | data | dataLen | | Resizes given path to be dataLen bytes larger, then writes given data into new space. |
+|        1 | 17 | flush | 273 | path |  |  | | Ensures any unwritten changes to the file/directory at the given path are flushed to disk. Returns 1/0 in r0 for success/failure.
 |        2 | 0 | envgetstdinfd | 512 | | |    |    | puts stdinfd into r0 |
 |        2 | 1 | envsetstdinfd | 513 | stdinfd | |    |    | sets stdinfd from r1 |
 |        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
