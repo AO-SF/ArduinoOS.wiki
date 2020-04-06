@@ -62,7 +62,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        4 | 0 |registersighandler|1024| signal id | handler addr ||| registers addr as handler for specified signal. if addr is 0 then clears set handler. addr should be less than 256 |
 |        5 | 0 |shutdown|1280| | ||| shutdown (busy halts on arduino) |
 |        5 | 1 |mount|1281|type|devicepath|dirpath|| mount given device, of the given format/type, at dirpath. returns boolean success result in r0 |
-|        5 | 2 |unmount|1282|devicepath|||| unmount |
+|        5 | 2 |unmount|1282|dirpath|||| unmount |
 |        5 | 3 |ioctl|1283|fd|commandid|data1|| ioctl |
 |        5 | 4 |getloglevel|1284| | | | | Result placed into r0. 0 - all, 1 - warnings + errors, 2 - errors, 3 - none. |
 |        5 | 5 |setloglevel|1285| level | | | | See getloglevel syscall for more info on level passed in r1 |
