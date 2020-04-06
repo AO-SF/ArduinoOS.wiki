@@ -75,7 +75,7 @@ Now that we have the virtual device file ``/dev/sd`` to represent the SD card, w
 
 To create such a MiniFs volume the ``aosf-minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC.
 
-Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /dev/sd``.
+Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /media/sd``.
 
 Note: it is possible to make a more standard disk image by using the `aosf-diskcreator` utility to pack the MiniFs volume as a partition with a master boot record style header. In this case the partition also needs mounting as an intermediate step, via `mount partition1 /dev/sd /dev/sd1` before doing `mount customminifs /dev/sd1 /media/sd` as before.
 
