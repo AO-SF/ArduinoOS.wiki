@@ -24,14 +24,14 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 10 | kill | 10 | pid | |    |     | kill process with given id |
 |        0 | 11 | getpidram | 11 | pid | |    |     | returns size of ram used by process with given pid |
 |        0 | 12 | signal | 12 | pid | signalid | | | send given signal to given process |
-|        0 | 13 | getpidfdn | 13 | pid | localFd | | | Returns in r0 the global fd represented by the local fd open by process with given pid. Returns invalid fd if no such process or bad local fd value. |
+|        0 | 13 | getpidfdn | 13 | pid | localFd | | | Returns in r0 the global fd represented by the local fd open by process with given pid. Returns invalid fd if no such process or bad local fd value. Global fds should not be passed to calls such as read32 which expect a local fd, but only to calls such as getpathglobal |
 |        0 | 14 | exec2   |   14 | start | count | | | acts like `exec` syscall but uses args of calling process to create new process. so if the original program was called as `watch 2 dht22read 1` then with start=2 and count=2 this call would start a program as `dht22read 1` |
 |        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 (see read32 for handling files larger than 64kb) |
 |        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 (see write32 for handling files larger than 64kb) |
 |        1 | 2 | open   | 258 | path | |    |    | fd stored in r0, returns 0 on failure |
 |        1 | 3 | close   | 259 | fd | |    |    | closes given fd |
 |        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
-|        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
+|        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 6 | resizefile | 262 | path | newSize | | | resize given file, with boolean result stored back into r0. if path does not exist, we attempt to create it also (see `resizefile32` for handling files larger than 64kb) |
 |        1 | 7 | getfilelen | 263 | path |      |  | | puts size into r0 (0 if file does not exist, or is a directory,  returns at most 65535 - see `getfilelen32` for handling files larger than 64kb) |
 |        1 | 8 | tryreadbyte | 264 | fd | |   |    | attempts to read a byte from the given fd, returning 256 on failure. if no input waiting, returning immediately (unlike standard read syscall) |
@@ -45,6 +45,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 16 | append | 272 | path | data | dataLen | | Resizes given path to be dataLen bytes larger, then writes given data into new space. |
 |        1 | 17 | flush | 273 | path |  |  | | Ensures any unwritten changes to the file/directory at the given path are flushed to disk. Returns 1/0 in r0 for success/failure.
 |        1 | 18 | trywritebyte | 274 | fd | value |   |    | attempts to write given byte to the given fd, returning whether successful. if no space available, returns immediately (unlike standard write syscall) |
+|        1 | 19|getpathglobal| 275 | globalfd | pathBuf |    | | takes global fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
 |        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
 |        2 | 4 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf |
