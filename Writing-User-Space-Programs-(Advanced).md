@@ -56,7 +56,7 @@ mov r0 0 ; place id of exit syscall into r0
 syscall ; execute exit syscall
 ```
 
-Most system calls are essential as otherwise there would be no way to achieve the same affect in user space. However, there are a group of calls which exist only as to provide faster, native versions of logic which could otherwise be implemented in bytecode. ``memmove`` and ``strchr`` are examples of such calls. While it is recommended to use these for speed, it is usually best to use the asm standard library functions which will invoke these calls for you, such as ``strlen`` from ``lib/std/str/strlen.s`` which uses the `strchrnul` call internally.
+Most system calls are essential as otherwise there would be no way to achieve the same effect in user space. However, there are a group of calls which exist only as to provide faster, native versions of logic which could otherwise be implemented in bytecode. ``memmove`` and ``strchr`` are examples of such calls. While it is recommended to use these for speed, it is usually best to use the asm standard library functions which will invoke these calls for you, such as ``strlen`` from ``lib/std/str/strlen.s`` which uses the `strchrnul` call internally.
 
 See [System Calls](https://github.com/AO-SF/ArduinoOS/wiki/System-Calls) for a full list of such calls and their arguments.
 
@@ -158,7 +158,7 @@ call square
 
 ```
 
-A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, and then increasing `r6` by the size of the value/data so that it does not get overwritten. The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
+A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, increasing `r6` by the size of the value/data first so that it does not get overwritten (by e.g. an interrupt firing mid-copy). The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
 
 # Signal and Signal Handlers
 Signals provide a basic mechanism for IPC (inter-process communication). When a signal is sent to a process the kernel checks if the process has previously registered a handler for the signal in question, and if it has the kernel will 'call' this handler, otherwise the signal will be ignored.
