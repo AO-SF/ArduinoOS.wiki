@@ -15,7 +15,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 1 | getpid |  1 |    |    |    |    | get current process id and store it into r0 |
 |        0 | 2 | argc   |  2 |    |    |    |    | returns argc in r0 |
 |        0 | 3 | argvn  |  3 |  n | buf | len |  | puts argv[n] into given buf (up to len bytes), returns actual size of argv[n] (which is 0 if n>=argc) |
-|        0 | 4 | fork   |  4 |    |    |    |    | fork current process. on success the parent's r0 register contains the child PID, while the child's r0 register contains 0. on failure ProcManPidMax is returned |
+|        0 | 4 | fork   |  4 |    |    |    |    | fork current process. on success the parent's r0 register contains the child PID, while the child's r0 register contains 0. on failure ProcManPidMax is returned (file descriptors remain open in child with their reference count incremented) |
 |        0 | 5 | exec   |   5 | argc | argv | searchflag | | change current process image to that at the given path, which is the first argument in the argc list (which is simply a list of null-terminated arguments one after another). on success does not return. if searchFlag is 0 then path is literal, but if 1 then kernel first searches PATH directories first, before finally making the path absolute based on pwd and trying that |
 |        0 | 6 | waitpid | 6 | pid | timeout |    |    | waits until the given pid has been killed (if pid does not exist to begin with, returns immediately. if the process still exists after timeout seconds, returns anyway (unless timeout=0, in which case timeout is infinite) |
 |        0 | 7 | getpidpath | 7 | pid | buf |   |    | fills buf with path pid is executing, returns 1/0 in r0 based on whether process exists |
@@ -24,7 +24,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 10 | kill | 10 | pid | |    |     | kill process with given id |
 |        0 | 11 | getpidram | 11 | pid | |    |     | returns size of ram used by process with given pid |
 |        0 | 12 | signal | 12 | pid | signalid | | | send given signal to given process |
-|        0 | 13 | getpidfdn | 13 | pid | n | | | Returns in r0 the nth fd open by process with given pid. Returns invalid fd if no such process or bad n value. |
+|        0 | 13 | getpidfdn | 13 | pid | localFd | | | Returns in r0 the global fd represented by the local fd open by process with given pid. Returns invalid fd if no such process or bad local fd value. |
 |        0 | 14 | exec2   |   14 | start | count | | | acts like `exec` syscall but uses args of calling process to create new process. so if the original program was called as `watch 2 dht22read 1` then with start=2 and count=2 this call would start a program as `dht22read 1` |
 |        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 (see read32 for handling files larger than 64kb) |
 |        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 (see write32 for handling files larger than 64kb) |
@@ -45,14 +45,10 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 16 | append | 272 | path | data | dataLen | | Resizes given path to be dataLen bytes larger, then writes given data into new space. |
 |        1 | 17 | flush | 273 | path |  |  | | Ensures any unwritten changes to the file/directory at the given path are flushed to disk. Returns 1/0 in r0 for success/failure.
 |        1 | 18 | trywritebyte | 274 | fd | value |   |    | attempts to write given byte to the given fd, returning whether successful. if no space available, returns immediately (unlike standard write syscall) |
-|        2 | 0 | envgetstdinfd | 512 | | |    |    | puts stdinfd into r0 |
-|        2 | 1 | envsetstdinfd | 513 | stdinfd | |    |    | sets stdinfd from r1 |
 |        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
 |        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
 |        2 | 4 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf |
 |        2 | 5 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer) |
-|        2 | 6 | envgetstdoutfd | 518 | | |    |    | puts stdoutfd into r0 |
-|        2 | 7 | envsetstdoutfd | 519 | stdoutfd | |    |    | sets stdoutfd from r1 |
 |        3 | 0 |timemonotonic16s|768|  | |    |    | returns time in seconds since boot in r0 as explicit 16 bit value. overflows roughly every 18 hours) |
 |        3 | 1 |timemonotonic16ms|769|  | |    |    | returns time in milliseconds since boot in r0 as explicit 16 bit value. overflows roughly every 66s) |
 |        3 | 2 |timemonotonic32s|770| destPtr | |    |    | places time in seconds since boot as a 32 bit value into memory at destPtr. overflows roughly every 136 years) |
