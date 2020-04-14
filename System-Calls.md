@@ -63,7 +63,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        5 | 3 |ioctl|1283|fd|commandid|data1|| ioctl |
 |        5 | 4 |getloglevel|1284| | | | | Result placed into r0. 0 - all, 1 - warnings + errors, 2 - errors, 3 - none. |
 |        5 | 5 |setloglevel|1285| level | | | | See getloglevel syscall for more info on level passed in r1 |
-|        5 | 6 |pipeopen|1286| | | | | Returns fd in r0, which can be the invalid fd if pipe cannot be created. Use standard close syscall to close |
+|        5 | 6 |pipeopen|1286| readFdPtr | writeFdPtr | | | Returns 1/0 in r0 for success/failure. Updates the byte pointed to by each of the given pointers with the pipe fds. Use the standard close syscall to close said fds (and delete the pipe) |
 |        6 | 0 |strchr|1536|str|c||| strchr |
 |        6 | 1 |strchrnul|1537|str|c||| like strchr but if ``c`` is not found then returns a pointer to the null-terminator of ``str`` |
 |        6 | 2 |memmove|1538|dest|src|size|| memmove |
