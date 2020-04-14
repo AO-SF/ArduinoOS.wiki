@@ -28,7 +28,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 14 | exec2   |   14 | start | count | | | acts like `exec` syscall but uses args of calling process to create new process. so if the original program was called as `watch 2 dht22read 1` then with start=2 and count=2 this call would start a program as `dht22read 1` |
 |        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 (see read32 for handling files larger than 64kb) |
 |        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 (see write32 for handling files larger than 64kb) |
-|        1 | 2 | open   | 258 | path | |    |    | fd stored in r0, returns 0 on failure |
+|        1 | 2 | open   | 258 | path | mode |    |    | where mode is 1 for read only, 2 for write only or 3 for read and write. fd stored in r0, returns 0 on failure |
 |        1 | 3 | close   | 259 | fd | |    |    | closes given fd |
 |        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
