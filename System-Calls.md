@@ -77,3 +77,13 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        7 | 4 |hwdevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
 |        7 | 5 |hwdevicedht22gettemperature|1797|id|||| Returns last read temperature value multiplied by 10 as an integer (signed 16 bit). |
 |        7 | 6 |hwdevicedht22gethumidity|1798|id|||| Returns last read humidity percentage multiplied by 10 as an integer (unsigned 16 bit). |
+|        8 | 0 |int32add16|2048|a|b| || a+=b (b is 16 bit constant)
+|        8 | 1 |int32add32|2049|a|b| || a+=b
+|        8 | 2 |int32sub16|2050|a|b| || a-=b (b is 16 bit constant)
+|        8 | 3 |int32sub32|2051|a|b| || a-=b
+|        8 | 4 |int32mul16|2052|a|b| || a*=b (b is 16 bit constant)
+|        8 | 5 |int32mul32|2053|a|b| || a*=b
+|        8 | 6 |int32div16|2054|a|b| || a/=b, returns 16 bit remainder in r0 (b is 16 bit constant)
+|        8 | 7 |int32div32|2055|a|b|r|| a/=b, r is 32 bit ptr which is set to 32 bit remainder
+|        8 | 8 |int32shl  |2056|a|b| || a<<=b (b is 16 bit constant)
+|        8 | 9 |int32shr  |2057|a|b| || a>>=b (b is 16 bit constant)
