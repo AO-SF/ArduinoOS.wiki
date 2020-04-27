@@ -14,7 +14,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        0 | 0 | exit   |  0 | status | | | | exit current process with given status |
 |        0 | 1 | getpid |  1 |    |    |    |    | get current process id and store it into r0 |
 |        0 | 2 | argc   |  2 |    |    |    |    | returns argc in r0 |
-|        0 | 3 | argvn  |  3 |  n | buf | len |  | puts argv[n] into given buf (up to len bytes), returns actual size of argv[n] (which is 0 if n>=argc) |
+|        0 | 3 | argvn  |  3 |  n |    |    |    | puts pointer to argv[n] into r0 (or 0 if n>=argc) |
 |        0 | 4 | fork   |  4 |    |    |    |    | fork current process. on success the parent's r0 register contains the child PID, while the child's r0 register contains 0. on failure ProcManPidMax is returned (file descriptors remain open in child with their reference count incremented) |
 |        0 | 5 | exec   |   5 | argc | argv | searchflag | | change current process image to that at the given path, which is the first argument in the argc list (which is simply a list of null-terminated arguments one after another). on success does not return. if searchFlag is 0 then path is literal, but if 1 then kernel first searches PATH directories first, before finally making the path absolute based on pwd and trying that |
 |        0 | 6 | waitpid | 6 | pid | timeout |    |    | waits until the given pid has been killed (if pid does not exist to begin with, returns immediately. if the process still exists after timeout seconds, returns anyway (unless timeout=0, in which case timeout is infinite) |
