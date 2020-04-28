@@ -46,9 +46,9 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 17 | flush | 273 | path |  |  | | Ensures any unwritten changes to the file/directory at the given path are flushed to disk. Returns 1/0 in r0 for success/failure.
 |        1 | 18 | trywritebyte | 274 | fd | value |   |    | attempts to write given byte to the given fd, returning whether successful. if no space available, returns immediately (unlike standard write syscall) |
 |        1 | 19|getpathglobal| 275 | globalfd | pathBuf |    | | takes global fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
-|        2 | 2 | envgetpwd | 514 | pathBuf | |    |    | reads pwd into pathBuf |
+|        2 | 2 | envgetpwd | 514 |  | |    |    | places pointer to pwd into r0 |
 |        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
-|        2 | 4 | envgetpath| 516 | pathBuf | |    |    | reads PATH into pathBuf |
+|        2 | 4 | envgetpath| 516 |  | |    |    | places pointer to PATH into r0 |
 |        2 | 5 | envsetpath| 517 | pathBuf | |    |    | sets PATH from given pathBuf, pathBuf must be kept around until envsetpath is called a further time (with a different buffer) |
 |        3 | 0 |timemonotonic16s|768|  | |    |    | returns time in seconds since boot in r0 as explicit 16 bit value. overflows roughly every 18 hours) |
 |        3 | 1 |timemonotonic16ms|769|  | |    |    | returns time in milliseconds since boot in r0 as explicit 16 bit value. overflows roughly every 66s) |
