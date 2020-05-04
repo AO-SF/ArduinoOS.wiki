@@ -31,7 +31,7 @@ r7 | IP | Instruction pointer (generally points to the *next* instruction to be 
 
 As the word size is 16 bit programs can address 64kb of memory. The lower half of this is read-only and is where the executable file is mapped to (starting at address 0). The upper half on the other hand is writable and is used for dynamic data such as variables and the stack. In the kernel implementation this section is not allocated until it is used, and expands as required.
 
-Note:when reading instructions to execute, the implementation is free to cache memory as it sees fit and so the ``MiscClearInstructionCache`` instruction should be used if using self-modifying code.
+Note: when reading instructions to execute, the implementation is free to cache memory as it sees fit and so the ``MiscClearInstructionCache`` instruction should be used if using self-modifying code.
 
 # Instructions
 Instructions are encoded either as one, two or three bytes. A list of available instructions is given below (all instructions operate on registers unless stated otherwise):
