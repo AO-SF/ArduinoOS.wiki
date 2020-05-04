@@ -1,21 +1,17 @@
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # Overview
-<img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/ArdOsBytecodeMemoryLayoutV2.png" width="400" align="right">
+RISC architecture with 8 registers and 16 bit words. Instructions are 1-3 bytes long. The 64kb of addressable memory is split into two halves - one read-only and the other writable.
 
-16-bit words with 8 registers - r0 through r7. Generally operations use only registers, with separate load/store instructions to access memory (so a RISC architecture). Program code and const variables are kept in a separate read-only region (using the lower 32kb range of the address space), while RAM data is stored in a RW'able file (using the upper 32kb range).
+# Execution
 
-Instructions are processed as follows:
+Programs start execution with r7 - the instruction pointer - set to 0 and all other registers undefined. If the stack is to be used, one of the first things the program should do is set r6 - the stack pointer - to point to somewhere in the upper 32kb writable region of memory. The assembler does this by inserting a single ``set16 r6 constant`` instruction, filling in the value of the constant after calculating how much space the program allocates in RAM via variables (so that the stack is beyond said allocations and grows away from them).
 
-* An 8 bit value *i0* is read from program memory at the address in the instruction pointer register (r7), which is then incremented. If the value of *i0* indicates we need to load another byte or two - *i1* and/or *i2* - we do so at the next address(es) and again increment the instruction pointer afterwards. We then combine these three parts to make an 8, 16 or 24 bit instruction.
-* The instruction is then fully parsed, with all register/memory values 'loaded' (so e.g. r0=r0+r1 will be fine despite using r0 more than once).
-* Then, if applicable, the result is computed and stored back into the destination register/ram address.
-
-Programs start execution with r7 - the IP register - set to 0, and not much else. The first two magic bytes should be set to decimal 42 - that is '//' as ASCII characters - to indicate this is a bytecode file (these are harmless as instructions, translating to ``r5=*r7``, which simply clobbers r5 with data from the start of the executing file). The stack pointer r6 should be set up as one of the first instructions after the two magic bytes, if it is to be used, to point to somewhere in the upper 32kb RW region. The assembler does this by inserting a single ``set16 r6 constant`` instruction, filling in the value of the constant after calculating how much space the program allocates in RAM (so that the stack is beyond said allocations).
+Note that the first two bytes of every program should be set to decimal 42 - that is '//' as ASCII characters - to indicate this is a bytecode file (these are harmless as instructions, translating to ``r5=*r7``, which simply clobbers r5 with data from the start of the executing file).
 
 Most syscalls are handled as standard instructions, returning immediately, but some such as waitpid can put the process into a waiting state until an event wakes them up (returning to an active state, and returning from the syscall invocation).
 
-Note also that no malloc or sbrk type calls are required to allocate RAM - it is simply expanded as written to (currently the process is killed without warning if we run out of RAM - not ideal).
+There are no malloc or sbrk type calls to allocate RAM - it is simply expanded as it is written to (currently the process is killed without warning if we run out of RAM - not ideal).
 
 # Registers
 
@@ -30,8 +26,15 @@ r5 | S | Scratch register used by assembler (general purpose if one avoids all p
 r6 | SP | Stack pointer (points just beyond last pushed item, general purpose if one avoids using push, pop, call and ret - see assembler ``nostack`` command)
 r7 | IP | Instruction pointer (generally points to the *next* instruction to be run)
 
+# Memory Model
+<img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/ArdOsBytecodeMemoryLayoutV2.png" width="400" align="right">
+
+As the word size is 16 bit programs can address 64kb of memory. The lower half of this is read-only and is where the executable file is mapped to (starting at address 0). The upper half on the other hand is writable and is used for dynamic data such as variables and the stack. In the kernel implementation this section is not allocated until it is used, and expands as required.
+
+Note:when reading instructions to execute, the implementation is free to cache memory as it sees fit and so the ``MiscClearInstructionCache`` instruction should be used if using self-modifying code.
+
 # Instructions
-Instructions are encoded either as one, two or three bytes. For exact details see kernel/bytecode.c but a list of operations is given below (all instructions operate on registers unless stated otherwise):
+Instructions are encoded either as one, two or three bytes. A list of available instructions is given below (all instructions operate on registers unless stated otherwise):
 
 Bits                  | Name               | Length (bytes) | Description
 ----------------------|--------------------|----------------|--------------
@@ -90,6 +93,7 @@ Bit | Condition
 7 | opA>=opB (greater equal)
 
 # Calling conventions
-The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4``. The kernel only modifies ``r0`` during a syscall, and only then if the syscall requires returning something (though any registers used as arguments to the syscall will also probably be clobbered by the code itself to set up the call, of course).
+The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4``. The kernel only modifies ``r0`` during a syscall, and only then if the syscall actually requires returning something.
 
-For calling standard functions, the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack before the return address is pushed. The return value, if any, should be placed in ``r0`` before returning.
+For calling standard functions, the first 5 registers - ``r0``-``r4`` - are used for the first 5 arguments, with any others going on the stack in left-to-right order, with the return address pushed after. The return value, if any, should be placed in ``r0`` before returning. The caller handles restoring the stack after the function returns.
+
