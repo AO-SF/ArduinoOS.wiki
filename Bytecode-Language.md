@@ -31,6 +31,8 @@ r7 | IP | Instruction pointer (generally points to the *next* instruction to be 
 
 As the word size is 16 bit programs can address 64kb of memory. The lower half of this is read-only and is where the executable file is mapped to (starting at address 0). The upper half on the other hand is writable and is used for dynamic data such as variables and the stack. In the kernel implementation this section is not allocated until it is used, and expands as required.
 
+Note: signal handler addresses are stored in a single byte each and so must reside within the first 256 bytes of the lower memory region. If the handlers are particularly large a trampoline can be used to jump to somewhere beyond the initial 256 bytes.
+
 Note: when reading instructions to execute, the implementation is free to cache memory as it sees fit and so the ``MiscClearInstructionCache`` instruction should be used if using self-modifying code.
 
 # Instructions
