@@ -160,7 +160,7 @@ call square
 
 A more advanced use of the stack is using it to store automatic variables, especially if their length is unknown at compile time, such as file paths. The general idea is to copy the variable's value/data into memory, starting at the address in `r6`, increasing `r6` by the size of the value/data first so that it does not get overwritten (by e.g. an interrupt firing mid-copy). The address of the variable is the value of `r6` before incrementing, which can be stored somewhere or computed when required. When the variable should go out of scope, the stack can be decremented to restore it.
 
-# Signal and Signal Handlers
+# Signals and Signal Handlers
 Signals provide a basic mechanism for IPC (inter-process communication). When a signal is sent to a process the kernel checks if the process has previously registered a handler for the signal in question, and if it has the kernel will 'call' this handler, otherwise the signal will be ignored.
 
 Invoking signals is straight forward - see the `signal` system call
