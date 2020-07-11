@@ -47,20 +47,18 @@ All pins are general purpose unless stated otherwise.
 | PinD39 | 50 | ``/dev/pin50`` |  |
 | PinD40 | 49 | ``/dev/pin49`` |  |
 | PinD41 | 48 | ``/dev/pin48`` |  |
-| PinD42 | 95 | ``/dev/pin95`` | HW Device 0 Power Pin (*) |
-| PinD43 | 94 | ``/dev/pin94`` | HW Device 0 Data Pin (*) |
-| PinD44 | 93 | ``/dev/pin93`` | HW Device 1 Power Pin (*) |
-| PinD45 | 92 | ``/dev/pin92`` | HW Device 1 Data Pin (*) |
-| PinD46 | 91 | ``/dev/pin91`` | HW Device 2 Power Pin (*) |
-| PinD47 | 90 | ``/dev/pin90`` | HW Device 2 Data Pin (*) |
-| PinD48 | 89 | ``/dev/pin89`` | HW Device 3 Power Pin (*) |
-| PinD49 | 88 | ``/dev/pin88`` | HW Device 3 Data Pin (*) |
+| PinD42 | 95 | ``/dev/pin95`` | |
+| PinD43 | 94 | ``/dev/pin94`` | |
+| PinD44 | 93 | ``/dev/pin93`` | |
+| PinD45 | 92 | ``/dev/pin92`` | |
+| PinD46 | 91 | ``/dev/pin91`` | |
+| PinD47 | 90 | ``/dev/pin90`` | |
+| PinD48 | 89 | ``/dev/pin89`` | |
+| PinD49 | 88 | ``/dev/pin88`` | |
 | PinD50 | 11 |            | SPI MISO - reserved for SPI bus |
 | PinD51 | 10 |            | SPI MOSI - reserved for SPI bus |
 | PinD52 | 9 |             | SPI SCK - reserved for SPI bus |
 | PinD53 | 8 |             | SPI SS - reserved for SPI bus - permanently high |
-
-\* See [Hardware Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices) for more info
 
 # Analogue Pins
 These are currently unsupported.
