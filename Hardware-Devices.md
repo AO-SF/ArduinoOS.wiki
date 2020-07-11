@@ -3,7 +3,7 @@
 # Overview
 `Hardware Devices` - also known as `HW Devices` - are a way to expand the Arduino by using its pins to interface with connected hardware devices such as SD card readers. They provide safety by means of preventing writes to pins registered to devices, but also speed by allowing protocol code to run in kernel space rather than user space.
 
-Devices first have to be registered to be used. This can be done from user space via the `hwdeviceregister` syscall or the `hwreg` utility. A slot must be chosen for the devices to use, with a maximum of 4 slots available. The slot chosen determines which pair of pins are used to interface with the device. These two pins are known as the `power pin` and the `data pin` - where the former can be used to power up/down the device and the latter is fairly generic with its use depending on the device type. See the [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) page for information on which pins are used for which device slots.
+Devices first have to be registered to be used. This can be done from user space via the `hwdeviceregister` syscall or the `hwreg` utility. A slot must be chosen for the devices to use, with a maximum of 4 slots available, and a set of pins provided to interface with the hardware. Devices can also use other pins without registering them, such as those used for the SPI bus. 
 
 # Device Types
 ## Unused (0)
@@ -11,11 +11,13 @@ This is the default state for each slot after booting. While in this state the p
 
 Note: the choice of power pin low and data pin high is to try to keep devices powered down where possible, and also keep SPI devices deselected if applicable.
 
-## Raw (1)
-A special mode which allows user space to access the two associated pins in a safe way by preventing other devices from being registered to the same pins. 
+## Keypad (1)
+This is a device type designed to support 4x4 keypad with keys 0-9 and A-Z. 
+
+TODO
 
 ## SD Card Reader (2)
-This is a device type designed to support SPI based SD card readers. The reader should be connected to the power pin and the data pin, with the data pin connecting to the reader's `slave select` pin, and also to the Mega's SPI bus (see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for information on pins).
+This is a device type designed to support SPI based SD card readers. Two pins are required - power and slave select, and the reader should also be connected to ground and the Mega's SPI bus (see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for information on pins).
 
 Once a reader has been registered, SD cards can be mounted via the `hwdevicesdcardreadermount` syscall or the `hwsdmnt` utility. This allows the kernel to implement the SD card SPI protocol which allows for faster connection speeds and caching.
 
@@ -24,7 +26,7 @@ Once a reader has been registered, SD cards can be mounted via the `hwdevicesdca
 See [the SD card guide](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide) for an example of using this type of device.
 
 ## DHT22 Sensor (3)
-Mode used connect to a DHT22 temperature and humidity sensor and read said values. The DHT22 can be powered from a constant +5v pin, but is better connected to the associated device power pin, with the data pin being used for the single wire communication channel. Note that it is recommended to connect a pull-up resistor of approximately 4.7k Ohms to the data line.
+Mode used connect to a DHT22 temperature and humidity sensor and read said values. Two pins are required - power and data, with the device also connected to ground. Note that it is recommended to connect a pull-up resistor of approximately 4.7k Ohms to the data line.
 
 Once registered the temperature and humidity values are read automatically by the kernel every 2s. The last read values can be accessed from user space via the `hwdevicedht22gettemperature` and `hwdevicedht22gethumidity` syscalls or the `dht22read` utility.
 
