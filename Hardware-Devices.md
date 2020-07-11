@@ -7,14 +7,12 @@ Devices first have to be registered to be used. This can be done from user space
 
 # Device Types
 ## Unused (0)
-This is the default state for each slot after booting. While in this state the power pin is low and the data pin is high, and both pins cannot be written to from user space.
-
-Note: the choice of power pin low and data pin high is to try to keep devices powered down where possible, and also keep SPI devices deselected if applicable.
+This is the default state for each slot after booting.
 
 ## Keypad (1)
-This is a device type designed to support 4x4 keypad with keys 0-9 and A-Z. 
+This is a device type designed to support 4x4 keypad with keys 0-9 and A-Z. Eight pins are required for channels A through H.
 
-TODO
+Once a keypad has been registered, it can be mounted to a file via the `hwdevicekeypadmount` syscall or the `hwkeypadmnt` utility. This will create a character device file which can be read to handle key presses.
 
 ## SD Card Reader (2)
 This is a device type designed to support SPI based SD card readers. Two pins are required - power and slave select, and the reader should also be connected to ground and the Mega's SPI bus (see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for information on pins).
