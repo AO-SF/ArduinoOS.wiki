@@ -17,8 +17,6 @@ First the sensor must be connected to the Mega via a pair of pins allocated to a
 |          | 3 - unused |  |
 | GND      | 4 - ground | ground |
 
-``D44`` and ``D45`` were chosen because below we will later register the DHT22 sensor in HW device slot 1, and these are the pins associated with said slot. See [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for more information on the Mega's pins.
-
 <img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/dht22_bb.png" height="300">
 
 > Note: it can be useful to add a 4.7kOhms pull-up resistor between the Arduino's +5v and the data line, although it will probably work without over short distances.
@@ -26,7 +24,7 @@ First the sensor must be connected to the Mega via a pair of pins allocated to a
 # Reading Values
 The DHT22 sensor we are using uses a single wire protocol to communicate with the Arduino. This protocol requires strict timings, and thus user space is not a suitable place to implement it. Instead we will use the kernel's concept of [HW Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices) which allows us to register a DHT22 type device and let kernel space code handle all communication.
 
-To register a HW device we use `hwreg` (in this case using slot 1, with the associated pins as described above). We can use `hwinfo` to confirm this was successful.
+To register a HW device we use `hwreg` (in this case using slot 1, passing along pins D44 and D45). We can use `hwinfo` to confirm this was successful.
 
 ```
 /bin$ hwinfo
@@ -34,7 +32,7 @@ To register a HW device we use `hwreg` (in this case using slot 1, with the asso
 1 unused
 2 unused
 3 unused
-/bin$ hwreg 1 dht22
+/bin$ hwreg 1 dht22 93 92
 /bin$ hwinfo
 0 SD card reader
 1 DHT22 Sensor
