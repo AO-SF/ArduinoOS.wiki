@@ -77,6 +77,8 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        7 | 4 |hwdevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
 |        7 | 5 |hwdevicedht22gettemperature|1797|id|||| Returns last read temperature value multiplied by 10 as an integer (signed 16 bit). |
 |        7 | 6 |hwdevicedht22gethumidity|1798|id|||| Returns last read humidity percentage multiplied by 10 as an integer (unsigned 16 bit). |
+|        7 | 7 |hwdevicesdcardreadermount|1799|id|mountPoint||| Attempt to mount a keypad attached to the given HW device (which must be registered as a keypad). Returns 1/0 for success/failure in r0. |
+|        7 | 8 |hwdevicesdcardreaderunmount|1800|id|||| Unmounts a previously mounted keypad. |
 |        8 | 0 |int32add16|2048|a|b| || a+=b (b is 16 bit constant)
 |        8 | 1 |int32add32|2049|a|b| || a+=b
 |        8 | 2 |int32sub16|2050|a|b| || a-=b (b is 16 bit constant)
