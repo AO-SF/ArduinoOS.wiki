@@ -22,7 +22,8 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/hwdereg | Deregister existing HW device |
 | /usr/bin/hwinfo | Print info on all HW devices |
 | /usr/bin/hwreg | Register new HW device |
-| /usr/bin/hwsdmnt | Using an HW device registered as an SD card reader, mount a card. |
+| /usr/bin/hwsdmnt | Using a HW device registered as an SD card reader, mount a card. |
+| /usr/bin/hwkeypadmnt | Using a HW device registered as a keypad, mount to a character device file. |
 | /usr/bin/time | Time running a program |
 | /usr/bin/uptime | Print time since system boot |
 | /usr/bin/watch | Run a command repeatedly with a delay |
