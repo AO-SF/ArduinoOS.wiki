@@ -21,16 +21,16 @@ First the card reader must be connected to the Mega's SPI bus and power and slav
 |  -       | 3v              | unused |
 |  D46     | 5v              | power |
 
-The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen because below we will register the card reader as HW device 2, and these are the pins associated with said device. See [Hardware-Devices](https://github.com/AO-SF/ArduinoOS/wiki/Hardware-Devices) for more information
+The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen arbitrarily. 
 
 <img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/sdcard_bb.png" height="400">
 
-> Note: as the `power` pin - here `D46` as we are using HW device slot 2 - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduino's +5v pin, assuming the card reader is of the type described in the first section).
+> Note: as the `power` pin - here `D46` - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduino's +5v pin, assuming the card reader is of the type described in the first section).
 
 # Registering Card Reader as HW Device
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
 
-To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 sdcardreader``. This registers the device using slot 2. Use ``hwinfo`` to confirm this has worked. The device can later be deregistered by running ``hwdereg 2``.
+To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 sdcardreader 91 90``. This registers the device using slot 2 with pins D46 and D47 as the power and slave select pins, respectively. Use ``hwinfo`` to confirm this has worked. The device can later be deregistered by running ``hwdereg 2``.
 
 ```
 /bin$ hwinfo
