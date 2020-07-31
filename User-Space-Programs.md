@@ -47,6 +47,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /bin/init | First program to run |
 | /bin/cp | Copy a file |
 | /bin/true | Exits immediately with success |
+| /bin/date | Prints current date and time in DD/MM/YY HH:MM:SS format
 | /etc/shutdown | Script which is ran when the system is shutting down |
 | /etc/startup | Script which is ran when the system is starting up |
 | /home/fib | Print the Fibonacci numbers |
