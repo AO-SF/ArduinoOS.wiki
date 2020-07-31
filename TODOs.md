@@ -34,6 +34,21 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 		* even though would fit in 255 if we did use set8, but doesn't because of set16 pushing it to 256
 		* very minor benefit in any case
 
+# Other Optimisations
+* HwDevice struct size note
+	* SdCard already has two bytes for pins
+	* so maybe remove can remove them given it is rendundant with new pins array (in HwDevice struct)
+	* which is good because sdCardReader is largest part of union, so we would actually make a saving
+* in cp.s can all 3 buffers be combined into one? given that once e.g. we open input file and get fd, no need for path anymore?
+* to avoid unnecessary duplicate reads, especially of slow stuff like eeprom, kernelmount stuff for circ buffers could just cache the backing file size at the start of most 'public'/root functions, then have versions of all current stuff like getheadoffset which take the backing size
+* can procManProcessCloseFile just use a scratch buf for path?
+* can procManProcessGetOpenGlobalFds and procManProcessGetGlobalFdFromLocalWithPid use a scratch buf for proc data?
+	depends who calls them
+* keypad hwdevice logic optimisation idea
+	* most of the time we check, nothing will be pressed
+	* so perhaps we can do a quick read across all rows (or cols whichever it is) to see which are active and thus need individually testing to find which cell is causing it
+	* but most of the time we will cutoff without having to even change the pin states
+
 # Hardware Extensions
 * SD card support
     * sdInit - size calculation for ver 1.0
@@ -63,6 +78,11 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 * others
 
 # Bugs
+* might be bug in shell - lines such as `echo a b c # comment` ends up calling echo with 4 arguments, a, b, c and then an empty string
+* procman process memory read/write functions need to check for crossing boundaries better
+	two boundaries, one at 32k and one at 63k
+	currently a bit of a hack
+* we fixed ctrl+d bug in shell and now and works as it should. which now means that ctrl+d with no input closes the shell. which is good if in a sub-shell say, but annoying if done in the root one as kernel just hangs with only init running. cant really make kernel shutdown if only 1 process, as would do this after init runs startup script, for example.	and cant detect by just shell closing, and user may have started other things. think about this
 * adding e.g. ``/usr/games/rpg`` to ``/usr/games`` (both minifs volumes) succeeds, but is buggy
     * ``cd /usr/games`` then ``ls`` shows just sokoban stuff, but we can do ``cd /usr/games/rpg``, and it has all of the data, also we can not do ``rpg`` from ``/usr/games/rpg``, but we can do ``./rpg``
     * the problem is that we are adding a virtual device as the child of a block device
@@ -90,6 +110,19 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* will have to look at how we use stack, e.g. to store copies of strings, do we copy then inc, or push?
 
 # User Space Improvements
+* hwinfo.s could print pins used by devices as well if we add a way for it to get them
+	* presumably add a syscall like hwdevicegettype, but called getPinN, which would return pininvalid if beyond actual range for hw device type
+	* so hwinfo.s would just loop over to grab them
+	* could also just make syscall return all (up to) 8 into an 8 byte buffer - might be more efficient
+* perhaps lsof can show mode as well for each line? either RO, WO or RW. would probably need new syscalls like getpath and getpathglobal, but instead getmode and getmodeglobal
+* in any command line utilities which accept pins - such as hwreg and pinwrite - update to allow e.g. d22, a15 (as well as raw number)
+	* use a common asm lib function for this str->pin conversion. presumably just need two lookup tables for this? to convert from analogue/digital number to true number
+* swap order of arguments to truncate utility?
+* cp should copy more than one byte at once (although might be tricky to know how much ram we will have available)
+* can we update ls to give more information if asked to?
+	* -l - long listing format
+	* -s - print size of files
+	* -h - human readable sizes
 * update user space file utilities to support 32 bit
 	* cat
 	* cp
@@ -122,6 +155,19 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
         * support suicide signal to end quickly
 * add mv - asm program doing same as cp then rm
 * So that user space can access more than first 64kb of files, could add new read/write32 syscalls, these would take ptrs to 4 byte addresses. Would also presumably add resize32, getsize32 and others at the same time.
+
+# Refactoring
+* pinsDebug
+	* add mode (input/output)
+	* add user friendly name e.g. D24
+* kernel pin virtual device files
+	* currently we grab/release pin in each fs read/write functor, but should probably grab/release on file open/close
+	* for this might need kernelfs functor 'cases' for open/close so that kernel.c can try grab and do release when needed
+* think about size of buffer in dataloggersample.s
+	* arglen doesnt have anything to do with it anymore?
+	* same in dataloggerview.s with scratchBuf
+* stuff like logTypeToStringArray (and kernel fs fd mode strings) may need moving to progmem
+* kernelFsGetFilePath and kernelFsGetFileMode etc should be kernelFsGetFdPath etc surely?
 
 # Dynamic Linking
 Dynamic linking would allow pre-compiling libraries and more importantly sharing of the code, rather than duplicating it in each program. We would first have to produce a shared/dynamic library. This would be compiled slightly differently to a standard executable as follows:
