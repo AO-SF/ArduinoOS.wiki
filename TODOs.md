@@ -39,7 +39,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 	* SdCard already has two bytes for pins
 	* so maybe remove can remove them given it is rendundant with new pins array (in HwDevice struct)
 	* which is good because sdCardReader is largest part of union, so we would actually make a saving
-* in cp.s can all 3 buffers be combined into one? given that once e.g. we open input file and get fd, no need for path anymore?
 * to avoid unnecessary duplicate reads, especially of slow stuff like eeprom, kernelmount stuff for circ buffers could just cache the backing file size at the start of most 'public'/root functions, then have versions of all current stuff like getheadoffset which take the backing size
 * can procManProcessCloseFile just use a scratch buf for path?
 * can procManProcessGetOpenGlobalFds and procManProcessGetGlobalFdFromLocalWithPid use a scratch buf for proc data?
