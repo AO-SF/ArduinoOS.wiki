@@ -16,6 +16,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /bin/ls | List files in a directory |
 | /bin/mount | Mount a volume |
 | /bin/pwd | Prints the present working directory |
+| /bin/remount | Acts as an atomic unmount and mount while also copying over the files/contents. |
 | /bin/rm | Delete a file/directory |
 | /bin/sh | Shell (see below) |
 | /bin/shutdown | Initiate system shutdown |
