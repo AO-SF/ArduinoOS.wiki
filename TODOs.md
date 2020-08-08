@@ -32,6 +32,10 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 		* so that assembler uses set16 for call setup, rather than set8?
 		* even though would fit in 255 if we did use set8, but doesn't because of set16 pushing it to 256
 		* very minor benefit in any case
+* cp.s - can we optimise copy loop at all?
+	* can we simply not bother checking return of read syscall? just use the returned length as the length to the write syscall, so that if 0, write will also return 0 and we exit the loop at that point
+	* would be good to copy at least 2 bytes at a time (until the final one potentially). which is easy as it fits into register. could techincally make say an 8 byte buffer to copy, will be much faster
+	* maybe even just add a syscall like linux's sendfile? this would do everything and be much faster of course
 
 # Other
 * due to envvar into upper ram change, update memory model description on wiki, and update that nice diagram slightly
