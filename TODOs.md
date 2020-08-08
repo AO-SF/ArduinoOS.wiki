@@ -1,4 +1,22 @@
 
+
+* assembler jump optimisation bug
+	* we have fixed this now, but may want to make a note for when we add assembler unit tests
+	* ``; jmp instruction optimisation test
+; if the 'jmp x' instruction is optimised out,
+; then the skipeqz instruction will skip 'mov r1 0' instead of 'jmp x',
+; and so the exit status returned will be 1 instead of 0
+mov r1 1
+cmp r0 r1 r1
+skipneqz r0
+jmp x
+; (empty)
+label x
+mov r1 0 ; if the bug is present then this instruction is skipped instead of 'jmp x'
+mov r0 0
+syscall
+``
+
 [Home](https://github.com/AO-SF/ArduinoOS/wiki/Home)
 
 # Optimise Process Speed
