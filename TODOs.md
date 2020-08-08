@@ -34,7 +34,12 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 		* even though would fit in 255 if we did use set8, but doesn't because of set16 pushing it to 256
 		* very minor benefit in any case
 
-# Other Optimisations
+# Other
+* due to envvar into upper ram change, update memory model description on wiki, and update that nice diagram slightly
+* keypad notes for a potential wiki page
+	* `hwreg 3 keypad 2 4 6 23 21 19 17 31 # pins: D24 D26 D28 D30 D32 D34 D36 D38`
+	* `hwkeypadmnt 3 /dev/keypad`
+	* `cat /dev/keypad`
 * HwDevice struct size note
 	* SdCard already has two bytes for pins
 	* so maybe remove can remove them given it is rendundant with new pins array (in HwDevice struct)
@@ -77,6 +82,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 * others
 
 # Bugs
+* is -1 in comment for KernelFsDeviceFunctorTypeBlockRead actually right?
 * might be bug in shell - lines such as `echo a b c # comment` ends up calling echo with 4 arguments, a, b, c and then an empty string
 * procman process memory read/write functions need to check for crossing boundaries better
 	two boundaries, one at 32k and one at 63k
@@ -109,6 +115,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 	* will have to look at how we use stack, e.g. to store copies of strings, do we copy then inc, or push?
 
 # User Space Improvements
+* add man page for 'date' utility
 * hwinfo.s could print pins used by devices as well if we add a way for it to get them
 	* presumably add a syscall like hwdevicegettype, but called getPinN, which would return pininvalid if beyond actual range for hw device type
 	* so hwinfo.s would just loop over to grab them
