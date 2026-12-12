@@ -98,6 +98,7 @@ Any syscall taking a path accepts a relative path, which is resolved against the
 |        7 | 16 |hwdevicewinc1500udpopen|1808|id|host|port|| As tcpopen, but opens a UDP socket as `/dev/udpN`: each write is sent as one datagram, reads give received datagrams' data in turn. |
 |        7 | 17 |hwdevicewinc1500pingstart|1809|id|host||| Sends one ping (ICMP echo) to host, replacing any previous ping. Returns 1 on success. |
 |        7 | 18 |hwdevicewinc1500pinggetstatus|1810|id|buf||| Returns state in the low byte (0 idle, 1 looking up host, 2 waiting, 3 done) and result in the high byte (0 reply, 1 unreachable, 2 timed out, 255 host not found), writing the IP address and 16 bit round trip time in ms (6 bytes) into buf. |
+|        7 | 19 |hwdevicewinc1500getrssi|1811|id|||| Returns the signal strength of the joined network in dBm (negative, e.g. -60), or 0 if unknown. |
 |        8 | 0 |int32add16|2048|a|b| || a+=b (b is 16 bit constant)
 |        8 | 1 |int32add32|2049|a|b| || a+=b
 |        8 | 2 |int32sub16|2050|a|b| || a-=b (b is 16 bit constant)

@@ -45,7 +45,7 @@ wifi 1 MyNetwork MyPassword
 connected, IP address 192.168.0.128
 ```
 
-`wifi 1` prints the current state, and `wifi 1 -d` leaves the network. The password is not saved in the module, so the network must be joined again after a restart. Once connected, the system clock is set from the internet (in UTC).
+`wifi 1` prints the current state (including the signal strength once connected), and `wifi 1 -d` leaves the network. The password is not saved in the module, so the network must be joined again after a restart. Once connected, the system clock is set from the internet (in UTC).
 
 TCP connections (2 at a time per module) can then be made with the `tcp` utility, which sends its input and prints the reply, e.g. to fetch a web page:
 
