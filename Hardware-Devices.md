@@ -56,6 +56,13 @@ echo >> /home/req
 tcp 1 example.com 80 < /home/req
 ```
 
+Or more simply, `httpget` builds the request itself and prints just the page body:
+
+```
+httpget 1 example.com
+httpget 1 http://example.com:8080/page | head -n 5
+```
+
 While open, a connection is the character device file `/dev/tcpN`, which programs can read and write directly (see the `hwdevicewinc1500tcpopen` syscall).
 
 > Note: UDP, listening for incoming connections and TLS/HTTPS are not supported yet.
