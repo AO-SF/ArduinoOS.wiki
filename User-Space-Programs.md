@@ -51,6 +51,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/hwinfo | Print info on all HW devices |
 | /usr/bin/hwkeypadmnt | Using a HW device registered as a keypad, mount to a character device file. |
 | /usr/bin/hwreg | Register new HW device |
+| /usr/bin/wifi | Join a WiFi network with an ATWINC1500 module, or show its status |
 | /usr/bin/hwsdmnt | Using a HW device registered as an SD card reader, mount a card. |
 | /usr/bin/kloglevel | Get/set kernel logging level |
 | /usr/bin/lsof | For each process list all open files and their fds. |

@@ -38,4 +38,13 @@ Registering resets the module, sets up its SPI protocol, starts its firmware and
 hwreg 1 winc1500 0 1 2 3
 ```
 
-> Note: this driver is a work in progress - it can start the module, but cannot yet connect to a network.
+Once registered, join a network with the `wifi` utility (or the `hwdevicewinc1500connect` syscall), giving the password for WPA/WPA2 networks or leaving it out for open ones. It waits for an IP address and prints it:
+
+```
+wifi 1 MyNetwork MyPassword
+connected, IP address 192.168.0.128
+```
+
+`wifi 1` prints the current state, and `wifi 1 -d` leaves the network. The password is not saved in the module, so the network must be joined again after a restart.
+
+> Note: this driver is a work in progress - it can join networks, but sockets (TCP/UDP) are not supported yet.

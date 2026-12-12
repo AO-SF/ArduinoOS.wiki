@@ -88,6 +88,10 @@ Any syscall taking a path accepts a relative path, which is resolved against the
 |        7 | 6 |hwdevicedht22gethumidity|1798|id|||| Returns last read humidity percentage multiplied by 10 as an integer (unsigned 16 bit). |
 |        7 | 7 |hwdevicekeypadmount|1799|id|mountPoint||| Attempt to mount a keypad attached to the given HW device (which must be registered as a keypad). Returns 1/0 for success/failure in r0. |
 |        7 | 8 |hwdevicekeypadunmount|1800|id|||| Unmounts a previously mounted keypad. |
+|        7 | 9 |hwdevicewinc1500connect|1801|id|ssid|password|| Asks an ATWINC1500 WiFi module to join a network (password 0 for an open network), returning 1 if the request was sent. Follow progress with `hwdevicewinc1500getstatus`. |
+|        7 | 10 |hwdevicewinc1500disconnect|1802|id|||| Leaves the current network, returns 1 on success. |
+|        7 | 11 |hwdevicewinc1500getstatus|1803|id|||| Returns the state in the low byte (0 disconnected, 1 connecting, 2 connected waiting for IP address, 3 connected with IP address) and the reason the last connection failed in the high byte (1 network not found, 2 could not join, 3 wrong password, 4 could not associate). |
+|        7 | 12 |hwdevicewinc1500getipaddr|1804|id|buf||| Writes the 4 byte IP address into buf, returns 1 on success. |
 |        8 | 0 |int32add16|2048|a|b| || a+=b (b is 16 bit constant)
 |        8 | 1 |int32add32|2049|a|b| || a+=b
 |        8 | 2 |int32sub16|2050|a|b| || a-=b (b is 16 bit constant)
