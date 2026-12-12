@@ -65,4 +65,10 @@ httpget 1 http://example.com:8080/page | head -n 5
 
 While open, a connection is the character device file `/dev/tcpN`, which programs can read and write directly (see the `hwdevicewinc1500tcpopen` syscall).
 
-> Note: UDP, listening for incoming connections and TLS/HTTPS are not supported yet.
+UDP sockets work the same way as `/dev/udpN` (each write is sent as one datagram), and the `udp` utility sends each line of its input as a datagram and prints any replies. `ping` checks a host can be reached, using the module's built-in ping:
+
+```
+ping 1 example.com
+```
+
+> Note: listening for incoming connections and TLS/HTTPS are not supported yet.
