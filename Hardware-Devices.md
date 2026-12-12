@@ -45,6 +45,17 @@ wifi 1 MyNetwork MyPassword
 connected, IP address 192.168.0.128
 ```
 
-`wifi 1` prints the current state, and `wifi 1 -d` leaves the network. The password is not saved in the module, so the network must be joined again after a restart.
+`wifi 1` prints the current state, and `wifi 1 -d` leaves the network. The password is not saved in the module, so the network must be joined again after a restart. Once connected, the system clock is set from the internet (in UTC).
 
-> Note: this driver is a work in progress - it can join networks, but sockets (TCP/UDP) are not supported yet.
+TCP connections (2 at a time per module) can then be made with the `tcp` utility, which sends its input and prints the reply, e.g. to fetch a web page:
+
+```
+echo GET / HTTP/1.0 > /home/req
+echo Host: example.com >> /home/req
+echo >> /home/req
+tcp 1 example.com 80 < /home/req
+```
+
+While open, a connection is the character device file `/dev/tcpN`, which programs can read and write directly (see the `hwdevicewinc1500tcpopen` syscall).
+
+> Note: UDP, listening for incoming connections and TLS/HTTPS are not supported yet.
