@@ -93,12 +93,13 @@ Any syscall taking a path accepts a relative path, which is resolved against the
 |        7 | 11 |hwdevicewinc1500getstatus|1803|id|||| Returns the state in the low byte (0 disconnected, 1 connecting, 2 connected waiting for IP address, 3 connected with IP address) and the reason the last connection failed in the high byte (1 network not found, 2 could not join, 3 wrong password, 4 could not associate). |
 |        7 | 12 |hwdevicewinc1500getipaddr|1804|id|buf||| Writes the 4 byte IP address into buf, returns 1 on success. |
 |        7 | 13 |hwdevicewinc1500tcpopen|1805|id|host|port|| Starts a TCP connection to host (a name or IP address) and port, returning N for the character device file `/dev/tcpN` which is read/written to receive/send, or 65535 on failure. |
-|        7 | 14 |hwdevicewinc1500socketclose|1806|id|N||| Closes a TCP or UDP socket and removes its file, returns 1 on success. |
+|        7 | 14 |hwdevicewinc1500socketclose|1806|id|N||| Closes a socket (connection, UDP or listening) and removes its file, returns 1 on success. |
 |        7 | 15 |hwdevicewinc1500socketgetstatus|1807|id|N||| Returns the state in the low byte (1 looking up host, 2-3 connecting, 4 connected, 5 closed) and a signed error in the high byte (0 normal close, -1 host not found, -12 aborted/refused, -13 timed out). |
 |        7 | 16 |hwdevicewinc1500udpopen|1808|id|host|port|| As tcpopen, but opens a UDP socket as `/dev/udpN`: each write is sent as one datagram, reads give received datagrams' data in turn. |
 |        7 | 17 |hwdevicewinc1500pingstart|1809|id|host||| Sends one ping (ICMP echo) to host, replacing any previous ping. Returns 1 on success. |
 |        7 | 18 |hwdevicewinc1500pinggetstatus|1810|id|buf||| Returns state in the low byte (0 idle, 1 looking up host, 2 waiting, 3 done) and result in the high byte (0 reply, 1 unreachable, 2 timed out, 255 host not found), writing the IP address and 16 bit round trip time in ms (6 bytes) into buf. |
 |        7 | 19 |hwdevicewinc1500getrssi|1811|id|||| Returns the signal strength of the joined network in dBm (negative, e.g. -60), or 0 if unknown. |
+|        7 | 20 |hwdevicewinc1500tcplisten|1812|id|port||| Listens for TCP connections on port, returning N for `/dev/tcpN` (or 65535 on failure). Each read of that file waits for a connection and gives one byte: the number M of the connection's file `/dev/tcpM`, to be closed with socketclose when done. |
 |        8 | 0 |int32add16|2048|a|b| || a+=b (b is 16 bit constant)
 |        8 | 1 |int32add32|2049|a|b| || a+=b
 |        8 | 2 |int32sub16|2050|a|b| || a-=b (b is 16 bit constant)

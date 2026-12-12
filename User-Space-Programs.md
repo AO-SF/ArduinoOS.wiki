@@ -52,6 +52,8 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/hwkeypadmnt | Using a HW device registered as a keypad, mount to a character device file. |
 | /usr/bin/hwreg | Register new HW device |
 | /usr/bin/wifi | Join a WiFi network with an ATWINC1500 module, or show its status |
+| /usr/bin/httpd | Web server: serves files from a directory with an ATWINC1500 module |
+| /usr/bin/telnetd | Remote shell with a password, using an ATWINC1500 module (unencrypted) |
 | /usr/bin/httpget | Fetch a web page over HTTP with an ATWINC1500 module, printing its body |
 | /usr/bin/ping | Ping a host with an ATWINC1500 module |
 | /usr/bin/udp | Send lines as UDP datagrams with an ATWINC1500 module, printing any replies |

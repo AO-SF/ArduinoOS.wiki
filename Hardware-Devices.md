@@ -71,4 +71,13 @@ UDP sockets work the same way as `/dev/udpN` (each write is sent as one datagram
 ping 1 example.com
 ```
 
-> Note: listening for incoming connections and TLS/HTTPS are not supported yet.
+The board can also be a server. `httpd` serves the files in a directory as a website, and `telnetd` gives a remote shell after asking for a password (connect with e.g. `nc IP 2323`):
+
+```
+httpd 1 /home
+telnetd 1 MySecret
+```
+
+Note that telnetd does not encrypt anything, including the password, so only use it on a network you trust. Each module has 4 sockets, shared by connections, UDP sockets and servers.
+
+> Note: TLS/HTTPS is not supported yet.
