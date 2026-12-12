@@ -50,6 +50,7 @@ Any syscall taking a path accepts a relative path, which is resolved against the
 |        1 | 19|getpathglobal| 275 | globalfd | pathBuf |    | | takes global fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 20 | openat | 276 | dirfd | path | mode | | as `open`, but a relative path is resolved against the open directory `dirfd` instead of the working directory (absolute paths ignore `dirfd`). fd stored in r0, returns 0 on failure |
 |        1 | 21 | mkdir | 277 | path | | | | create an empty directory (FAT volumes only, 8.3 names). returns 1/0 in r0 for success/failure |
+|        1 | 22 | readline | 278 | fd | offsetPtr | buf | len | reads up to and including the first newline (or len-1 bytes, or to the end of the file) into buf, always null-terminating it. `offsetPtr` points to a 32 bit offset, which is not updated. For character devices (e.g. pipes) the offset is ignored and it waits part way through a line until the rest arrives. Returns number of bytes read in r0. Used by the `fgets`/`fgets32` library functions |
 |        2 | 2 | envgetpwd | 514 |  | |    |    | places pointer to pwd into r0 |
 |        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
 |        2 | 4 | envgetpath| 516 |  | |    |    | places pointer to PATH into r0 |
