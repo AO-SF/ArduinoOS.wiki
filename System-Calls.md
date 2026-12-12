@@ -7,6 +7,8 @@ They are invoked using a special instruction, and use register ``r0`` to indicat
 
 As we have a large 16 bit range to assign to functions, they are split into categories, with up to 256 allowed per category.
 
+Any syscall taking a path accepts a relative path, which is resolved against the process's working directory. Paths must fit in 64 bytes (including the terminator) once made absolute, otherwise the syscall fails.
+
 # List of System Calls
 
 |Category  | N | name   | r0 | r1 | r2 | r3 | r4 | Description |
@@ -46,6 +48,7 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        1 | 17 | flush | 273 | path |  |  | | Ensures any unwritten changes to the file/directory at the given path are flushed to disk. Returns 1/0 in r0 for success/failure.
 |        1 | 18 | trywritebyte | 274 | fd | value |   |    | attempts to write given byte to the given fd, returning whether successful. if no space available, returns immediately (unlike standard write syscall) |
 |        1 | 19|getpathglobal| 275 | globalfd | pathBuf |    | | takes global fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
+|        1 | 20 | openat | 276 | dirfd | path | mode | | as `open`, but a relative path is resolved against the open directory `dirfd` instead of the working directory (absolute paths ignore `dirfd`). fd stored in r0, returns 0 on failure |
 |        2 | 2 | envgetpwd | 514 |  | |    |    | places pointer to pwd into r0 |
 |        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
 |        2 | 4 | envgetpath| 516 |  | |    |    | places pointer to PATH into r0 |
@@ -81,8 +84,8 @@ As we have a large 16 bit range to assign to functions, they are split into cate
 |        7 | 4 |hwdevicesdcardreaderunmount|1796|id|||| Unmounts a previously mounted SD card. |
 |        7 | 5 |hwdevicedht22gettemperature|1797|id|||| Returns last read temperature value multiplied by 10 as an integer (signed 16 bit). |
 |        7 | 6 |hwdevicedht22gethumidity|1798|id|||| Returns last read humidity percentage multiplied by 10 as an integer (unsigned 16 bit). |
-|        7 | 7 |hwdevicesdcardreadermount|1799|id|mountPoint||| Attempt to mount a keypad attached to the given HW device (which must be registered as a keypad). Returns 1/0 for success/failure in r0. |
-|        7 | 8 |hwdevicesdcardreaderunmount|1800|id|||| Unmounts a previously mounted keypad. |
+|        7 | 7 |hwdevicekeypadmount|1799|id|mountPoint||| Attempt to mount a keypad attached to the given HW device (which must be registered as a keypad). Returns 1/0 for success/failure in r0. |
+|        7 | 8 |hwdevicekeypadunmount|1800|id|||| Unmounts a previously mounted keypad. |
 |        8 | 0 |int32add16|2048|a|b| || a+=b (b is 16 bit constant)
 |        8 | 1 |int32add32|2049|a|b| || a+=b
 |        8 | 2 |int32sub16|2050|a|b| || a-=b (b is 16 bit constant)

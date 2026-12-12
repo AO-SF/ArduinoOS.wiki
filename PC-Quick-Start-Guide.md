@@ -12,6 +12,8 @@ From the project's root directory, run ``make clean``, ``make pc`` followed by `
 * Run ``./bin/kernel`` to start the kernel and the boot process. While running on a PC, ``/dev/ttyS0`` is connected to the host's ``stdin``/``stdout`` streams, allowing one to interact with the shell that you are dropped into after booting.
 * You should now be presented with a shell prompt along the lines of ``/bin$``. From here you can use the usual commands to navigate such as ``ls`` and ``cd``. Most executables are stored in ``/bin`` and ``/usr/bin``, but there are also some examples in ``/home``.
 * Information on programs available can be found in the man pages, try running e.g. ``man 1 mount``, or inspecting the ``/usr/man`` directories.
+* The kernel accepts some options: ``--Winfo`` for a more verbose kernel log (written to ``kernel.log``), ``--mountfile /media/x HOSTFILE`` to make a file from the host available read-only inside the OS (handy for running a freshly assembled program, or mounting a FAT disk image), and ``--mountfilerw`` which does the same but writable.
+* ``make test`` (after ``make pc``) runs the regression tests in ``tests/``.
 * To shutdown and terminate the host process, run the ``shutdown`` utility. Note: this can take a while to complete if there are processes refusing to end quickly.
 
 Example session:

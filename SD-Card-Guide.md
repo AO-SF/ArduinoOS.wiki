@@ -49,7 +49,7 @@ To register the device we will use the ``hwreg`` user space utility as follows: 
 Once we have registered the SD card reader the kernel will keep the associated power pin low and slave select pin high until we want to use it.
 
 # Mounting SD Card as Raw Block Device
-Ensure the MicroSD card is inserted into the reader and then run ``hwsdmnt 2 /dev/sd``. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 2. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
+Ensure the MicroSD card is inserted into the reader and then run ``hwsdmnt 2 /dev/sd``. The card is initialised with a slow SPI clock (250kHz), after which block reads and writes use 4MHz. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 2. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
 
 At this point the SD card is mounted in a 'raw' format where the card's data can be read/written directly, without involving any file system. You can verify the contents of the card by running ``hexdump /dev/sd`` (cancelling when done with ``ctrl+c``).
 
@@ -71,13 +71,37 @@ The warning in the above example is because the kernel internally uses 32 bit fi
 > Note: as SD cards work in 512 byte blocks, the kernel caches the last block that was read/written and so to avoid data loss ensure the card is unmounted before ejecting. Ideally this would be achieved be calling the ``hwdevicesdcardreaderunmount`` syscall, but currently there is no such user space utility to do this. Instead doing ``hwdereg 0`` will perform the unmounting step automatically.
 
 # Mounting SD Card as Formatted Volume
-Now that we have the virtual device file ``/dev/sd`` to represent the SD card, we can attempt to mount it properly as a file system. Currently the standard SD card format FAT is not supported, so instead we will have to make do with a MiniFs volume.
+Now that we have the virtual device file ``/dev/sd`` to represent the SD card, we can mount it properly as a file system.
 
-To create such a MiniFs volume the ``aosf-minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC.
+## FAT
+Cards formatted as FAT12 or FAT16 can be mounted directly (FAT32 and exFAT are not supported - most cards of 2gb or less come formatted as FAT16, otherwise format a partition of up to 2gb as FAT16 on a PC, e.g. ``mkfs.fat -F 16``). If the card has a partition table, first map the partition to its own device file:
 
-Once you have a correctly formatted SD card, we can run the following command to mount it: ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /media/sd``.
+```
+mount partition1 /dev/sd /dev/sd1
+mount fat /dev/sd1 /media/sd
+```
+
+or, if the card is formatted without a partition table, simply ``mount fat /dev/sd /media/sd``.
+
+The volume is read-write: files can be created, written to, resized (e.g. with ``truncate``) and deleted. Names are case-insensitive, and while long file names can be read, new files must use 8.3 names (e.g. ``notes.txt``). Directories cannot yet be created from the Arduino (create them on a PC instead).
+
+## MiniFs
+Alternatively a card can hold a MiniFs volume (the project's own format, limited to 32kb). To create one the ``aosf-minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC. Then mount it with ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /media/sd``.
 
 Note: it is possible to make a more standard disk image by using the `aosf-diskcreator` utility to pack the MiniFs volume as a partition with a master boot record style header. In this case the partition also needs mounting as an intermediate step, via `mount partition1 /dev/sd /dev/sd1` before doing `mount customminifs /dev/sd1 /media/sd` as before.
+
+# Using a File on the Card as Extra RAM
+By default ``/tmp`` - which holds the state and RAM of every process - is only 2.5kb, limiting how many processes can run and how much memory each can use. With a FAT card mounted, a file on the card can be used for ``/tmp`` instead, while the rest of the card remains usable as normal:
+
+```
+truncate 16384 /media/sd/ram
+remount customminifs /media/sd/ram /tmp
+```
+
+``remount`` copies the existing contents of ``/tmp`` (including the running processes) across. Some limitations:
+* it is much slower than the built-in RAM, as every memory access by a process goes through FAT to the card
+* MiniFs volumes are limited to 32kb, and each process can still only use around 31kb of RAM
+* the card must stay mounted until shutdown
 
 # Automatic Mounting
 The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` are ran at the expected times and thus can be used to prepare a volume automatically on boot and then tidy up again on shutdown. In the standard kernel build they should already contain code similar to that given above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and the card should appear as ``/media/sd`` and be ready to use.

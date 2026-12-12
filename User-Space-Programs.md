@@ -8,7 +8,6 @@ A brief list of user space programs/utilities installed by default. For more inf
 |---------|-------------|
 | /bin/cat | Print contents of a file |
 | /bin/cp | Copy a file |
-| /bin/date | Prints current date and time in DD/MM/YY HH:MM:SS format
 | /bin/echo | Print arguments |
 | /bin/false | Exits immediately with failure |
 | /bin/init | First program to run |
@@ -21,6 +20,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /bin/sh | Shell (see below) |
 | /bin/shutdown | Initiate system shutdown |
 | /bin/signal | Send a signal to a process |
+| /bin/size | Print a file's size in a human readable format |
 | /bin/sleep | Sleep for given number of seconds |
 | /bin/true | Exits immediately with success |
 | /bin/truncate | Truncate files |
@@ -30,17 +30,21 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /etc/shutdown | Script which is ran when the system is shutting down |
 | /etc/startup | Script which is ran when the system is starting up |
 | /home/blink | Flash the arduino LED |
-| /home/blinkfast | Optimised version of blink |
+| /home/blink.sh | Script version of blink |
+| /home/blinkonce.sh | Flash the arduino LED once |
 | /home/bomb | A fork bomb |
 | /home/fib | Print the Fibonacci numbers |
-| /home/test.sh | A simple test shell script |
-| /home/tree | Print whole file/directory tree |
+| /home/pipetest | Test program for pipes |
 | /usr/bin/burn | Uses 100% CPU |
+| /usr/bin/date | Prints current date and time in DD/MM/YY HH:MM:SS format |
 | /usr/bin/dht22read | Prints last read temperature and humidity for a DHT22 registered HW device. |
+| /usr/bin/editor | Text editor (if the editor package is installed) |
 | /usr/bin/factor | Factor numbers |
 | /usr/bin/fdisk | Print disk partition table info |
 | /usr/bin/getpin | Read from one of the Arduino pins |
+| /usr/bin/grep | Print lines of files (or stdin) containing a given string (plain string matching, not regular expressions) |
 | /usr/bin/hash | Hash a file |
+| /usr/bin/head | Print the first lines of a file (or stdin), e.g. ``head -n 5 FILE`` |
 | /usr/bin/hexdump | Print contents of a file in hex/base 16. |
 | /usr/bin/hwdereg | Deregister existing HW device |
 | /usr/bin/hwinfo | Print info on all HW devices |
@@ -54,9 +58,19 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/reset | Reset terminal settings |
 | /usr/bin/setpin | Write to one of the Arduino pins |
 | /usr/bin/time | Time running a program |
+| /usr/bin/tree | Print whole file/directory tree |
 | /usr/bin/uptime | Print time since system boot |
 | /usr/bin/watch | Run a command repeatedly with a delay |
+| /usr/bin/wc | Count lines, words and bytes in files (or stdin) |
+| /usr/datalogger/sample | Logs DHT22 sensor readings to an SD card |
+| /usr/datalogger/view | Prints readings logged by sample |
+| /usr/games/chess | Chess (if the chess package is installed) |
+| /usr/games/highlow | A number guessing game |
 | /usr/games/sokoban | A 2D ascii art based game |
 
 # Shell
-The shell is currently quite basic but supports the ``cd`` and ``exit`` built-ins and can run scripts or interactively. It can invoke programs/scripts from the current directory or from any in the PATH environment variable. Paths can be absolute, e.g. ``/bin/echo``, or relative, e.g. ``./echo`` or ``../home/tree``. Commands can be ran in the background by appending an ``&`` character to the end, e.g. ``burn &`` (kill later by using ``ps`` and ``kill`` utilities). Comments are supported via ``#``.
+The shell is currently quite basic but supports the ``cd`` and ``exit`` built-ins and can run scripts or interactively. It can invoke programs/scripts from the current directory or from any in the PATH environment variable. Paths can be absolute, e.g. ``/bin/echo``, or relative, e.g. ``./echo`` or ``../home/fib``. Comments are supported via ``#``, and lines longer than 127 characters are rejected.
+
+* Commands can be ran in the background by appending an ``&`` character to the end, e.g. ``burn &`` (kill later by using ``ps`` and ``kill`` utilities).
+* Two commands can be joined with a pipe, e.g. ``ls /usr/bin | grep hw``, so that the first command's output becomes the second's input. Only one ``|`` per line is supported. The second command sees end of file once the first exits, and if the second exits first then the first's writes fail (so e.g. ``yes | head -n 3`` finishes). Pressing ctrl+c stops both commands.
+* Redirecting input/output to files (``<``/``>``) is not yet supported.

@@ -11,8 +11,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 * instruction cache worked well, what about a data one?
 	* would apply to both RO and RW sections, and would be used whenever user did a load or store (and presumably some syscalls which operate on memory)
 	* perhaps we implement in low level procmanprocessramfilewrite function or w/e, and read equiv of course
-* think about spi speeds, good to start slow for most devices (say div64), but can probably speed up for sd cards (say div8)
-	* potentially switching depending on device using it at that moment
 * minifs speed improvements (prompted by minifs mounted from sd card over spi)
 	* could be improved by changing various parts (at least 3) of minifs module to read/write larger blocks at a time
 		* would use a bit more ram per function call, and cache partially fixes this, but still some overhead
@@ -47,7 +45,6 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 	* SdCard already has two bytes for pins
 	* so maybe remove can remove them given it is rendundant with new pins array (in HwDevice struct)
 	* which is good because sdCardReader is largest part of union, so we would actually make a saving
-* to avoid unnecessary duplicate reads, especially of slow stuff like eeprom, kernelmount stuff for circ buffers could just cache the backing file size at the start of most 'public'/root functions, then have versions of all current stuff like getheadoffset which take the backing size
 * can procManProcessCloseFile just use a scratch buf for path?
 * can procManProcessGetOpenGlobalFds and procManProcessGetGlobalFdFromLocalWithPid use a scratch buf for proc data?
 	depends who calls them
@@ -158,7 +155,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 * add text editor - either just sed or similar, or better interactive editor
 * add hex editor - for editing config files, writing and modifying executables etc
 * update shell - perhaps wait for compiler first and rewite in that lanugage
-    * shell needs to support a few more things like piping and redirecting
+    * shell needs to support a few more things like redirecting (single pipes are now supported)
         * piping test
             * /home/tgbm6.sol: ``sawaawwwwwdddssdddsssaaaaadddddwwwaaassdssaawdsdwddsssaaawsdddwwwaaaasd``
             * shell command:``cat /home/tgbm6.sol | sokoban tgbm6.sok``
