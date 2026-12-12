@@ -29,3 +29,13 @@ Mode used connect to a DHT22 temperature and humidity sensor and read said value
 Once registered the temperature and humidity values are read automatically by the kernel every 2s. The last read values can be accessed from user space via the `hwdevicedht22gettemperature` and `hwdevicedht22gethumidity` syscalls or the `dht22read` utility.
 
 See [the DHT22 guide](https://github.com/AO-SF/ArduinoOS/wiki/Using-DHT22-Temperature-and-Humidity-Sensor) for an example of using this type of device.
+## ATWINC1500 WiFi Module (4)
+Supports Microchip/Atmel ATWINC1500 WiFi modules, such as the Adafruit ATWINC1500 breakout. Four pins are required, in this order: slave select (CS), reset (RST), enable (EN) and interrupt (IRQ). The module must also be connected to the Mega's SPI bus (MOSI D51, MISO D50, SCK D52), ground, and power (the Adafruit breakout's Vin takes 5V).
+
+Registering resets the module, sets up its SPI protocol and reads its chip id, which is written to the kernel log. If the module does not respond, registration fails and `hwreg` prints an error. For example, using D22-D25 (pin numbers 0-3; see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins)):
+
+```
+hwreg 1 winc1500 0 1 2 3
+```
+
+> Note: this driver is a work in progress - it can detect the module, but cannot yet connect to a network.
