@@ -30,7 +30,7 @@ Any syscall taking a path accepts a relative path, which is resolved against the
 |        0 | 14 | exec2   |   14 | start | count | | | acts like `exec` syscall but uses args of calling process to create new process. so if the original program was called as `watch 2 dht22read 1` then with start=2 and count=2 this call would start a program as `dht22read 1` |
 |        1 | 0 | read  | 256 | fd | offset | data | len | number of bytes read stored into r0 (see read32 for handling files larger than 64kb) |
 |        1 | 1 | write | 257 | fd | offset | data | len | number of bytes written stored into r0 (see write32 for handling files larger than 64kb) |
-|        1 | 2 | open   | 258 | path | mode |    |    | where mode is 1 for read only, 2 for write only or 3 for read and write. fd stored in r0, returns 0 on failure |
+|        1 | 2 | open   | 258 | path | mode |    |    | where mode is 1 for read only, 2 for write only or 3 for read and write, optionally plus 4 (append, with a writable mode: every write goes at the end of the file, growing it, whatever offset is given - used by the shell's `>` redirection). fd stored in r0, returns 0 on failure |
 |        1 | 3 | close   | 259 | fd | |    |    | closes given fd |
 |        1 | 4|dirgetchildn| 260 | fd | n | pathBuf |    | takes fd representing a directory and fills childN's (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 5|getpath| 261 | fd | pathBuf |    | | takes fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
@@ -49,6 +49,7 @@ Any syscall taking a path accepts a relative path, which is resolved against the
 |        1 | 18 | trywritebyte | 274 | fd | value |   |    | attempts to write given byte to the given fd, returning whether successful. if no space available, returns immediately (unlike standard write syscall) |
 |        1 | 19|getpathglobal| 275 | globalfd | pathBuf |    | | takes global fd and fills (full absolute) path into given buffer. sets r0=1 on success, 0 on failure |
 |        1 | 20 | openat | 276 | dirfd | path | mode | | as `open`, but a relative path is resolved against the open directory `dirfd` instead of the working directory (absolute paths ignore `dirfd`). fd stored in r0, returns 0 on failure |
+|        1 | 21 | mkdir | 277 | path | | | | create an empty directory (FAT volumes only, 8.3 names). returns 1/0 in r0 for success/failure |
 |        2 | 2 | envgetpwd | 514 |  | |    |    | places pointer to pwd into r0 |
 |        2 | 3 | envsetpwd | 515 | pathBuf | |    |    | sets pwd from given pathBuf, pathBuf must be kept around until envsetpwd is called a further time (with a different buffer) |
 |        2 | 4 | envgetpath| 516 |  | |    |    | places pointer to PATH into r0 |

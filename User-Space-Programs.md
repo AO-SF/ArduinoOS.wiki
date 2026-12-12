@@ -13,6 +13,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /bin/init | First program to run |
 | /bin/kill | Kill a process |
 | /bin/ls | List files in a directory |
+| /bin/mkdir | Make directories (FAT volumes only) |
 | /bin/mount | Mount a volume |
 | /bin/pwd | Prints the present working directory |
 | /bin/remount | Acts as an atomic unmount and mount while also copying over the files/contents. |
@@ -73,4 +74,4 @@ The shell is currently quite basic but supports the ``cd`` and ``exit`` built-in
 
 * Commands can be ran in the background by appending an ``&`` character to the end, e.g. ``burn &`` (kill later by using ``ps`` and ``kill`` utilities).
 * Two commands can be joined with a pipe, e.g. ``ls /usr/bin | grep hw``, so that the first command's output becomes the second's input. Only one ``|`` per line is supported. The second command sees end of file once the first exits, and if the second exits first then the first's writes fail (so e.g. ``yes | head -n 3`` finishes). Pressing ctrl+c stops both commands.
-* Redirecting input/output to files (``<``/``>``) is not yet supported.
+* A command's input can be read from a file with ``< FILE``, and its output written to a file with ``> FILE`` (creating or emptying it first) or ``>> FILE`` (appending), e.g. ``ls /bin > /media/sd/list.txt``. Redirections go after the command's arguments. With a pipe, ``<`` applies to the first command and ``>`` to the second, e.g. ``grep x < in | head > out``.

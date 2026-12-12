@@ -155,7 +155,7 @@ Want to make sure kernel is stable and cannot be crashed from user space, as wel
 * add text editor - either just sed or similar, or better interactive editor
 * add hex editor - for editing config files, writing and modifying executables etc
 * update shell - perhaps wait for compiler first and rewite in that lanugage
-    * shell needs to support a few more things like redirecting (single pipes are now supported)
+    * shell could support more than one pipe per line
         * piping test
             * /home/tgbm6.sol: ``sawaawwwwwdddssdddsssaaaaadddddwwwaaassdssaawdsdwddsssaaawsdddwwwaaaasd``
             * shell command:``cat /home/tgbm6.sol | sokoban tgbm6.sok``

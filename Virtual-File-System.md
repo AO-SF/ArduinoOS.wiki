@@ -15,7 +15,7 @@ User space accesses the VFS via a syscall based API, including calls such as ``o
     * `/etc/startup` - ran by ``init`` on startup before it drops into a shell. Currently implemented as a shell script which mounts a the user's home directory from the EEPROM virtual device file. Also see [Boot Process](https://github.com/AO-SF/ArduinoOS/wiki/Boot%20Process).
     * `/etc/shutdown` - ran by ``init`` when the system is shutting down. Currently implemented as a shell script which unmounts the user's home directory. Also see [Shutdown Process](https://github.com/AO-SF/ArduinoOS/wiki/Shutdown%20Process).
 * `/home` - space for user's files. 1-4kb, stored in EEPROM (what remains after ``/etc`` has its cut) formatted as a 'MiniFs'. It is worth noting however that it is possible to edit ``/etc/startup`` from user space so that on next boot ``/home`` is targeting say an SD card
-* `/lib` - contains assembler library files for things such as the standard library. If space, stored in read-only PROGMEM formatted as a 'MiniFs'.
+* `/lib` - contains assembler library source files for things such as the standard library, stored in read-only PROGMEM formatted as a 'MiniFs'. PC build only: there is no assembler inside the OS so they would only waste flash on the Arduino.
 * `/media` - used to mount external drives such as SD cards (after they have been mapped to a virtual device in ``/dev``)
 * `/tmp` - directory to create temporary files in. 2.5kb, stored in SRAM (exposed as ``/dev/ram``) formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state (one file ``/tmp/procN`` per process, see [Processes](https://github.com/AO-SF/ArduinoOS/wiki/Processes)) and for pipe buffers, but can be used from user space. It can be moved to larger storage at runtime with ``remount`` - see [SD Card Guide](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide#using-a-file-on-the-card-as-extra-ram).
 * `usr` - contains read only files such as utilities which are not important enough to be in ``/bin``
@@ -67,7 +67,7 @@ Block devices can be mounted with the ``mount`` utility (see ``man 1 mount``) in
 | Format | Description |
 |--------|-------------|
 | `customminifs` | MiniFs, the project's own simple format: a single directory of files (no sub-directories), allocated in 128 byte blocks, up to 32kb in total. Used for all built-in volumes (``/bin``, ``/etc``, ``/home``, ``/tmp`` etc). |
-| `fat` | FAT12/FAT16 volumes (FAT32 and exFAT are not supported), read-write. Supports sub-directories. Names are case-insensitive; long names can be read, but new files must use 8.3 names (e.g. ``notes.txt``). Files can be created, written, resized and deleted, but directories cannot yet be created. |
+| `fat` | FAT12/FAT16 volumes (FAT32 and exFAT are not supported), read-write. Supports sub-directories. Names are case-insensitive; long names can be read, but new files must use 8.3 names (e.g. ``notes.txt``). Files and directories can be created (e.g. with ``mkdir``), written, resized and deleted. |
 | `flatfile` | Exposes a device or file as a single file (essentially a runtime link). |
 | `partitionN` | Maps partition N (1-4) of a device with an MBR partition table to the target, ready to be mounted itself. |
 | `circbuf` | A circular buffer acting as a FIFO character device - this is how pipes are implemented. |

@@ -83,7 +83,7 @@ mount fat /dev/sd1 /media/sd
 
 or, if the card is formatted without a partition table, simply ``mount fat /dev/sd /media/sd``.
 
-The volume is read-write: files can be created, written to, resized (e.g. with ``truncate``) and deleted. Names are case-insensitive, and while long file names can be read, new files must use 8.3 names (e.g. ``notes.txt``). Directories cannot yet be created from the Arduino (create them on a PC instead).
+The volume is read-write: files can be created, written to, resized (e.g. with ``truncate``) and deleted. Names are case-insensitive, and while long file names can be read, new files must use 8.3 names (e.g. ``notes.txt``). Directories can be created with ``mkdir`` (again with 8.3 names), and removed with ``rm`` once empty. Command output can be saved straight to the card with the shell's redirection, e.g. ``ls /bin > /media/sd/list.txt`` (or ``>>`` to append).
 
 ## MiniFs
 Alternatively a card can hold a MiniFs volume (the project's own format, limited to 32kb). To create one the ``aosf-minifsbuilder`` tool can be used, see ``builder`` script for examples where we create ``/home`` and ``/eeprom``. Once an image has been produced it can be copied to your SD card using ``dd`` from a standard PC. Then mount it with ``mount customminifs /dev/sd /media/sd``. The contents of the SD card should now populate the ``/media/sd`` directory. This directory can later be removed by doing ``unmount /media/sd``.
