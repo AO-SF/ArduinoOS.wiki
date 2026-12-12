@@ -40,7 +40,6 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/date | Prints current date and time in DD/MM/YY HH:MM:SS format |
 | /usr/bin/dht22read | Prints last read temperature and humidity for a DHT22 registered HW device. |
 | /usr/bin/ed | Line editor, a subset of the standard Unix ``ed`` which changes the file in place (see ``man 1 ed``). |
-| /usr/bin/editor | Text editor (if the editor package is installed) |
 | /usr/bin/factor | Factor numbers |
 | /usr/bin/fdisk | Print disk partition table info |
 | /usr/bin/getpin | Read from one of the Arduino pins |
