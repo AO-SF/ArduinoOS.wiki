@@ -8,29 +8,28 @@ This is a guide on using a MicroSD card reader and a MicroSD card to extend the 
 * A MicroSD card (note that we do not currently support all cards - newer ones are more likely to work)
 
 # Wiring
-First the card reader must be connected to the Mega's SPI bus and power and slave select pins, as the table below shows.
+The card reader gets its own SPI bus on any four free pins, driven by the kernel in software, and is powered from the Mega's 5v (or 3v) and GND pins, as the table below shows.
 
 | Mega Pin | Card Reader Pin | Notes |
 |----------|-----------------|-------|
 |  -       | CD              | card detect pin (unused) |
-|  D47     | CS              | slave select |
-|  D51     | DI              | MOSI  |
-|  D50     | DO              | MISO  |
-|  D52     | CLK             | SCK   |
+|  D26     | CS              | slave select |
+|  D28     | DI              | MOSI  |
+|  D29     | DO              | MISO  |
+|  D30     | CLK             | SCK   |
 |  GND     | GND             | ground |
-|  -       | 3v              | unused |
-|  D46     | 5v              | power |
+|  5v      | 5v              | power (or connect the reader's 3v pin to the Mega's 3.3v instead) |
 
-The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen arbitrarily. 
+The four pins were chosen arbitrarily - any free digital pins will do.
 
-<img src="https://github.com/AO-SF/ArduinoOS/raw/master/images/sdcard_bb.png" height="400">
+Alternatively the reader can share the Mega's hardware SPI bus (DI to ``D51``, DO to ``D50``, CLK to ``D52``, with any pin for CS), which is faster. However many readers (and cards) keep driving DO even when they are not selected, which stops any other device on the bus working - for example the ATWINC1500 WiFi module then fails to register. Give such readers their own bus as above.
 
-> Note: as the `power` pin - here `D46` - is a standard digital IO pin, it can only provide up to 40mA of current. However, some SD cards require several hundred milliamps peak current and so a transistor should be added in this case (using the Arduino's +5v pin, assuming the card reader is of the type described in the first section).
+> Note: earlier versions powered the reader from a digital pin, so that it could be switched off. A pin can only supply around 40mA, while cards can draw several hundred milliamps, so this has been removed - power the reader from the 5v (or 3.3v) pin.
 
 # Registering Card Reader as HW Device
-While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
+While SPI devices can be controlled fully from user space 'unregistered', for SD card readers we benefit from registering the device with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
 
-To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 sdcardreader D46 D47``. This registers the device using slot 2 with pins D46 and D47 as the power and slave select pins, respectively (pins can be given by their Arduino names, as here, or the kernel's own numbers). Use ``hwinfo`` to confirm (it also lists the pins each device uses) this has worked. The device can later be deregistered by running ``hwdereg 2``.
+To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 0 sdcardreader D26 D28 D29 D30``. This registers the device using slot 0, with the CS, DI, DO and CLK pins in that order (pins can be given by their Arduino names, as here, or the kernel's own numbers). For a reader on the hardware SPI bus give only the CS pin, e.g. ``hwreg 0 sdcardreader D26``. Use ``hwinfo`` to confirm this has worked (it also lists the pins each device uses). The device can later be deregistered by running ``hwdereg 0``.
 
 ```
 /bin$ hwinfo
@@ -38,25 +37,25 @@ To register the device we will use the ``hwreg`` user space utility as follows: 
 1 unused
 2 unused
 3 unused
-/bin$ hwreg 2 sdcardreader
+/bin$ hwreg 0 sdcardreader D26 D28 D29 D30
 /bin$ hwinfo
-0 unused
+0 SD card reader (D26 D28 D29 D30)
 1 unused
-2 SD card reader
+2 unused
 3 unused
 ```
 
-Once we have registered the SD card reader the kernel will keep the associated power pin low and slave select pin high until we want to use it.
+Once we have registered the SD card reader the kernel will keep its slave select pin high until we want to use it.
 
 # Mounting SD Card as Raw Block Device
-Ensure the MicroSD card is inserted into the reader and then run ``hwsdmnt 2 /dev/sd``. The card is initialised with a slow SPI clock (250kHz), after which block reads and writes use 4MHz. This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 2. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
+Ensure the MicroSD card is inserted into the reader and then run ``hwsdmnt 0 /dev/sd``. The card is initialised with a slow SPI clock, after which block reads and writes run as fast as the bus allows (4MHz on the hardware bus). This attempts to mount the SD card to ``/dev/sd``, using the SPI card reader device we registered in slot 0. One can verify this has worked by checking if a new file ``/dev/sd`` has been created. Note that this can fail if the card is unsupported, try checking the kernel log output if this appears to be the case.
 
 At this point the SD card is mounted in a 'raw' format where the card's data can be read/written directly, without involving any file system. You can verify the contents of the card by running ``hexdump /dev/sd`` (cancelling when done with ``ctrl+c``).
 
 ```
 /bin$ ls /dev
 eeprom full null ttyS0 spi urandom zero pin0 pin1 pin2 pin3 pin4 pin5 pin6 pin7 pin8 pin12 pin13 pin14 pin15 pin16 pin17 pin18 pin19 pin20 pin21 pin22 pin23 pin24 pin25 pin31 pin35 pin36 pin37 pin48 pin49 pin50 pin59 pin60 pin61 pin62 pin88 pin89 pin90 pin91 pin92 pin93 pin94 pin95
-/bin$ hwsdmnt 2 /dev/sd
+/bin$ hwsdmnt 0 /dev/sd
   0:02:21:233 fr0755 WARNING SPI device SD card reader mount: block count too large, reducing from 31116288 to 8388607 (id=0, mountPoint='/dev/sd')
 /bin$ ls /dev
 eeprom full null ttyS0 spi urandom zero pin0 pin1 pin2 pin3 pin4 pin5 pin6 pin7 pin8 pin12 pin13 pin14 pin15 pin16 pin17 pin18 pin19 pin20 pin21 pin22 pin23 pin24 pin25 pin31 pin35 pin36 pin37 pin48 pin49 pin50 pin59 pin60 pin61 pin62 pin88 pin89 pin90 pin91 pin92 pin93 pin94 pin95 sd
@@ -111,3 +110,17 @@ As previously mentioned, due to an internal cache, if writing to an SD card ensu
 ## Manual pages (extras)
 
 To save flash, the Arduino build only includes a few manual pages (``man``, ``hwreg``, ``hwinfo``, ``hwsdmnt``, ``mount``, ``unmount`` and ``man 7 sdcard``). Building also creates an ``extras`` folder in the repository holding every manual page. Copy this folder onto the top level of the (FAT16) card with a PC - no formatting or disk image is needed and other files on the card are kept. With the card mounted at ``/media/sd``, ``man`` finds any page that is not built in under ``/media/sd/extras/man``.
+
+## Example: logging temperature and humidity to a web page
+
+The extras folder also holds an example web site, ``extras/www``, which charts temperature and humidity readings logged to ``/media/sd/log.csv`` (as ``time,temperature,humidity`` lines) by ``dhtlog``. It needs an ATWINC1500 WiFi module, and a DHT22 sensor (see [here](https://github.com/AO-SF/ArduinoOS/wiki/Using-DHT22-Temperature-and-Humidity-Sensor)) - or ``dhtlog fake`` generates plausible readings without one.
+
+```
+/bin$ dhtlog fake /media/sd/log.csv 60 &
+/bin$ httpd 1 /media/sd/extras/www &
+/bin$ listening on port 80
+```
+
+Then browse to the Arduino's IP address (shown by ``wifi``). The page fetches the data from two CGI scripts in ``extras/www/cgi-bin`` (see ``man 1 httpd``): ``last``, which runs ``tail`` to get the latest reading, and ``range``, which runs ``logrange`` to pick up to 200 readings evenly spread over the chosen hour, day, week or month (a binary search over the file, so this stays quick as the log grows). Expect a few seconds per request - every byte passes through the bytecode interpreter.
+
+``extras/startup.example`` is an ``/etc/startup`` which sets all this up at boot: copy it with ``cp /media/sd/extras/startup.example /etc/startup`` and change the WiFi network and password in it.
