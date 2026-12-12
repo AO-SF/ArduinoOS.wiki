@@ -123,4 +123,12 @@ The extras folder also holds an example web site, ``extras/www``, which charts t
 
 Then browse to the Arduino's IP address (shown by ``wifi``). The page fetches the data from two CGI scripts in ``extras/www/cgi-bin`` (see ``man 1 httpd``): ``last``, which runs ``tail`` to get the latest reading, and ``range``, which runs ``logrange`` to pick up to 200 readings evenly spread over the chosen hour, day, week or month (a binary search over the file, so this stays quick as the log grows). Expect a few seconds per request - every byte passes through the bytecode interpreter.
 
-``extras/startup.example`` is an ``/etc/startup`` which sets all this up at boot: copy it with ``cp /media/sd/extras/startup.example /etc/startup`` and change the WiFi network and password in it.
+``extras/datalog.sh`` starts it all (registering the WiFi module in slot 1 on pins D22-D25, joining the network, then ``dhtlog`` and ``httpd``). To run it at boot, add two lines to ``/etc/startup`` - one mounting the card (``sdmount`` registers the reader and mounts the card's first partition at ``/media/sd``), one running the script with your WiFi network and password:
+
+```
+/bin$ echo sdmount 0 D26 D28 D29 D30 >> /etc/startup
+/bin$ echo sh /media/sd/extras/datalog.sh NETWORK PASSWORD >> /etc/startup
+/bin$ cat /etc/startup
+```
+
+A password containing spaces or any of ``# < > | &`` cannot be typed in a command line - edit ``/etc/startup`` on a PC instead, or change the password.
