@@ -76,7 +76,7 @@ Bits                  | Name               | Length (bytes) | Description
 ``1111101a.aasss101`` |            AluCall | 2 | jump to address in reg A, pushing return addr onto stack pointed to by reg S
 ``1111101a.aabbb110`` |           AluXchg8 | 2 | swap byte in memory at addr in reg aaa, with value in reg bbb
 ``1111101d.ddsss111`` |           AluClz | 2 | count number of leading zeros in value in reg sss, placing result into reg ddd (which can be 0 to 16)
-``1111110d.ddxxxxxx`` |           reserved | 2 |
+``1111110d.ddaaabbb`` |       AluCmpSigned | 2 | ``dest=cmps(opA, opB)``, as cmp but less/greater compare as signed (two's complement) values (assembler: ``cmps``)
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
 
 There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip alu instruction.
@@ -93,6 +93,8 @@ Bit | Condition
 5 | opA<=opB (less equal)
 6 | opA>opB (greater than)
 7 | opA>=opB (greater equal)
+
+All comparisons in cmp are unsigned. cmps (AluCmpSigned) sets the same bits but compares opA and opB as signed 16 bit values for bits 4-7 (e.g. 65535, i.e. -1, is less than 1), so the usual ``skiplt`` etc. work with it unchanged.
 
 # Calling conventions
 The syscall instruction takes the syscall id from ``r0``, and then arguments are passed in ``r1``-``r4``. The kernel only modifies ``r0`` during a syscall, and only then if the syscall actually requires returning something.
