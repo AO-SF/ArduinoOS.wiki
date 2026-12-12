@@ -15,7 +15,7 @@ This is a device type designed to support 4x4 keypad with keys 0-9 and A-Z. Eigh
 Once a keypad has been registered, it can be mounted to a file via the `hwdevicekeypadmount` syscall or the `hwkeypadmnt` utility. This will create a character device file which can be read to handle key presses.
 
 ## SD Card Reader (2)
-This is a device type designed to support SPI based SD card readers. Two pins are required - power and slave select, and the reader should also be connected to ground and the Mega's SPI bus (see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for information on pins).
+This is a device type designed to support SPI based SD card readers. Either four pins are given - slave select (CS), DI, DO and CLK, in that order - giving the reader its own SPI bus driven by the kernel in software, or just the slave select pin, with the reader on the Mega's hardware SPI bus (see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins) for information on pins). Many readers keep driving DO even when not selected, which stops other devices on a shared bus (such as the WiFi module) working, so the reader's own bus is recommended. The reader is powered from the Mega's 5v (or 3.3v) pin and ground - see the [SD Card Guide](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide).
 
 Once a reader has been registered, SD cards can be mounted via the `hwdevicesdcardreadermount` syscall or the `hwsdmnt` utility. This allows the kernel to implement the SD card SPI protocol which allows for faster connection speeds and caching.
 
