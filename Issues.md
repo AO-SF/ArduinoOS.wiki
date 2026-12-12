@@ -2,7 +2,7 @@
 
 **Issues**: No output when running on Arduino , but fine on PC version.
 
-**Solution**: Ensure the kernel has been uploaded and you are connecting to the correct serial port (e.g. ``/dev/ttyACM0``) and with the correct BAUD rate of 9600. After connecting with e.g. ``screen`` sometimes pressing the reset button on the board will help. It is also worth noting that it can take much longer to boot on the Arduino compared to a standard PC - up to around 10-30s, so be patient if it appears that nothing is happening. If the shell prompt still does not appear after this time, consider changing the kernel logging level to also include `info` type entries by modifying top of ``kernelBoot`` function in ``kernel.c``, and re-running. You should now be able to locate the sticking point.
+**Solution**: Ensure the kernel has been uploaded and you are connecting to the correct serial port (e.g. ``/dev/ttyACM0``) and with the correct BAUD rate of 115200 (9600 before December 2026; set by ``SERIALBAUD`` in ``src/kernel/Makefile``). After connecting with e.g. ``screen`` sometimes pressing the reset button on the board will help. It is also worth noting that it can take much longer to boot on the Arduino compared to a standard PC - up to around 10-30s, so be patient if it appears that nothing is happening. If the shell prompt still does not appear after this time, consider changing the kernel logging level to also include `info` type entries by modifying top of ``kernelBoot`` function in ``kernel.c``, and re-running. You should now be able to locate the sticking point.
 
 ---
 

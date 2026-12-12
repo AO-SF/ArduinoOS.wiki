@@ -39,6 +39,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/burn | Uses 100% CPU |
 | /usr/bin/date | Prints current date and time in DD/MM/YY HH:MM:SS format |
 | /usr/bin/dht22read | Prints last read temperature and humidity for a DHT22 registered HW device. |
+| /usr/bin/ed | Line editor, a subset of the standard Unix ``ed`` which changes the file in place (see ``man 1 ed``). |
 | /usr/bin/editor | Text editor (if the editor package is installed) |
 | /usr/bin/factor | Factor numbers |
 | /usr/bin/fdisk | Print disk partition table info |
@@ -59,6 +60,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/udp | Send lines as UDP datagrams with an ATWINC1500 module, printing any replies |
 | /usr/bin/tcp | Make a TCP connection with an ATWINC1500 module, sending stdin and printing the reply |
 | /usr/bin/hwsdmnt | Using a HW device registered as an SD card reader, mount a card. |
+| /usr/bin/sdmount | Register an SD card reader and mount the card's first partition at ``/media/sd`` (e.g. ``sdmount 0 D26 D28 D29 D30``). |
 | /usr/bin/kloglevel | Get/set kernel logging level |
 | /usr/bin/lsof | For each process list all open files and their fds. |
 | /usr/bin/man | Man page reader |
