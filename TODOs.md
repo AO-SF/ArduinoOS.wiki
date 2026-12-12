@@ -38,7 +38,7 @@ Want to reduce boot time, speed up sokoban game so it is more playable on the Ar
 # Other
 * due to envvar into upper ram change, update memory model description on wiki, and update that nice diagram slightly
 * keypad notes for a potential wiki page
-	* `hwreg 3 keypad 2 4 6 23 21 19 17 31 # pins: D24 D26 D28 D30 D32 D34 D36 D38`
+	* `hwreg 3 keypad D24 D26 D28 D30 D32 D34 D36 D38`
 	* `hwkeypadmnt 3 /dev/keypad`
 	* `cat /dev/keypad`
 * HwDevice struct size note

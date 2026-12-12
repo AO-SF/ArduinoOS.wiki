@@ -32,7 +32,7 @@ To register a HW device we use `hwreg` (in this case using slot 1, passing along
 1 unused
 2 unused
 3 unused
-/bin$ hwreg 1 dht22 93 92
+/bin$ hwreg 1 dht22 D44 D45
 /bin$ hwinfo
 0 SD card reader
 1 DHT22 Sensor

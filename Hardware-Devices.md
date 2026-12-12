@@ -35,7 +35,7 @@ Supports Microchip/Atmel ATWINC1500 WiFi modules, such as the Adafruit ATWINC150
 Registering resets the module, sets up its SPI protocol, starts its firmware and reads the firmware version and MAC address, which are written to the kernel log (run `kloglevel info` first to see them). If the module does not respond, registration fails and `hwreg` prints an error. For example, using D22-D25 (pin numbers 0-3; see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins)):
 
 ```
-hwreg 1 winc1500 0 1 2 3
+hwreg 1 winc1500 D22 D23 D24 D25
 ```
 
 Once registered, join a network with the `wifi` utility (or the `hwdevicewinc1500connect` syscall), giving the password for WPA/WPA2 networks or leaving it out for open ones. It waits for an IP address and prints it:

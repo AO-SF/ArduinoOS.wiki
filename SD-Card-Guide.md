@@ -30,7 +30,7 @@ The MOSI, MISO and SCK pins are fixed, while ``D46`` and ``D47`` were chosen arb
 # Registering Card Reader as HW Device
 While SPI devices can be controlled fully from user space 'unregistered' (using any spare pins for power and slave select), for SD card readers we benefit from registering the device with the kernel. This allows the SD card SPI protocol code to run in kernel space, which is much faster.
 
-To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 sdcardreader 91 90``. This registers the device using slot 2 with pins D46 and D47 as the power and slave select pins, respectively. Use ``hwinfo`` to confirm this has worked. The device can later be deregistered by running ``hwdereg 2``.
+To register the device we will use the ``hwreg`` user space utility as follows: ``hwreg 2 sdcardreader D46 D47``. This registers the device using slot 2 with pins D46 and D47 as the power and slave select pins, respectively (pins can be given by their Arduino names, as here, or the kernel's own numbers). Use ``hwinfo`` to confirm (it also lists the pins each device uses) this has worked. The device can later be deregistered by running ``hwdereg 2``.
 
 ```
 /bin$ hwinfo
