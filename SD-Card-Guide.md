@@ -107,3 +107,7 @@ remount customminifs /media/sd/ram /tmp
 The two scripts ``/etc/startup.sh`` and ``/etc/shutdown.sh`` are ran at the expected times and thus can be used to prepare a volume automatically on boot and then tidy up again on shutdown. In the standard kernel build they should already contain code similar to that given above to register a card reader and mount an SD card on startup, and to unmount and deregister them again on shutdown. One simply has to connect a card reader correctly as described above and reboot and the card should appear as ``/media/sd`` and be ready to use.
 
 As previously mentioned, due to an internal cache, if writing to an SD card ensure afterwards that the ``shutdown`` utility is ran which will in the process unmount the card, forcing any cached data to be written to disk.
+
+## Manual pages (extras)
+
+To save flash, the Arduino build only includes a few manual pages (``man``, ``hwreg``, ``hwinfo``, ``hwsdmnt``, ``mount``, ``unmount`` and ``man 7 sdcard``). Building also creates an ``extras`` folder in the repository holding every manual page. Copy this folder onto the top level of the (FAT16) card with a PC - no formatting or disk image is needed and other files on the card are kept. With the card mounted at ``/media/sd``, ``man`` finds any page that is not built in under ``/media/sd/extras/man``.
