@@ -32,10 +32,10 @@ See [the DHT22 guide](https://github.com/AO-SF/ArduinoOS/wiki/Using-DHT22-Temper
 ## ATWINC1500 WiFi Module (4)
 Supports Microchip/Atmel ATWINC1500 WiFi modules, such as the Adafruit ATWINC1500 breakout. Four pins are required, in this order: slave select (CS), reset (RST), enable (EN) and interrupt (IRQ). The module must also be connected to the Mega's SPI bus (MOSI D51, MISO D50, SCK D52), ground, and power (the Adafruit breakout's Vin takes 5V).
 
-Registering resets the module, sets up its SPI protocol and reads its chip id, which is written to the kernel log. If the module does not respond, registration fails and `hwreg` prints an error. For example, using D22-D25 (pin numbers 0-3; see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins)):
+Registering resets the module, sets up its SPI protocol, starts its firmware and reads the firmware version and MAC address, which are written to the kernel log (run `kloglevel info` first to see them). If the module does not respond, registration fails and `hwreg` prints an error. For example, using D22-D25 (pin numbers 0-3; see [Pins](https://github.com/AO-SF/ArduinoOS/wiki/Pins)):
 
 ```
 hwreg 1 winc1500 0 1 2 3
 ```
 
-> Note: this driver is a work in progress - it can detect the module, but cannot yet connect to a network.
+> Note: this driver is a work in progress - it can start the module, but cannot yet connect to a network.
