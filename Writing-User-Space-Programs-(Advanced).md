@@ -98,6 +98,8 @@ db msg 'Hello world!\n',0 ; define a series of bytes
 dw data 2,15,65535 ; define 3 words using 6 bytes
 ```
 
+Strings support the escape sequences `\n`, `\t`, `\r`, `\0` and `\\`.
+
 > Note that these constants are very much that - constant. They are placed in the first half of memory which is read-only and so any attempt to write to one will result in the process being killed by the kernel. See the memory model on the [bytecode page](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
 
 True variables can be created with the two allocation commands `ab` and `aw`. These allocate a region of memory somewhere in the RW section, with enough space for the specified number of bytes or words, and create a symbol which points to the base address of the chosen location.
