@@ -24,4 +24,5 @@ TODO
 | skipge r1 10 | compare-and-skip with a constant 0-255 (3 bytes; skipgts and skiples take 0-254). Compare-and-skip always skips exactly one machine instruction, so the assembler rejects it before e.g. push8 or pop8 - jmp and call are fine |
 | call printDec | jump to printDec, saving return address on stack ready for later 'ret' instruction. Labels within 8 KB use the 3 byte relative call; others a set16 into r5 then a call through it (5 bytes, 2 instructions). Either way, treat r5 as clobbered |
 | call r1 | call the address in r1 (e.g. from a table made with dw) |
+| skipneq r0 then jmp label | the assembler fuses these into one 3 byte 'branch if bit clear' instruction when label is within 128 bytes (and likewise ``mov r0 SyscallIdX`` then ``syscall`` into a 3 byte syscall with id). It does not when a label is between the two, or the line before them is a skip (which would then skip both) |
 | nostack | this program does not need a stack, saving space in the output (but failing to assemble if e.g. push is used) |
