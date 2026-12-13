@@ -96,9 +96,19 @@ Note that constants defined in this way are substituted at compile-time, and so 
 db magicNumber 42 ; define a singe byte
 db msg 'Hello world!\n',0 ; define a series of bytes
 dw data 2,15,65535 ; define 3 words using 6 bytes
+dw misc -1,0x10,SomeConst ; numbers can be negative or hex (0x...), and constants can be used
+dw handlers handlerA,handlerB ; a table of label addresses (other defines and allocations work too)
 ```
 
-Strings support the escape sequences `\n`, `\t`, `\r`, `\0` and `\\`.
+Strings support the escape sequences `\n`, `\t`, `\r`, `\0` and `\\`. An unknown symbol in a list is an error. A table of labels pairs with `call rX`, which calls the address held in a register:
+
+```asm
+mov r1 handlers ; call handlers[r0]
+add r1 r1 r0
+add r1 r1 r0
+load16 r1 r1
+call r1
+```
 
 > Note that these constants are very much that - constant. They are placed in the first half of memory which is read-only and so any attempt to write to one will result in the process being killed by the kernel. See the memory model on the [bytecode page](https://github.com/AO-SF/ArduinoOS/wiki/Bytecode-Language) for more information.
 
@@ -231,8 +241,11 @@ If your program can run under the emulator then there are various options which 
 
 ```
 $ ./bin/emulator
-Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] inputfile [inputargs ...]
+Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] [--count] [--profile FILE] inputfile [inputargs ...]
 ```
+
+* ``--count`` - At exit, prints the number of instructions executed (and skipped) to stderr - a handy speed metric.
+* ``--profile FILE`` - At exit, writes each executed instruction's address and how many times it ran (``ADDR COUNT``, hex and decimal) to FILE, for finding hot spots (compare with the disassembler's output).
 
 * ``--infosyscalls`` - Will print information about every system-call made along with any arguments and return value. This is useful for monitoring file IO for example.
 * ``--infoinstructions`` - Prints each instruction as it is executed, similarly to how the disassembler would show it, but with most values such as registers filled in.
