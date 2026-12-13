@@ -10,19 +10,21 @@ Usage: aosf-asm [--verbose] [-Iincludepath] inputfile outputfile
 ```
 
 # Disassembler
-Takes an assembled bytecode file from its first argument and outputs disassembled info, one instruction per line, to stdout.
+Takes an assembled bytecode file from its first argument and outputs disassembled info, one instruction per line, to stdout. If a profile is given - from ``aosf-emu --profile FILE`` or the kernel's ``--profile`` option (which writes ``profile.TIME.PROGRAM.PID`` files) - each instruction also shows how many times it was executed.
 
 ```
-Usage: aosf-disassembler inputfile
+Usage: aosf-disassembler inputfile [profilefile]
 ```
 
 # Emulator
-A basic emulator for bytecode programs which is much more lightweight than the kernel running in emulation mode. It is however far from a full virtual machine (most syscalls such as fork will fail, for example), but it provides a faster and easier way to develop basic programs.
+A basic emulator for bytecode programs which is much more lightweight than the kernel running in emulation mode. It is however far from a full virtual machine (many syscalls such as fork will fail, for example), but it provides a faster and easier way to develop basic programs.
 
-Programs are started as if they were run by the shell - so e.g. ``stdin`` & ``stdout`` are set up correctly already.
+Programs are started as if they were run by the shell - so e.g. ``stdin`` & ``stdout`` are set up correctly already. Files are the host's: ``open``, ``openat``, ``read``, ``write``, ``readline``, ``resizefile``, ``getfilelen``, ``fileexists``, ``isdir``, ``delete``, ``append`` and their 32 bit versions work on host paths (relative ones being relative to the emulator's working directory), so e.g. ``aosf-emu bin/wc somefile`` or editing a file with ``ed`` work.
+
+``--count`` prints how many instructions were executed, and ``--profile FILE`` writes how many times each instruction was executed (for ``aosf-disassembler``).
 
 ```
-Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] inputfile [inputargs ...]
+Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] [--count] [--profile FILE] inputfile [inputargs ...]
 ```
 
 # MiniFs Builder
