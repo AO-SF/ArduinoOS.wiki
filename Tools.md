@@ -23,8 +23,10 @@ Programs are started as if they were run by the shell - so e.g. ``stdin`` & ``st
 
 ``--count`` prints how many instructions were executed, and ``--profile FILE`` writes how many times each instruction was executed (for ``aosf-disassembler``).
 
+The monotonic time syscalls normally give real time since the emulator started. With ``--board-clock`` they instead give the time the program would have taken on an Arduino Mega, estimated from each instruction's cost as measured on a board (within a few percent for CPU-bound programs such as a chess engine's search; I/O syscalls are not modelled, so programs doing a lot of I/O would take longer on a board). ``--us-per-instruction N`` does the same with a flat N microseconds per instruction.
+
 ```
-Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] [--count] [--profile FILE] inputfile [inputargs ...]
+Usage: aosf-emu [--infosyscalls] [--infoinstructions] [--infostate] [--slow] [--passonexitstatus] [--count] [--profile FILE] [--board-clock] [--us-per-instruction N] inputfile [inputargs ...]
 ```
 
 # MiniFs Builder
