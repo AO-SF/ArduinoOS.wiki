@@ -73,7 +73,6 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /usr/bin/wc | Count lines, words and bytes in files (or stdin) |
 | /usr/datalogger/sample | Logs DHT22 sensor readings to an SD card |
 | /usr/datalogger/view | Prints readings logged by sample |
-| /usr/games/chess | Chess (if the chess package is installed) |
 | /usr/games/highlow | A number guessing game |
 | /usr/games/sokoban | A 2D ascii art based game |
 

@@ -20,7 +20,7 @@ User space accesses the VFS via a syscall based API, including calls such as ``o
 * `/tmp` - directory to create temporary files in. 2.5kb, stored in SRAM (exposed as ``/dev/ram``) formatted as a 'MiniFs'. Mainly used by the kernel process manager to store process state (one file ``/tmp/procN`` per process, see [Processes](https://github.com/AO-SF/ArduinoOS/wiki/Processes)) and for pipe buffers, but can be used from user space. It can be moved to larger storage at runtime with ``remount`` - see [SD Card Guide](https://github.com/AO-SF/ArduinoOS/wiki/SD-Card-Guide#using-a-file-on-the-card-as-extra-ram).
 * `usr` - contains read only files such as utilities which are not important enough to be in ``/bin``
     * `/usr/bin` - contains non-essential binaries such as ``uptime`` and ``factor``, stored in read-only PROGMEM formatted as a 'MiniFs'. For a full list see [Programs/Utilities](https://github.com/AO-SF/ArduinoOS/wiki/User-Space-Programs).
-    * `/usr/games` - games: a [Sokoban](https://en.wikipedia.org/wiki/Sokoban) style game and its levels, ``highlow`` (a number guessing game) and ``chess`` (if the chess package is installed). Stored in read-only PROGMEM formatted as a 'MiniFs'
+    * `/usr/games` - games: a [Sokoban](https://en.wikipedia.org/wiki/Sokoban) style game and its levels and ``highlow`` (a number guessing game), plus any games added by local packages (see ``packages/README``). Stored in read-only PROGMEM formatted as a 'MiniFs'
     * `/usr/man` - man pages, stored in read-only PROGMEM formatted as a 'MiniFs'. Split into three categories:
         * `/usr/man/1` - user commands
         * `/usr/man/2` - system calls
