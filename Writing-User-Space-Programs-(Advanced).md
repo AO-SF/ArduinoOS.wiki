@@ -120,13 +120,12 @@ ab pathBuf PathMax ; allocate (64) bytes to hold a file path
 aw cpuCounts PidMax ; allocate an array of 16 bit words to hold return from `GetAllCpuCounts` system call
 ```
 
-Note that the definitions above do not assign any data to the memory regions they allocate, which could contain any values initially. As the bytecode is a RISC style instruction set - with operations generally acting on registers not memory - variables must usually be read/written by using the `load8`/`load16` and `store8`/`store16` functions.
+Note that the definitions above do not assign any data to the memory regions they allocate, which could contain any values initially. As the bytecode is a RISC style instruction set - with operations generally acting on registers not memory - variables must usually be read/written by using the `load8`/`load16` and `store8`/`store16` instructions. These take either a register holding the address, or the variable itself (an absolute address, which must be in RAM - which is always the case for `ab`/`aw` variables - and saves an instruction):
 
 ```asm
 ; set flag to true
-mov r0 flag
 mov r1 1
-store8 r0 r1
+store8 flag r1 ; the same as 'mov r0 flag' then 'store8 r0 r1', but one instruction
 
 ; print file path
 mov r0 pathBuf
@@ -137,6 +136,8 @@ mov r0 cpuCounts
 inc2 r0 ; move to 2nd element by advancing address by 2 bytes (16 bits)
 load16 r1 r0 ; r1 now contains values of cpuCounts[1]
 ```
+
+Similarly the second operand of `add`, `sub`, `mul`, `div`, `xor`, `or`, `and`, `cmp`, `cmps`, `shl` and `shr` can be a constant from 0 to 255 rather than a register, e.g. `and r1 r0 0x0F` or `cmp r1 r0 '\n'`, which saves loading the constant into a register first (larger constants still need a `mov` into a register).
 
 # Functions and the Stack
 While techically optional via the `nostack` assembler directive, almost every program will want to use the stack. It allows creating and calling functions (or more importantly returning back from them) and protecting registers during such calls (or other operations where registers are tight).

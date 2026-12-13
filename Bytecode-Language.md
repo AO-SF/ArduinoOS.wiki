@@ -49,9 +49,14 @@ Bits                  | Name               | Length (bytes) | Description
 ``11000010``          | MiscClearInstructionCache | 1 | clear any cached instructions (will slow down execution significantly if used often but is required if the code is modified while running)
 ``11000011 ``         | illegal instruction | 1 | this byte should never be encountered (it is undefined behavior what happens if it is)
 ``11000100 ``         | MiscDebug          | 1 | generally causes process state to be written to kernel log
-``11000101 ``         | reserved           | 1 | 11 free in this range
+``11000101 ``         | reserved           | 1 | 3 free in this range
 ``...``               | ...                | 1 |
-``11001111``          | reserved           | 1 |
+``11000111``          | reserved           | 1 |
+``110010tt.ttdddaaa.vvvvvvvv`` | AluImmediate | 3 | ``dest=opA OP v``: as the ALU instruction of type ``tttt`` (see below), but with the 8 bit constant ``v`` (0-255) in place of register opB. Only for add, sub, mul, div, xor, or, and, cmp, shl, shr and cmps - other types are illegal
+``11001100.rrraaaaa.aaaaaaaa`` | MiscLoad8Abs | 3 | ``reg=*addr`` 8 bit load from absolute address ``0x8000+a`` (so 0x8000-0x9FFF, which covers any RAM a process can have)
+``11001101.rrraaaaa.aaaaaaaa`` | MiscLoad16Abs | 3 | ``reg=*addr`` 16 bit load from absolute address ``0x8000+a``
+``11001110.rrraaaaa.aaaaaaaa`` | MiscStore8Abs | 3 | ``*addr=reg`` 8 bit store to absolute address ``0x8000+a``
+``11001111.rrraaaaa.aaaaaaaa`` | MiscStore16Abs | 3 | ``*addr=reg`` 16 bit store to absolute address ``0x8000+a``
 ``11010ddd.vvvvvvvv`` | MiscSet8           | 2 | dest=value set to 8 bit constant (upper half cleared)
 ``11011ddd.vvvvvvvv.vvvvvvvv`` | MiscSet16 | 3 | dest=value set to 16 bit constant
 ``111iiiid.ddxxxxxx`` | ALU operation      | 2 | ``i`` is type
@@ -78,6 +83,8 @@ Bits                  | Name               | Length (bytes) | Description
 ``1111101d.ddsss111`` |           AluClz | 2 | count number of leading zeros in value in reg sss, placing result into reg ddd (which can be 0 to 16)
 ``1111110d.ddaaabbb`` |       AluCmpSigned | 2 | ``dest=cmps(opA, opB)``, as cmp but less/greater compare as signed (two's complement) values (assembler: ``cmps``)
 ``1111111d.ddxxxxxx`` |           reserved | 2 |
+
+The instruction length can be found from the first byte alone: below 0xC8 is 1 byte, 0xC8-0xCF is 3 bytes, 0xD0-0xD7 is 2 bytes, 0xD8-0xDF is 3 bytes and 0xE0 upwards is 2 bytes.
 
 There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip alu instruction.
 
