@@ -100,7 +100,7 @@ dw misc -1,0x10,SomeConst ; numbers can be negative or hex (0x...), and constant
 dw handlers handlerA,handlerB ; a table of label addresses (other defines and allocations work too)
 ```
 
-Strings support the escape sequences `\n`, `\t`, `\r`, `\0` and `\\`. An unknown symbol in a list is an error. A table of labels pairs with `call rX`, which calls the address held in a register:
+Strings support the escape sequences `\n`, `\t`, `\r`, `\0` and `\\`. An unknown symbol in a list is an error. One line can hold at most 1 KB of data, but consecutive `db`/`dw` lines are placed one after another in memory, so a larger table can be split over several lines (only the first needs to be referred to). A table of labels pairs with `call rX`, which calls the address held in a register:
 
 ```asm
 mov r1 handlers ; call handlers[r0]
