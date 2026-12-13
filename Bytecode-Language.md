@@ -52,7 +52,8 @@ Bits                  | Name               | Length (bytes) | Description
 ``11000101 ``         | reserved           | 1 | 3 free in this range
 ``...``               | ...                | 1 |
 ``11000111``          | reserved           | 1 |
-``110010tt.ttdddaaa.vvvvvvvv`` | AluImmediate | 3 | ``dest=opA OP v``: as the ALU instruction of type ``tttt`` (see below), but with the 8 bit constant ``v`` (0-255) in place of register opB. Only for add, sub, mul, div, xor, or, and, cmp, shl, shr and cmps - other types are illegal
+``110010tt.ttdddaaa.vvvvvvvv`` | AluImmediate | 3 | ``dest=opA OP v``: as the ALU instruction of type ``tttt`` (see below), but with the 8 bit constant ``v`` (0-255) in place of register opB. Only for add, sub, mul, div, xor, or, and, cmp, shl, shr, cmps and skipcmp (type 15, where ``ddd`` is the condition) - types 1, 12 and 13 are illegal
+``11001000.00oooooo.oooooooo`` | MiscCallRel | 3 | relative call (in the AluImmediate slot of type 0, inc): push the return address (the next instruction's) onto the stack in r6 (r6+=2), then add the signed 14 bit offset ``o`` to r7, reaching -8192 to +8191 bytes from the next instruction. Unlike AluCall it leaves r5 alone
 ``11001100.rrraaaaa.aaaaaaaa`` | MiscLoad8Abs | 3 | ``reg=*addr`` 8 bit load from absolute address ``0x8000+a`` (so 0x8000-0x9FFF, which covers any RAM a process can have)
 ``11001101.rrraaaaa.aaaaaaaa`` | MiscLoad16Abs | 3 | ``reg=*addr`` 16 bit load from absolute address ``0x8000+a``
 ``11001110.rrraaaaa.aaaaaaaa`` | MiscStore8Abs | 3 | ``*addr=reg`` 8 bit store to absolute address ``0x8000+a``
@@ -82,11 +83,11 @@ Bits                  | Name               | Length (bytes) | Description
 ``1111101a.aabbb110`` |           AluXchg8 | 2 | swap byte in memory at addr in reg aaa, with value in reg bbb
 ``1111101d.ddsss111`` |           AluClz | 2 | count number of leading zeros in value in reg sss, placing result into reg ddd (which can be 0 to 16)
 ``1111110d.ddaaabbb`` |       AluCmpSigned | 2 | ``dest=cmps(opA, opB)``, as cmp but less/greater compare as signed (two's complement) values (assembler: ``cmps``)
-``1111111d.ddxxxxxx`` |           reserved | 2 |
+``1111111c.ccaaabbb`` |        AluSkipCmp | 2 | compare-and-skip: skip the next instruction (always exactly one) if ``opA COND opB``, where ``ccc`` is the condition: 0 eq, 1 neq, 2 lt, 3 le, 4 gt, 5 ge (unsigned), 6 lts, 7 ges (signed). The assembler makes signed gt/le by swapping the operands (or with a constant, using the other condition with the constant plus one). Saves the cmp, and a register, of ``cmp``+``skipXX``
 
 The instruction length can be found from the first byte alone: below 0xC8 is 1 byte, 0xC8-0xCF is 3 bytes, 0xD0-0xD7 is 2 bytes, 0xD8-0xDF is 3 bytes and 0xE0 upwards is 2 bytes.
 
-There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip alu instruction.
+There is no copy instruction, although one can use e.g. dest=src|src. Flow control can be achieved by directly manipulating the instruction pointer in r7, or by the skip and skipcmp alu instructions.
 
 dest=cmp(opA, opB) produces a bit-field with the following bits set if the condition is true (where 0 is the LSB, with all other bits set to 0):
 
