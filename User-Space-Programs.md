@@ -9,6 +9,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /bin/cat | Print contents of files (or stdin) |
 | /bin/clear | Clear the terminal screen |
 | /bin/cp | Copy a file (into a directory if given one) |
+| /bin/df | Show size and free space of volumes (``-a`` includes read-only ones) |
 | /bin/echo | Print arguments (``-n``: no newline) |
 | /bin/false | Exits immediately with failure |
 | /bin/init | First program to run |
@@ -16,7 +17,7 @@ A brief list of user space programs/utilities installed by default. For more inf
 | /bin/ls | List files in a directory (``-l``: with type and size; one name per line into a file or pipe) |
 | /bin/mkdir | Make directories (FAT volumes only) |
 | /bin/mount | Mount a volume |
-| /bin/mv | Move/rename a file (copies, then deletes the original) |
+| /bin/mv | Move/rename a file (renames within a volume - and can move directories on FAT - otherwise copies then deletes the original) |
 | /bin/pwd | Prints the present working directory |
 | /bin/remount | Acts as an atomic unmount and mount while also copying over the files/contents. |
 | /bin/rm | Delete files/directories |
